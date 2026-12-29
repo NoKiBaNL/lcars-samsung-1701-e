@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Asked only when the user wants the agenda widget -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Asked only when the user wants ranks during calls -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- Android wants this for opening the alarms from the clock widget -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
@@ -15,6 +18,11 @@
 
     <!-- The only other apps this app looks for -->
     <queries>
+        <!-- To find out which app handles messages -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
         <package android:name="com.samsung.android.themedesigner" />
         <package android:name="com.samsung.android.oneconnect" />
         <package android:name="io.homeassistant.companion.android" />
@@ -58,6 +66,17 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".CalculatorActivity"
+            android:exported="true"
+            android:icon="@drawable/ic_calculator"
+            android:label="@string/calculator">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- Open to other apps, but the permission lets only Android itself connect -->
         <service
             android:name=".ConsoleWallpaper"
@@ -79,6 +98,17 @@
             <intent-filter>
                 <action android:name="android.service.dreams.DreamService" />
                 <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- Only Android can connect to this one as well -->
+        <service
+            android:name=".RankService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
             </intent-filter>
         </service>
 

@@ -1,4 +1,4 @@
-"""Makes the nine sounds from pure tones. Nothing is recorded or copied from a film or series.
+"""Makes the ten sounds from pure tones. Nothing is recorded or copied from a film or series.
 
 Run: python tools/build_sounds.py   (needs numpy and ffmpeg)
 """
@@ -66,6 +66,7 @@ def hail():
 
 
 SOUNDS = {
+    "touch": place(0.09, (0, tone(1568, 0.08, soft=0.004, tail=0.06))),
     "ringtone": ringtone(),
     "notification": place(0.6, (0, tone(1175, 0.11)), (0.14, tone(1568, 0.38, tail=0.3))),
     "message": place(0.55, (0, tone(988, 0.08)), (0.11, tone(988, 0.08)), (0.22, tone(1319, 0.3, tail=0.24))),
@@ -80,7 +81,8 @@ SOUNDS = {
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for name, wave in SOUNDS.items():
-        wave = wave / np.abs(wave).max() * 0.7
+        # The touch sound plays often, so it is softer
+        wave = wave / np.abs(wave).max() * (0.35 if name == "touch" else 0.7)
         command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
                    "-c:a", "libvorbis", "-q:a", "4", "-fflags", "+bitexact", "-flags:a", "+bitexact"]
         if name in ("ringtone", "alarm", "hail"):

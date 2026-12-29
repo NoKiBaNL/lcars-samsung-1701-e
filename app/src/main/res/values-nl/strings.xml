@@ -144,5 +144,54 @@
         <item>Open de Telefoon-app, tik op de drie puntjes en kies Instellingen, dan Oproepachtergrond.</item>
         <item>Tik op Achtergrond, dan op het plusteken of Galerij, en kies het bestand uit het album Amber Console.</item>
         <item>Tik op Instellen als oproepachtergrond. Voeg daarna onderaan de geluiden toe en kies Amber Console Hail als beltoon.</item>
+        <item>Voor een favoriet: open het contact, tik op Meer, dan Oproepachtergrond bewerken, en kies de video met Admiral.</item>
+    </string-array>
+    <string name="save_call_ranks">Opslaan met wisselende rangen</string>
+    <string name="save_call_admiral">Admiral opslaan, voor favorieten</string>
+    <string name="ranks_text">Rangen tijdens gesprekken: een melding toont je favorieten als Admiral en geeft andere contacten bij elk gesprek een andere rang. De app heeft daarvoor toegang tot je contacten nodig en wordt de app voor nummerherkenning. De app blokkeert nooit een gesprek en bewaart of verstuurt niets over je gesprekken.</string>
+    <string name="ranks_on">Rangen tijdens gesprekken staan aan. Favorieten zijn Admiral, andere contacten krijgen bij elk gesprek een andere rang.</string>
+    <string name="ranks_start">Rangen tonen bij gesprekken</string>
+    <string name="ranks_stop">Rangen niet meer tonen</string>
+    <string name="ranks_denied">Zonder deze toegang kan de app geen rangen tonen</string>
+    <string name="ranks_channel">Rangen tijdens gesprekken</string>
+    <string name="incoming">Inkomende transmissie</string>
+    <string name="outgoing">Uitgaande transmissie</string>
+    <string name="calculator">Consolerekenmachine</string>
+    <string name="open_calculator">Rekenmachine openen</string>
+    <string name="sum_impossible">Kan niet</string>
+    <string name="key_clear">Alles wissen</string>
+    <string name="key_delete">Laatste wissen</string>
+    <string name="key_divide">Gedeeld door</string>
+    <string name="key_times">Keer</string>
+    <string name="key_minus">Min</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_equals">Is gelijk aan</string>
+    <string name="sound_touch">Aanraking</string>
+    <string name="message_sound">Geluid voor berichten</string>
+    <string name="samsung_apps">Samsung-apps</string>
+    <string name="samsung_apps_text">Deze apps nemen kleuren over uit het palet van de telefoon. Hun vorm blijft die van Samsung.</string>
+    <string name="quick_panel">Snelpaneel</string>
+    <string name="quick_panel_text">De kleuren komen uit Theme Park, met de codes hieronder. Vanaf One UI 8.5 kun je ook een beeld achter de grote onderdelen zetten.</string>
+    <string name="save_panel">Beelden voor snelpaneel opslaan</string>
+    <string-array name="palette_steps">
+        <item>Stel eerst de achtergrond voor het beginscherm van deze app in.</item>
+        <item>Open Instellingen, Achtergrond en stijl, Kleurenpalet, en kies het oranje palet.</item>
+        <item>Zet de telefoon op donkere stand bij Instellingen, Display.</item>
+    </string-array>
+    <string-array name="samsung_apps">
+        <item>•  Nemen kleuren over: Telefoon, Contacten, Berichten, Agenda, Klok, Rekenmachine, Instellingen en het toetsenbord.</item>
+        <item>•  Samsungs widgets voor klok, agenda en weer volgen het palet ook. De widgets van deze app passen beter.</item>
+        <item>•  Nemen weinig over: Galerij en Camera.</item>
+        <item>•  Rekenmachine: alleen de kleuren van de toetsen veranderen. Daarom heeft deze app een eigen rekenmachine.</item>
+    </string-array>
+    <string-array name="panel_steps">
+        <item>Installeer QuickStar in Good Lock en open Edit panel style (Paneelstijl bewerken).</item>
+        <item>Kies de helderheidsbalk of volumebalk en pak panel_slider uit de Galerij.</item>
+        <item>Kies de mediaspeler met panel_media en het knoppenvak met panel_buttons. Schuif en zoom tot het past en pas het toe.</item>
+    </string-array>
+    <string-array name="sound_steps">
+        <item>Berichten: voeg de geluiden toe, tik op Geluid voor berichten, kies de categorie voor berichten, dan Geluid en Amber Console Message.</item>
+        <item>Aanraken: de telefoon biedt alleen ingebouwde sets. Kies Retro bij Instellingen, Geluiden en trillingen, Systeemgeluid. Deze app speelt een eigen aanraakgeluid.</item>
+        <item>Toetsenbord: Keys Cafe in Good Lock heeft een tabblad Sound met andere toetsgeluiden.</item>
     </string-array>
 </resources>

@@ -14,7 +14,7 @@ Texts for the Galaxy Store. They leave out names of films, series and ships on p
 
 **English**
 
-> Turn your Galaxy into an amber console. Amber Console has wallpapers drawn for the exact size of your screen, 158 app icons, seven widgets, a quiet screen saver a call background and nine sounds.
+> Turn your Galaxy into an amber console. Amber Console has wallpapers drawn for the exact size of your screen, 158 app icons, seven widgets, a quiet screen saver call backgrounds, a calculator and ten sounds.
 >
 > - Wallpapers for the home screen and lock screen, still or moving
 > - Icons for Samsung, Google and many other apps, through Theme Park
@@ -26,7 +26,7 @@ Texts for the Galaxy Store. They leave out names of films, series and ships on p
 
 **Nederlands**
 
-> Maak van je Galaxy een amberkleurige console. Amber Console heeft achtergronden op de exacte maat van je scherm, 158 app-iconen, zeven widgets, een rustige schermbeveiliging een achtergrond voor gesprekken en negen geluiden.
+> Maak van je Galaxy een amberkleurige console. Amber Console heeft achtergronden op de exacte maat van je scherm, 158 app-iconen, zeven widgets, een rustige schermbeveiliging achtergronden voor gesprekken, een rekenmachine en tien geluiden.
 >
 > - Achtergronden voor beginscherm en vergrendelscherm, stilstaand of bewegend
 > - Iconen voor apps van Samsung, Google en veel andere makers, via Theme Park
@@ -35,3 +35,8 @@ Texts for the Galaxy Store. They leave out names of films, series and ships on p
 > - Geen advertenties, geen account, geen trackers
 >
 > Dit is een onafhankelijke app. De app is niet gemaakt of goedgekeurd door Samsung.
+
+**Permissions to explain in the store**
+
+- Contacts: only for "ranks during calls". The app works as a call screening app, finds the name that belongs to a number when a call starts, and shows it with a rank. A contact picker is not enough, because the app cannot know beforehand who will call.
+- Calendar: only for the agenda widget.

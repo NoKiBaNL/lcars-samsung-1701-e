@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.1.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.2.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -15,8 +15,10 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 | Icons | 158 app icons, 31 calendar days and a neutral block for all other apps |
 | Widgets | Clock with weather and battery, small clock, battery, agenda, weather, shortcuts and a decorative bar |
 | Screen saver | A quiet clock that moves a little every minute |
-| Phone calls | A moving or still background that turns a call into a transmission |
-| Sounds | Two ringtones, notification, message, alarm, confirmation, error, timer and channel open |
+| Phone calls | Backgrounds that turn a call into a transmission. Favourites are Admiral, other contacts get a changing rank |
+| Calculator | A calculator of its own, because the one of Samsung only takes over colours |
+| Quick panel | Pictures for the sliders, media player and button box, from One UI 8.5 |
+| Sounds | Two ringtones, notification, message, alarm, confirmation, error, timer, channel open and touch |
 | One UI | Colour codes for the quick panel, notifications, volume panel and keyboard |
 
 ![Widgets](docs/widgets.png)
@@ -67,7 +69,13 @@ Open **Amber Console** and set the parts from top to bottom.
 1. In Theme Park, choose **Icon > Create new > Iconpack > Third-party icon packs**.
 2. Pick Amber Console, save and apply. Repeat this after an update of the app.
 
-**Phone calls:** save a background in the app. Then open the Phone app and choose **three dots > Settings > Call background > Background**, and pick it from the Gallery. Choose **Amber Console Hail** as ringtone.
+**Phone calls:** save a background in the app. Then open the Phone app and choose **three dots > Settings > Call background > Background**, and pick it from the Gallery. Choose **Amber Console Hail** as ringtone. For a favourite, open the contact and choose **More > Edit call background** with the Admiral video.
+
+**Ranks with names:** tap **Show ranks during calls** in the app. A notification then shows, for example, "Admiral" with the name of a favourite. Android asks for access to contacts and to make this the app for caller ID. The app never blocks a call.
+
+**Quick panel:** save the pictures in the app, and pick them in QuickStar (Good Lock) under **Edit panel style**.
+
+**Samsung apps:** choose the orange palette under **Settings > Wallpaper and style > Color palette**. Phone, Contacts, Messages, Calendar, Clock, Calculator, Settings and the keyboard take over its colours.
 
 **Remove:** choose the default theme in Theme Park, tap **Remove the sounds from the phone** in the app, choose another wallpaper and call background, delete the album Amber Console from the Gallery and uninstall the app.
 
@@ -94,8 +102,10 @@ For a store you need a key of your own: **Build > Generate Signed App Bundle or 
 - The time in the clock widgets uses the narrow font of the phone, because Android does not allow an app font there.
 - The Always On Display cannot have a picture of its own. It can show the lock screen wallpaper.
 - One UI has one call background for incoming and outgoing calls. The name, photo and buttons on the call screen stay those of Samsung.
-- The moving call background is a video of the drawing in [`CallArt.java`](app/src/main/java/io/github/nokibanl/amberconsole/CallArt.java). It does not follow changed colours by itself; the still one does.
-- Touch, keyboard and charging sounds cannot be replaced.
+- The call background itself cannot know who is calling. The video with changing ranks therefore also shows for unknown numbers, and starts with the same rank. Only the notification knows contacts.
+- Shapes and fonts inside Samsung's own apps cannot be changed.
+- The moving call backgrounds are videos of the drawing in [`CallArt.java`](app/src/main/java/io/github/nokibanl/amberconsole/CallArt.java). They do not follow changed colours by themselves; the still one does.
+- Touch and charging sounds of the phone cannot be replaced. The app plays its own touch sound only on its own buttons. The keyboard offers a few sounds in Keys Cafe.
 - ANWB, Schiphol, Swapfiets and Buds have an icon, but you have to choose it by hand.
 - Battery and agenda widgets refresh about every 15 minutes, the weather about every hour.
 

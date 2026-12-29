@@ -145,5 +145,54 @@
         <item>Open the Phone app, tap the three dots and choose Settings, then Call background.</item>
         <item>Tap Background, then the plus sign or Gallery, and choose the file from the album Amber Console.</item>
         <item>Tap Set as call background. Then add the sounds below and choose Amber Console Hail as ringtone.</item>
+        <item>For a favourite: open the contact, tap More, then Edit call background, and choose the video with Admiral.</item>
+    </string-array>
+    <string name="save_call_ranks">Save with changing ranks</string>
+    <string name="save_call_admiral">Save Admiral, for favourites</string>
+    <string name="ranks_text">Ranks during calls: a notification shows your favourites as Admiral and gives other contacts another rank for every call. The app needs access to your contacts and becomes the app for caller ID. It never blocks a call, and it keeps and sends nothing about your calls.</string>
+    <string name="ranks_on">Ranks during calls are on. Favourites are Admiral, other contacts get another rank for every call.</string>
+    <string name="ranks_start">Show ranks during calls</string>
+    <string name="ranks_stop">Stop showing ranks</string>
+    <string name="ranks_denied">Without this access the app cannot show ranks</string>
+    <string name="ranks_channel">Ranks during calls</string>
+    <string name="incoming">Incoming transmission</string>
+    <string name="outgoing">Outgoing transmission</string>
+    <string name="calculator">Console calculator</string>
+    <string name="open_calculator">Open the calculator</string>
+    <string name="sum_impossible">Not possible</string>
+    <string name="key_clear">Clear</string>
+    <string name="key_delete">Delete one</string>
+    <string name="key_divide">Divided by</string>
+    <string name="key_times">Times</string>
+    <string name="key_minus">Minus</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_equals">Equals</string>
+    <string name="sound_touch">Touch</string>
+    <string name="message_sound">Sound for messages</string>
+    <string name="samsung_apps">Samsung apps</string>
+    <string name="samsung_apps_text">These apps take colours from the palette of the phone. Their shape stays that of Samsung.</string>
+    <string name="quick_panel">Quick panel</string>
+    <string name="quick_panel_text">Colours come from Theme Park, with the codes below. From One UI 8.5 you can also put a picture behind the large parts.</string>
+    <string name="save_panel">Save pictures for the quick panel</string>
+    <string-array name="palette_steps">
+        <item>Set the home screen wallpaper of this app first.</item>
+        <item>Open Settings, Wallpaper and style, Color palette, and choose the orange palette.</item>
+        <item>Set the phone to dark mode in Settings, Display.</item>
+    </string-array>
+    <string-array name="samsung_apps">
+        <item>•  Take over colours: Phone, Contacts, Messages, Calendar, Clock, Calculator, Settings and the keyboard.</item>
+        <item>•  Samsung widgets for clock, calendar and weather follow the palette too. The widgets of this app fit better.</item>
+        <item>•  Take over little: Gallery and Camera.</item>
+        <item>•  Calculator: only the colours of the keys change. That is why this app has a calculator of its own.</item>
+    </string-array>
+    <string-array name="panel_steps">
+        <item>Install QuickStar in Good Lock and open Edit panel style.</item>
+        <item>Choose the brightness slider or volume slider and pick panel_slider from the Gallery.</item>
+        <item>Choose the media player with panel_media, and the button box with panel_buttons. Move and zoom until it fits, then apply.</item>
+    </string-array>
+    <string-array name="sound_steps">
+        <item>Messages: add the sounds, tap Sound for messages, choose the message category, then Sound and Amber Console Message.</item>
+        <item>Touch: the phone only offers built-in sets. Choose Retro in Settings, Sounds and vibration, System sound. This app plays its own touch sound.</item>
+        <item>Keyboard: Keys Cafe in Good Lock has a Sound tab with other key sounds.</item>
     </string-array>
 </resources>

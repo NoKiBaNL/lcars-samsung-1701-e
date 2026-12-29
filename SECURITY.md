@@ -4,6 +4,10 @@
 
 Use [private vulnerability reporting](https://github.com/NoKiBaNL/lcars-samsung-1701-e/security/advisories/new) if it is available, or open an issue without details and ask for contact.
 
+## Changes after the review
+
+**1.2.0** adds access to contacts and the role for caller ID, both off until the user asks for them. The service accepts only Android itself, lets every call through before it does anything else, stores nothing about calls and hides names on a locked screen. The scans were repeated without new findings.
+
 ## Review of version 1.0.1
 
 Date: 29 December 2026. The whole source was read, and scanned with mobsfscan, Semgrep, Bandit, Ruff, detect-secrets and all warnings of the Java compiler. No open vulnerabilities are known.

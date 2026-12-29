@@ -6,6 +6,8 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 
+import java.util.Locale;
+
 /**
  * The background for phone calls. One UI uses the same one for incoming and outgoing calls,
  * so the words fit both. The Phone app puts the name at the top and its buttons at the bottom,
@@ -14,8 +16,12 @@ import android.graphics.Paint;
 final class CallArt {
     private CallArt() {}
 
-    /** @param turn from 0 to 1: the place in the loop. 0 and 1 look the same, so a video repeats without a jump. */
-    static void draw(Context context, Canvas canvas, int width, int height, float density, float turn) {
+    /**
+     * @param title the large word, for example a rank
+     * @param light 1 shows the title, 0 hides it. In between it fades, for a title that changes.
+     * @param turn  from 0 to 1: the place in the loop. 0 and 1 look the same, so a video repeats without a jump.
+     */
+    static void draw(Context context, Canvas canvas, int width, int height, float density, String title, float light, float turn) {
         canvas.drawColor(BACKGROUND);
         canvas.save();
         canvas.scale(density, density);
@@ -23,7 +29,7 @@ final class CallArt {
         Console c = new Console(context, canvas);
         bars(c, context.getString(R.string.call_label), w, h);
         emblem(c, w / 2, h * 0.44f, Math.min(92, w * 0.26f), turn);
-        c.text(context.getString(R.string.call_title), w / 2, h * 0.44f + 134, 44, ACTIVE, Paint.Align.CENTER, w - 40);
+        c.text(title.toUpperCase(Locale.ROOT), w / 2, h * 0.44f + 134, 44, Console.mix(BACKGROUND, ACTIVE, light), Paint.Align.CENTER, w - 40);
         c.text(context.getString(R.string.call_line), w / 2, h * 0.44f + 174, 20, TEXT, Paint.Align.CENTER, w - 40);
         canvas.restore();
     }

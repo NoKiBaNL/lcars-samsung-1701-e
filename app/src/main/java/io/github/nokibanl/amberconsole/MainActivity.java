@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.WallpaperManager;
+import android.app.role.RoleManager;
 import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -47,18 +48,20 @@ public class MainActivity extends Activity {
     /** Sent by the agenda widget. Other apps could send it too, but then only Android's own question appears. */
     static final String ASK_CALENDAR = "calendar";
     private static final String THEME_PARK = "com.samsung.android.themedesigner";
-    private static final int CALENDAR = 1;
+    private static final int CALENDAR = 1, RANKS = 2;
     /** Raise this after an important change to terms.txt, and everyone gets the question again. */
     private static final int TERMS_VERSION = 1;
 
     /** The column that all parts are added to. */
     private LinearLayout page;
+    private TouchSound touch;
     /** The sound that plays now, or null. */
     private MediaPlayer player;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        touch = new TouchSound(this);
         build();
         if (!agreed()) askAgreement();
         else if (state == null && getIntent().getBooleanExtra(ASK_CALENDAR, false) && !Agenda.allowed(this)) askCalendar();
@@ -96,6 +99,12 @@ public class MainActivity extends Activity {
                 }).show();
     }
 
+    @Override
+    protected void onDestroy() {
+        touch.release();
+        super.onDestroy();
+    }
+
     /** Builds the whole screen. It is short enough to simply build again after a change. */
     private void build() {
         final ScrollView scroll = new ScrollView(this);
@@ -124,6 +133,7 @@ public class MainActivity extends Activity {
         icons();
         widgets();
         sounds();
+        samsungApps();
         section(R.string.screensaver);
         text(R.string.screensaver_text, 16, Palette.TEXT, false);
         button(R.string.open_settings, Palette.AUX, open(new Intent(Settings.ACTION_DREAM_SETTINGS)));
@@ -201,35 +211,91 @@ public class MainActivity extends Activity {
         final Point screen = screen();
         int width = dp(130), height = Math.round((float) width * screen.y / screen.x);
         Bitmap small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        CallArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x, 0);
+        CallArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x,
+                getString(R.string.call_title), 1, 0);
         ImageView view = new ImageView(this);
         view.setImageBitmap(small);
         view.setContentDescription(getString(R.string.call_preview));
         page.addView(view, size(width, height));
-        button(R.string.save_call_video, Palette.FRAME, new View.OnClickListener() {
-            @Override
-            public void onClick(View clicked) {
-                work(R.string.call_saved, new Work() {
-                    @Override
-                    public void run() throws IOException {
-                        Gallery.saveVideo(MainActivity.this);
-                    }
-                });
-            }
-        });
+        video(R.string.save_call_video, R.raw.call, "call", Palette.FRAME);
+        video(R.string.save_call_ranks, R.raw.call_ranks, "ranks", Palette.AUX);
+        video(R.string.save_call_admiral, R.raw.call_admiral, "admiral", Palette.ACTIVE);
         button(R.string.save_call_image, Palette.BLOCK, new View.OnClickListener() {
             @Override
             public void onClick(View clicked) {
                 work(R.string.call_saved, new Work() {
                     @Override
                     public void run() throws IOException {
-                        Gallery.saveImage(MainActivity.this, screen.x, screen.y);
+                        Gallery.saveCallImage(MainActivity.this, screen.x, screen.y);
                     }
                 });
             }
         });
         steps(R.array.call_steps);
         button(R.string.open_phone, Palette.AUX, open(new Intent(Intent.ACTION_DIAL)));
+        ranks();
+    }
+
+    /** A button that puts one of the videos in the Gallery. */
+    private void video(int title, final int file, final String name, int color) {
+        button(title, color, new View.OnClickListener() {
+            @Override
+            public void onClick(View clicked) {
+                work(R.string.call_saved, new Work() {
+                    @Override
+                    public void run() throws IOException {
+                        Gallery.saveVideo(MainActivity.this, file, name);
+                    }
+                });
+            }
+        });
+    }
+
+    /** The notification with rank and name. It is off until the user asks for it. */
+    private void ranks() {
+        final boolean on = Ranks.active(this);
+        text(on ? R.string.ranks_on : R.string.ranks_text, 16, Palette.TEXT, false);
+        button(on ? R.string.ranks_stop : R.string.ranks_start, on ? Palette.DEEP : Palette.FRAME, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (on) {
+                    Ranks.set(MainActivity.this, false);
+                    rebuild();
+                } else {
+                    // Android skips the questions that were already answered with yes
+                    requestPermissions(new String[] {Manifest.permission.READ_CONTACTS, "android.permission.POST_NOTIFICATIONS"}, RANKS);
+                }
+            }
+        });
+    }
+
+    /** The second step for the ranks: Android asks whether this app may know about calls. */
+    private void askRole() {
+        if (!Ranks.mayReadContacts(this)) {
+            say(R.string.ranks_denied);
+        } else if (Ranks.hasRole(this)) {
+            finishRanks();
+        } else {
+            RoleManager roles = (RoleManager) getSystemService(ROLE_SERVICE);
+            if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING)) {
+                startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING), RANKS);
+            } else {
+                say(R.string.not_here);
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == RANKS) finishRanks();
+    }
+
+    private void finishRanks() {
+        boolean allowed = Ranks.hasRole(this);
+        Ranks.set(this, allowed);
+        if (!allowed) say(R.string.ranks_denied);
+        rebuild();
     }
 
     /** One UI has no setting for icon packs, so this part explains the way through Theme Park. */
@@ -306,6 +372,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request == RANKS) askRole();
         if (request != CALENDAR) return;
         // After two refusals Android stops asking, so say where it can still be changed
         if (!Agenda.allowed(this)) say(R.string.calendar_denied);
@@ -367,7 +434,47 @@ public class MainActivity extends Activity {
                 });
             }
         });
-        if (installed) button(R.string.choose_sounds, Palette.BLOCK, open(new Intent(Settings.ACTION_SOUND_SETTINGS)));
+        if (installed) {
+            button(R.string.choose_sounds, Palette.BLOCK, open(new Intent(Settings.ACTION_SOUND_SETTINGS)));
+            button(R.string.message_sound, Palette.AUX, new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    openMessageSound();
+                }
+            });
+        }
+        steps(R.array.sound_steps);
+    }
+
+    /** What the other apps of Samsung can take over, and what this app offers where they cannot. */
+    private void samsungApps() {
+        section(R.string.samsung_apps);
+        text(R.string.samsung_apps_text, 16, Palette.TEXT, false);
+        steps(R.array.palette_steps);
+        for (String line : getResources().getStringArray(R.array.samsung_apps)) text(0, 15, Palette.TEXT, false).setText(line);
+        button(R.string.open_calculator, Palette.FRAME, open(new Intent(this, CalculatorActivity.class)));
+        TextView panel = text(R.string.quick_panel, 22, Palette.ACTIVE, true);
+        heading(panel);
+        text(R.string.quick_panel_text, 16, Palette.TEXT, false);
+        button(R.string.save_panel, Palette.BLOCK, new View.OnClickListener() {
+            @Override
+            public void onClick(View clicked) {
+                work(R.string.call_saved, new Work() {
+                    @Override
+                    public void run() throws IOException {
+                        Gallery.savePanel(MainActivity.this);
+                    }
+                });
+            }
+        });
+        steps(R.array.panel_steps);
+    }
+
+    /** Opens the notification settings of the messages app, where its sound can be chosen. */
+    private void openMessageSound() {
+        String messages = android.provider.Telephony.Sms.getDefaultSmsPackage(this);
+        start(messages == null ? new Intent(Settings.ACTION_SOUND_SETTINGS)
+                : new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", messages));
     }
 
     /** Stops the sound and gives the player back to Android. */
@@ -556,7 +663,7 @@ public class MainActivity extends Activity {
         return view;
     }
 
-    private Button button(int string, int color, View.OnClickListener action) {
+    private Button button(int string, int color, final View.OnClickListener action) {
         Button view = new Button(this);
         view.setText(string);
         view.setTextColor(Palette.ON_BLOCK);
@@ -569,7 +676,14 @@ public class MainActivity extends Activity {
         view.setStateListAnimator(null);
         view.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(0x66000000), shape(color), null));
-        view.setOnClickListener(action);
+        TouchSound.quiet(view);
+        view.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View clicked) {
+                touch.play();
+                action.onClick(clicked);
+            }
+        });
         page.addView(view, spaced(6));
         return view;
     }

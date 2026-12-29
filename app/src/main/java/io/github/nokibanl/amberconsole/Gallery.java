@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/** Puts the call backgrounds in the Gallery, because the Phone app of Samsung picks them there. */
+/** Puts pictures and videos in the Gallery, because the apps of Samsung pick them there. */
 final class Gallery {
     /** Something that writes a file. */
     private interface Writer {
@@ -22,11 +22,12 @@ final class Gallery {
 
     private Gallery() {}
 
-    static void saveVideo(final Context context) throws IOException {
-        save(context, "video", MediaStore.Video.Media.EXTERNAL_CONTENT_URI, "amber_console_call.mp4", "video/mp4", "Movies/Amber Console", new Writer() {
+    /** @param name part of the file name, so the videos stay apart in the Gallery */
+    static void saveVideo(final Context context, final int file, String name) throws IOException {
+        save(context, "video_" + name, MediaStore.Video.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".mp4", "video/mp4", "Movies/Amber Console", new Writer() {
             @Override
             public void write(OutputStream out) throws IOException {
-                try (InputStream in = context.getResources().openRawResource(R.raw.call)) {
+                try (InputStream in = context.getResources().openRawResource(file)) {
                     byte[] part = new byte[8192];
                     for (int read; (read = in.read(part)) > 0; ) out.write(part, 0, read);
                 }
@@ -35,10 +36,25 @@ final class Gallery {
     }
 
     /** The still image is drawn here, for the exact size of the screen. */
-    static void saveImage(final Context context, int width, int height) throws IOException {
-        final Bitmap image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        CallArt.draw(context, new Canvas(image), width, height, context.getResources().getDisplayMetrics().density, 0);
-        save(context, "image", MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "amber_console_call.png", "image/png", "Pictures/Amber Console", new Writer() {
+    static void saveCallImage(Context context, int width, int height) throws IOException {
+        Bitmap image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        CallArt.draw(context, new Canvas(image), width, height, context.getResources().getDisplayMetrics().density,
+                context.getString(R.string.call_title), 1, 0);
+        saveImage(context, "call", image);
+    }
+
+    /** The three pictures for the quick panel. */
+    static void savePanel(Context context) throws IOException {
+        float scale = 4; // Sharp enough for every S25
+        for (int i = 0; i < PanelArt.NAMES.length; i++) {
+            Bitmap image = Bitmap.createBitmap(Math.round(PanelArt.SIZES[i][0] * scale), Math.round(PanelArt.SIZES[i][1] * scale), Bitmap.Config.ARGB_8888);
+            PanelArt.draw(context, new Canvas(image), i, scale);
+            saveImage(context, "panel_" + PanelArt.NAMES[i], image);
+        }
+    }
+
+    private static void saveImage(Context context, String name, final Bitmap image) throws IOException {
+        save(context, "image_" + name, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".png", "image/png", "Pictures/Amber Console", new Writer() {
             @Override
             public void write(OutputStream out) throws IOException {
                 if (!image.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IOException("The image could not be saved");

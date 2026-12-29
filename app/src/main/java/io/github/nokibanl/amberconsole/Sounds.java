@@ -16,12 +16,12 @@ import java.util.Set;
 /** Puts the sounds in the normal lists of the phone, and takes them out again. */
 final class Sounds {
     /** The files, their names on the screen and their names in the phone, all in the same order. */
-    static final int[] FILES = {R.raw.ringtone, R.raw.notification, R.raw.message, R.raw.alarm, R.raw.confirm, R.raw.error, R.raw.timer, R.raw.hail, R.raw.channel};
+    static final int[] FILES = {R.raw.ringtone, R.raw.notification, R.raw.message, R.raw.alarm, R.raw.confirm, R.raw.error, R.raw.timer, R.raw.hail, R.raw.channel, R.raw.touch};
     static final int[] NAMES = {R.string.sound_ringtone, R.string.sound_notification, R.string.sound_message, R.string.sound_alarm,
-            R.string.sound_confirm, R.string.sound_error, R.string.sound_timer, R.string.sound_hail, R.string.sound_channel};
-    private static final String[] TITLES = {"Ringtone", "Notification", "Message", "Alarm", "Confirm", "Error", "Timer", "Hail", "Channel"};
+            R.string.sound_confirm, R.string.sound_error, R.string.sound_timer, R.string.sound_hail, R.string.sound_channel, R.string.sound_touch};
+    private static final String[] TITLES = {"Ringtone", "Notification", "Message", "Alarm", "Confirm", "Error", "Timer", "Hail", "Channel", "Touch"};
     /** In which list of the phone each sound belongs: r = ringtone, a = alarm, n = notification. */
-    private static final String LISTS = "rnnannarn";
+    private static final String LISTS = "rnnannarnn";
     /** Where the addresses of the added files are kept, so that exactly those can be removed. */
     private static final String ADDED = "added";
 
