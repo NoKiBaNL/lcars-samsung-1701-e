@@ -12,7 +12,7 @@
     <string name="moving_text">Now and then a block dims and lights up again. It stops in power saving and when animations are off.</string>
     <string name="wallpaper_done">The wallpaper is set</string>
     <string name="icons">Icons</string>
-    <string name="icons_text">158 app icons, plus a neutral block for every other app. One UI needs the free app Theme Park for this.</string>
+    <string name="icons_text">158 app icons, 44 other versions and 15 icons for folders, plus a neutral block for every other app. One UI needs the free app Theme Park for this.</string>
     <string name="open_theme_park">Open Theme Park</string>
     <string name="widgets">Widgets</string>
     <string name="widgets_text">Tap a widget to put it on your home screen. You can change its size there.</string>
@@ -104,29 +104,33 @@
     </string-array>
     <string-array name="colours">
         <item>Quick panel</item>
-        <item>Background|#000000</item>
-        <item>Button, on|#F3B77A</item>
-        <item>Button, off|#2B1B27</item>
-        <item>Icon on a lit button|#000000</item>
-        <item>Icon on a dark button|#EF9A72</item>
-        <item>Text|#EF9A72</item>
-        <item>Brightness slider|#EC943A</item>
+        <item>Background|BLACK</item>
+        <item>Button, on|ACTIVE</item>
+        <item>Button, off|SURFACE</item>
+        <item>Icon on a lit button|BLACK</item>
+        <item>Icon on a dark button|TEXT</item>
+        <item>Text|TEXT</item>
+        <item>Brightness slider|FRAME</item>
         <item>Notifications</item>
-        <item>Background|#2B1B27</item>
-        <item>Title|#F3B77A</item>
-        <item>Text|#EF9A72</item>
+        <item>Background|SURFACE</item>
+        <item>Title|ACTIVE</item>
+        <item>Text|TEXT</item>
         <item>Volume panel</item>
-        <item>Background|#2B1B27</item>
-        <item>Slider|#C082A9</item>
-        <item>Icon|#000000</item>
+        <item>Background|SURFACE</item>
+        <item>Slider|BLOCK</item>
+        <item>Icon|BLACK</item>
         <item>Keyboard</item>
-        <item>Background|#000000</item>
-        <item>Letters|#C082A9</item>
-        <item>Numbers|#9C698A</item>
-        <item>Shift, delete, enter|#EC943A</item>
-        <item>Symbols and comma|#C47D69</item>
-        <item>Space bar|#F3B77A</item>
-        <item>Text on the keys|#000000</item>
+        <item>Background|BLACK</item>
+        <item>Letters|BLOCK</item>
+        <item>Numbers|DEEP</item>
+        <item>Shift, delete, enter|FRAME</item>
+        <item>Symbols and comma|AUX</item>
+        <item>Space bar|ACTIVE</item>
+        <item>Text on the keys|BLACK</item>
+        <item>Edges and clock</item>
+        <item>Edge lighting|FRAME</item>
+        <item>Second colour for the edge|BLOCK</item>
+        <item>Clock|ACTIVE</item>
     </string-array>
     <string name="calls">Phone calls</string>
     <string name="calls_text">Makes a call look like an incoming transmission. The same background shows for incoming and outgoing calls.</string>
@@ -175,8 +179,8 @@
     <string name="quick_panel_text">Colours come from Theme Park, with the codes below. From One UI 8.5 you can also put a picture behind the large parts.</string>
     <string name="save_panel">Save pictures for the quick panel</string>
     <string-array name="palette_steps">
-        <item>Set the home screen wallpaper of this app first.</item>
-        <item>Open Settings, Wallpaper and style, Color palette, and choose the orange palette.</item>
+        <item>Set the home screen wallpaper of this app first, in the colours that you want.</item>
+        <item>Open Settings, Wallpaper and style, Color palette, and choose the palette that fits, such as orange for Amber.</item>
         <item>Set the phone to dark mode in Settings, Display.</item>
     </string-array>
     <string-array name="samsung_apps">
@@ -194,5 +198,60 @@
         <item>Messages: add the sounds, tap Sound for messages, choose the message category, then Sound and Amber Console Message.</item>
         <item>Touch: the phone only offers built-in sets. Choose Retro in Settings, Sounds and vibration, System sound. This app plays its own touch sound.</item>
         <item>Keyboard: Keys Cafe in Good Lock has a Sound tab with other key sounds.</item>
+    </string-array>
+    <string name="scheme_amber">Amber</string>
+    <string name="scheme_classic">Classic</string>
+    <string name="scheme_blue">Blue</string>
+    <string name="scheme_slate">Slate</string>
+    <string name="scheme_steel">Steel</string>
+    <string name="red_alert">Red Alert</string>
+    <string name="look">Colours and Red Alert</string>
+    <string name="look_text">One choice changes the wallpapers, widgets, screen saver, calculator and this app. A wallpaper that is not from this app stays as it is.</string>
+    <string name="scheme_chosen">%1$s, chosen</string>
+    <string name="alert_on">Switch Red Alert on</string>
+    <string name="alert_off">Switch Red Alert off</string>
+    <string name="alert_text">Red Alert makes everything red and plays a signal. The moving wallpaper then pulses slowly. On silent you hear nothing.</string>
+    <string name="alert_auto">Red Alert wallpaper by itself</string>
+    <string name="tiles">Buttons in the quick panel</string>
+    <string name="tiles_text">Tap a button to add it to the quick panel. Android asks you to confirm.</string>
+    <string name="tile_colours">Console colours</string>
+    <string name="tile_added">The button is in the quick panel</string>
+    <string name="design_text">Tap a design, and set it with the buttons below. The two screens can have different ones.</string>
+    <string name="design_chosen">Design %1$s, chosen</string>
+    <string name="design_name">Design %1$s</string>
+    <string name="save_wallpapers">Save both in the Gallery</string>
+    <string name="saved">Saved in the Gallery</string>
+    <string name="save_call_admiral_image">Save Admiral, still</string>
+    <string name="call_colours">The moving backgrounds are always amber. The still ones have the colours that you chose.</string>
+    <string name="open_icons">Search icons and missing apps</string>
+    <string name="icons_colours">The icons in this app are always amber. For the other colours there are separate small apps, called Amber Console Icons.</string>
+    <string name="search_icons">Search by name</string>
+    <string name="show_missing">My apps without an icon</string>
+    <string name="show_all">All icons</string>
+    <string name="share_missing">Share this list</string>
+    <string name="missing_count">%1$d of your %2$d apps have an icon of their own. The others get the neutral block. This list stays on your phone until you share it.</string>
+    <string name="missing_none">All your apps have an icon of their own.</string>
+    <string name="missing_title">Apps without an icon in Amber Console</string>
+    <string name="no_icons">No icon with this name</string>
+    <string name="save_icon">Save in the Gallery</string>
+    <string name="icon_by_hand">To give an app this icon: open your icon theme in Theme Park, choose Edit, the three dots and Change icons, and tap the app.</string>
+    <string name="more">Edges, navigation bar and clock</string>
+    <string name="more_text">These parts of Samsung have no pictures, only colours. Tap a colour in the list below to copy it. Names of menus can differ a little.</string>
+    <string-array name="designs">
+        <item>Frame</item>
+        <item>Rail</item>
+        <item>Rings</item>
+        <item>Lines</item>
+    </string-array>
+    <string-array name="alert_steps">
+        <item>Switch Red Alert on, tap Save both in the Gallery under Wallpapers, and switch it off again.</item>
+        <item>Open Settings, Modes and Routines, Routines, and tap the plus sign.</item>
+        <item>Under If, choose for example a battery level below 15%.</item>
+        <item>Under Then, choose Wallpaper and Change Lock screen wallpaper, and pick lock_red_alert. Do the same for the home screen with home_red_alert.</item>
+    </string-array>
+    <string-array name="more_steps">
+        <item>Edge lighting: open Settings, Notifications, Notification pop-up style, and choose Brief. In Edge Lighting+ of Good Lock you then set the effect, colour, width and duration.</item>
+        <item>Navigation bar: switch on NavStar in Good Lock. With buttons you can choose other icons there. Its colour follows the app that is open.</item>
+        <item>Clock: hold the lock screen, tap the clock and choose a narrow font and the colour for Clock. ClockFace in Good Lock has more clocks, and with the plus sign you make your own.</item>
     </string-array>
 </resources>

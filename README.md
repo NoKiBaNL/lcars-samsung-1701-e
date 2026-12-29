@@ -1,31 +1,49 @@
 # LCARS 1701-E for Samsung Galaxy
 
-A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpapers, app icons, widgets, a screen saver and sounds. The app itself is called **Amber Console**.
+A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpapers, app icons, widgets, a screen saver and sounds, in the colours of five ships and with a Red Alert. The app itself is called **Amber Console**.
 
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.2.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.3.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
 | Part | What you get |
 | --- | --- |
-| Wallpapers | Home and lock screen, drawn for the exact size of your screen. Also a moving version |
-| Icons | 158 app icons, 31 calendar days and a neutral block for all other apps |
+| Colours | Five sets for wallpapers, widgets, screen saver, calculator and still call backgrounds |
+| Red Alert | Everything turns red with a signal of its own, from the app or the quick panel |
+| Wallpapers | Four designs for home and lock screen, drawn for the exact size of your screen. Also moving |
+| Icons | 158 app icons, 44 other versions, 15 folders, 31 calendar days and a neutral block for all other apps |
+| Icon search | Find an icon by name, and see which of your own apps have none yet |
 | Widgets | Clock with weather and battery, small clock, battery, agenda, weather, shortcuts and a decorative bar |
 | Screen saver | A quiet clock that moves a little every minute |
 | Phone calls | Backgrounds that turn a call into a transmission. Favourites are Admiral, other contacts get a changing rank |
 | Calculator | A calculator of its own, because the one of Samsung only takes over colours |
-| Quick panel | Pictures for the sliders, media player and button box, from One UI 8.5 |
-| Sounds | Two ringtones, notification, message, alarm, confirmation, error, timer, channel open and touch |
-| One UI | Colour codes for the quick panel, notifications, volume panel and keyboard |
+| Quick panel | Buttons for Red Alert, colours and calculator. Pictures for the sliders, media player and button box, from One UI 8.5 |
+| Sounds | Two ringtones, notification, message, alarm, confirmation, error, timer, channel open, touch and Red Alert |
+| One UI | Colour codes for the quick panel, notifications, volume panel, keyboard, edge lighting and clock |
+| Watch face | A separate app for a Galaxy Watch, with the same colours |
+
+![The colours and the four designs](docs/colours.png)
+
+The names in the app are neutral on purpose, because the names of the ships are trademarks:
+
+| In the app | Based on the colours of |
+| --- | --- |
+| Amber | Enterprise 1701-E |
+| Classic | Enterprise 1701-D |
+| Blue | Enterprise 1701-E in Nemesis |
+| Slate | Voyager 74656 |
+| Steel | Titan 80102 |
 
 ![Widgets](docs/widgets.png)
 
 ![Icons](docs/icons.png)
 
 ![Call background](docs/calls.png)
+
+![Watch face](docs/watch.png)
 
 The app is in English and Dutch.
 
@@ -69,13 +87,17 @@ Open **Amber Console** and set the parts from top to bottom.
 1. In Theme Park, choose **Icon > Create new > Iconpack > Third-party icon packs**.
 2. Pick Amber Console, save and apply. Repeat this after an update of the app.
 
+The icons in the main app are amber. For another colour, install the icon app of that colour and pick it in the same place. To choose another version of one icon, open your icon theme in Theme Park and choose **Edit > three dots > Change icons**.
+
+**Red Alert by itself:** switch Red Alert on, save the wallpapers in the Gallery and switch it off. Then make a routine in **Settings > Modes and Routines**, for example with a low battery as **If** and the red wallpaper as **Then**.
+
 **Phone calls:** save a background in the app. Then open the Phone app and choose **three dots > Settings > Call background > Background**, and pick it from the Gallery. Choose **Amber Console Hail** as ringtone. For a favourite, open the contact and choose **More > Edit call background** with the Admiral video.
 
 **Ranks with names:** tap **Show ranks during calls** in the app. A notification then shows, for example, "Admiral" with the name of a favourite. Android asks for access to contacts and to make this the app for caller ID. The app never blocks a call.
 
 **Quick panel:** save the pictures in the app, and pick them in QuickStar (Good Lock) under **Edit panel style**.
 
-**Samsung apps:** choose the orange palette under **Settings > Wallpaper and style > Color palette**. Phone, Contacts, Messages, Calendar, Clock, Calculator, Settings and the keyboard take over its colours.
+**Samsung apps:** choose the palette that fits your colours, such as orange for Amber, under **Settings > Wallpaper and style > Color palette**. Phone, Contacts, Messages, Calendar, Clock, Calculator, Settings and the keyboard take over its colours.
 
 **Remove:** choose the default theme in Theme Park, tap **Remove the sounds from the phone** in the app, choose another wallpaper and call background, delete the album Amber Console from the Gallery and uninstall the app.
 
@@ -87,16 +109,31 @@ Open the folder in a current version of Android Studio and choose **Build > Gene
 ./gradlew assembleDebug
 ```
 
+This builds three modules:
+
+| Module | Result |
+| --- | --- |
+| `app` | Amber Console |
+| `iconpack` | Four icon apps: Classic, Blue, Slate and Steel |
+| `watch` | The watch face, for Wear OS 4 or newer |
+
+In a store, each app needs a listing of its own. You only need `app`; the others are optional.
+
 For a store you need a key of your own: **Build > Generate Signed App Bundle or APK > Create new**. Keep that key and its password safe and outside this folder. Without it you can never update the app.
 
 ## Change it
 
-- **Colours:** [`Palette.java`](app/src/main/java/io/github/nokibanl/amberconsole/Palette.java) for the app, and the list at the top of [`tools/build_icons.mjs`](tools/build_icons.mjs) for the icons.
-- **Icons:** add a line to [`tools/icons.txt`](tools/icons.txt) and run `tools/build_icons.mjs`. The top of that file says how.
+- **Colours:** [`Palette.java`](app/src/main/java/io/github/nokibanl/amberconsole/Palette.java) for the app, and the list at the top of [`tools/build_icons.mjs`](tools/build_icons.mjs) for the icons. Run `tools/build_watch.py` for the watch face.
+- **Icons:** add a line to [`tools/icons.txt`](tools/icons.txt) or [`tools/folders.txt`](tools/folders.txt) and run `tools/build_icons.mjs`. The top of that file says how.
 - **Sounds:** change the notes in [`tools/build_sounds.py`](tools/build_sounds.py) and run it.
 - **Language:** copy `app/src/main/res/values/strings.xml` to a folder such as `values-de` and translate it.
 
 ## Known limits
+
+- Icons do not change colour by themselves, also not during Red Alert. Theme Park makes a copy of them when you apply them.
+- One UI Home has no place for folder icons, so those are for other launchers.
+- Red Alert only changes a wallpaper that this app has set. It never replaces your own photo.
+- Edge lighting, the navigation bar and the clock only take colours, which you set by hand.
 
 - The quick panel, keyboard and volume panel keep Samsung's shapes. Only their colours change, by hand in Theme Park.
 - The time in the clock widgets uses the narrow font of the phone, because Android does not allow an app font there.

@@ -93,6 +93,9 @@ public abstract class ConsoleWidget extends AppWidgetProvider {
             float date = Math.min(18, Math.max(12, time * 0.32f));
             views.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, time);
             views.setTextViewTextSize(R.id.date, TypedValue.COMPLEX_UNIT_DIP, date);
+            // The layout holds the first scheme, so the colours of now are set here
+            views.setTextColor(R.id.time, Palette.ACTIVE);
+            views.setTextColor(R.id.date, Palette.TEXT);
             String pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEdMMMM");
             views.setCharSequence(R.id.date, "setFormat12Hour", pattern);
             views.setCharSequence(R.id.date, "setFormat24Hour", pattern);

@@ -11,7 +11,7 @@
     <string name="moving_text">Af en toe dimt een blok en licht het weer op. Dit stopt bij energiebesparing en als animaties uit staan.</string>
     <string name="wallpaper_done">De achtergrond is ingesteld</string>
     <string name="icons">Iconen</string>
-    <string name="icons_text">158 app-iconen, plus een neutraal blok voor elke andere app. One UI heeft hiervoor de gratis app Theme Park nodig.</string>
+    <string name="icons_text">158 app-iconen, 44 andere versies en 15 iconen voor mappen, plus een neutraal blok voor elke andere app. One UI heeft hiervoor de gratis app Theme Park nodig.</string>
     <string name="open_theme_park">Theme Park openen</string>
     <string name="widgets">Widgets</string>
     <string name="widgets_text">Tik op een widget om hem op je beginscherm te zetten. Daar kun je de grootte aanpassen.</string>
@@ -103,29 +103,33 @@
     </string-array>
     <string-array name="colours">
         <item>Snelpaneel</item>
-        <item>Achtergrond|#000000</item>
-        <item>Knop, aan|#F3B77A</item>
-        <item>Knop, uit|#2B1B27</item>
-        <item>Icoon op knop die aan is|#000000</item>
-        <item>Icoon op knop die uit is|#EF9A72</item>
-        <item>Tekst|#EF9A72</item>
-        <item>Helderheidsbalk|#EC943A</item>
+        <item>Achtergrond|BLACK</item>
+        <item>Knop, aan|ACTIVE</item>
+        <item>Knop, uit|SURFACE</item>
+        <item>Icoon op knop die aan is|BLACK</item>
+        <item>Icoon op knop die uit is|TEXT</item>
+        <item>Tekst|TEXT</item>
+        <item>Helderheidsbalk|FRAME</item>
         <item>Meldingen</item>
-        <item>Achtergrond|#2B1B27</item>
-        <item>Titel|#F3B77A</item>
-        <item>Tekst|#EF9A72</item>
+        <item>Achtergrond|SURFACE</item>
+        <item>Titel|ACTIVE</item>
+        <item>Tekst|TEXT</item>
         <item>Volumepaneel</item>
-        <item>Achtergrond|#2B1B27</item>
-        <item>Schuif|#C082A9</item>
-        <item>Icoon|#000000</item>
+        <item>Achtergrond|SURFACE</item>
+        <item>Schuif|BLOCK</item>
+        <item>Icoon|BLACK</item>
         <item>Toetsenbord</item>
-        <item>Achtergrond|#000000</item>
-        <item>Letters|#C082A9</item>
-        <item>Cijfers|#9C698A</item>
-        <item>Shift, wissen, enter|#EC943A</item>
-        <item>Symbolen en komma|#C47D69</item>
-        <item>Spatiebalk|#F3B77A</item>
-        <item>Tekst op toetsen|#000000</item>
+        <item>Achtergrond|BLACK</item>
+        <item>Letters|BLOCK</item>
+        <item>Cijfers|DEEP</item>
+        <item>Shift, wissen, enter|FRAME</item>
+        <item>Symbolen en komma|AUX</item>
+        <item>Spatiebalk|ACTIVE</item>
+        <item>Tekst op toetsen|BLACK</item>
+        <item>Schermrand en klok</item>
+        <item>Schermrand|FRAME</item>
+        <item>Tweede kleur voor de rand|BLOCK</item>
+        <item>Klok|ACTIVE</item>
     </string-array>
     <string name="calls">Telefoongesprekken</string>
     <string name="calls_text">Laat een gesprek eruitzien als een binnenkomende transmissie. Dezelfde achtergrond verschijnt bij inkomende en uitgaande gesprekken.</string>
@@ -174,8 +178,8 @@
     <string name="quick_panel_text">De kleuren komen uit Theme Park, met de codes hieronder. Vanaf One UI 8.5 kun je ook een beeld achter de grote onderdelen zetten.</string>
     <string name="save_panel">Beelden voor snelpaneel opslaan</string>
     <string-array name="palette_steps">
-        <item>Stel eerst de achtergrond voor het beginscherm van deze app in.</item>
-        <item>Open Instellingen, Achtergrond en stijl, Kleurenpalet, en kies het oranje palet.</item>
+        <item>Stel eerst de achtergrond voor het beginscherm van deze app in, in de kleuren die je wilt.</item>
+        <item>Open Instellingen, Achtergrond en stijl, Kleurenpalet, en kies het palet dat past, zoals oranje bij Amber.</item>
         <item>Zet de telefoon op donkere stand bij Instellingen, Display.</item>
     </string-array>
     <string-array name="samsung_apps">
@@ -193,5 +197,60 @@
         <item>Berichten: voeg de geluiden toe, tik op Geluid voor berichten, kies de categorie voor berichten, dan Geluid en Amber Console Message.</item>
         <item>Aanraken: de telefoon biedt alleen ingebouwde sets. Kies Retro bij Instellingen, Geluiden en trillingen, Systeemgeluid. Deze app speelt een eigen aanraakgeluid.</item>
         <item>Toetsenbord: Keys Cafe in Good Lock heeft een tabblad Sound met andere toetsgeluiden.</item>
+    </string-array>
+    <string name="scheme_amber">Amber</string>
+    <string name="scheme_classic">Klassiek</string>
+    <string name="scheme_blue">Blauw</string>
+    <string name="scheme_slate">Leisteen</string>
+    <string name="scheme_steel">Staal</string>
+    <string name="red_alert">Red Alert</string>
+    <string name="look">Kleuren en Red Alert</string>
+    <string name="look_text">Eén keuze verandert de achtergronden, widgets, schermbeveiliging, rekenmachine en deze app. Een achtergrond die niet van deze app is, blijft staan.</string>
+    <string name="scheme_chosen">%1$s, gekozen</string>
+    <string name="alert_on">Red Alert inschakelen</string>
+    <string name="alert_off">Red Alert uitschakelen</string>
+    <string name="alert_text">Red Alert maakt alles rood en speelt een signaal. De bewegende achtergrond pulseert dan langzaam. Staat de telefoon op stil, dan hoor je niets.</string>
+    <string name="alert_auto">Red Alert-achtergrond vanzelf</string>
+    <string name="tiles">Knoppen in het snelpaneel</string>
+    <string name="tiles_text">Tik op een knop om hem aan het snelpaneel toe te voegen. Android vraagt om een bevestiging.</string>
+    <string name="tile_colours">Consolekleuren</string>
+    <string name="tile_added">De knop staat in het snelpaneel</string>
+    <string name="design_text">Tik op een ontwerp en stel het in met de knoppen eronder. De twee schermen mogen verschillen.</string>
+    <string name="design_chosen">Ontwerp %1$s, gekozen</string>
+    <string name="design_name">Ontwerp %1$s</string>
+    <string name="save_wallpapers">Beide opslaan in Galerij</string>
+    <string name="saved">Opgeslagen in Galerij</string>
+    <string name="save_call_admiral_image">Admiral opslaan, stilstaand</string>
+    <string name="call_colours">De bewegende achtergronden zijn altijd amber. De stilstaande hebben de kleuren die je koos.</string>
+    <string name="open_icons">Iconen zoeken en ontbrekende apps</string>
+    <string name="icons_colours">De iconen in deze app zijn altijd amber. Voor de andere kleuren zijn er aparte kleine apps, met de naam Amber Console Icons.</string>
+    <string name="search_icons">Zoek op naam</string>
+    <string name="show_missing">Mijn apps zonder icoon</string>
+    <string name="show_all">Alle iconen</string>
+    <string name="share_missing">Deze lijst delen</string>
+    <string name="missing_count">%1$d van je %2$d apps hebben een eigen icoon. De andere krijgen het neutrale blok. Deze lijst blijft op je telefoon tot je hem deelt.</string>
+    <string name="missing_none">Al je apps hebben een eigen icoon.</string>
+    <string name="missing_title">Apps zonder icoon in Amber Console</string>
+    <string name="no_icons">Geen icoon met deze naam</string>
+    <string name="save_icon">Opslaan in Galerij</string>
+    <string name="icon_by_hand">Zo geef je een app dit icoon: open je icoonthema in Theme Park, kies Edit (Bewerken), de drie puntjes en Change icons (Pictogrammen wijzigen), en tik op de app.</string>
+    <string name="more">Schermrand, navigatiebalk en klok</string>
+    <string name="more_text">Deze onderdelen van Samsung hebben geen beelden, alleen kleuren. Tik in de lijst hieronder op een kleur om hem te kopiëren. Namen van menu\'s kunnen iets afwijken.</string>
+    <string-array name="designs">
+        <item>Kader</item>
+        <item>Rail</item>
+        <item>Ringen</item>
+        <item>Lijnen</item>
+    </string-array>
+    <string-array name="alert_steps">
+        <item>Zet Red Alert aan, tik bij Achtergronden op Beide opslaan in Galerij en zet het weer uit.</item>
+        <item>Open Instellingen, Modi en routines, Routines, en tik op het plusteken.</item>
+        <item>Kies onder Als bijvoorbeeld een accuniveau onder 15%.</item>
+        <item>Kies onder Dan de optie Achtergrond, dan die voor het vergrendelscherm, en pak lock_red_alert. Doe hetzelfde voor het beginscherm met home_red_alert.</item>
+    </string-array>
+    <string-array name="more_steps">
+        <item>Schermrand: open Instellingen, Meldingen, Pop-upstijl voor meldingen, en kies Kort. In Edge Lighting+ van Good Lock stel je daarna effect, kleur, breedte en duur in.</item>
+        <item>Navigatiebalk: zet NavStar aan in Good Lock. Gebruik je knoppen, dan kun je daar andere iconen kiezen. De kleur volgt de app die open is.</item>
+        <item>Klok: houd het vergrendelscherm vast, tik op de klok en kies een smal lettertype en de kleur bij Klok. ClockFace in Good Lock heeft meer klokken, en met het plusteken maak je er zelf een.</item>
     </string-array>
 </resources>

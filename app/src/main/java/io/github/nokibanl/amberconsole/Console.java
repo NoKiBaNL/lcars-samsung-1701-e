@@ -14,13 +14,15 @@ import android.graphics.Typeface;
  */
 final class Console {
     static final float GAP = 4;
+    /** For "dimmed": every segment. */
+    static final int ALL = -2;
     private static Typeface font;
 
     final Canvas canvas;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
 
-    /** The segment that dims, or -1. Used by the moving wallpaper. */
+    /** The segment that dims, ALL, or -1 for none. Used by the moving wallpaper. */
     int dimmed = -1;
     /** 0 is the normal colour, 1 is black. */
     float dimming;
@@ -44,7 +46,9 @@ final class Console {
 
     /** Counts the segment and sets its colour. Counting makes it possible to dim one of them. */
     private void nextSegment(int color) {
-        paint.setColor(count++ == dimmed ? mix(color, Palette.BACKGROUND, dimming) : color);
+        boolean dim = dimmed == ALL || dimmed == count;
+        count++;
+        paint.setColor(dim ? mix(color, Palette.BACKGROUND, dimming) : color);
     }
 
     /** A colour between two others: 0 gives the first, 1 the second. */

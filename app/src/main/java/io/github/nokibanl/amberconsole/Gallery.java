@@ -35,12 +35,25 @@ final class Gallery {
         });
     }
 
-    /** The still image is drawn here, for the exact size of the screen. */
-    static void saveCallImage(Context context, int width, int height) throws IOException {
+    /**
+     * The still image is drawn here, for the exact size of the screen and in the colours of now.
+     *
+     * @param name  part of the file name
+     * @param title the large word in the image
+     */
+    static void saveCallImage(Context context, String name, String title, int width, int height) throws IOException {
         Bitmap image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         CallArt.draw(context, new Canvas(image), width, height, context.getResources().getDisplayMetrics().density,
-                context.getString(R.string.call_title), 1, 0);
-        saveImage(context, "call", image);
+                title, 1, 0);
+        saveImage(context, name, image);
+    }
+
+    /** Both wallpapers in the colours of now, for Modes and Routines. Every scheme gets files of its own. */
+    static void saveWallpapers(Context context, int design, int width, int height) throws IOException {
+        String[] schemes = {"amber", "classic", "blue", "slate", "steel", "red_alert"};
+        String scheme = schemes[Look.current(context)];
+        saveImage(context, "home_" + scheme, Wallpapers.image(context, false, design, width, height));
+        saveImage(context, "lock_" + scheme, Wallpapers.image(context, true, design, width, height));
     }
 
     /** The three pictures for the quick panel. */
@@ -53,7 +66,7 @@ final class Gallery {
         }
     }
 
-    private static void saveImage(Context context, String name, final Bitmap image) throws IOException {
+    static void saveImage(Context context, String name, final Bitmap image) throws IOException {
         save(context, "image_" + name, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".png", "image/png", "Pictures/Amber Console", new Writer() {
             @Override
             public void write(OutputStream out) throws IOException {

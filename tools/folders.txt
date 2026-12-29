@@ -1,0 +1,17 @@
+# Icons for folders. Name | symbol (Material Symbols Rounded)
+# One UI Home shows small app icons in a folder and has no place for these. Other launchers do.
+Communication|forum
+Social|groups
+Media|play_circle
+Photos|photo_library
+Games|sports_esports
+Work|work
+Money|payments
+Shopping|shopping_cart
+Travel|map
+Health|monitor_heart
+Home|home
+Tools|build
+News|newspaper
+Food|restaurant
+Favourites|star

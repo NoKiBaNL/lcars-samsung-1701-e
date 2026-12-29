@@ -1,4 +1,4 @@
-"""Makes the ten sounds from pure tones. Nothing is recorded or copied from a film or series.
+"""Makes the eleven sounds from pure tones. Nothing is recorded or copied from a film or series.
 
 Run: python tools/build_sounds.py   (needs numpy and ffmpeg)
 """
@@ -65,7 +65,18 @@ def hail():
     return place(8, *parts)
 
 
+def alert():
+    """Red Alert: three slow rises with a pause, warm and not shrill."""
+    parts = []
+    for i in range(3):
+        at = i * 1.1
+        parts.append((at, tone(330, 0.75, end=622, tail=0.12)))
+        parts.append((at, tone(415, 0.75, end=784, level=0.45, tail=0.12)))
+    return place(3.3, *parts)
+
+
 SOUNDS = {
+    "alert": alert(),
     "touch": place(0.09, (0, tone(1568, 0.08, soft=0.004, tail=0.06))),
     "ringtone": ringtone(),
     "notification": place(0.6, (0, tone(1175, 0.11)), (0.14, tone(1568, 0.38, tail=0.3))),

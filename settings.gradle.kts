@@ -12,4 +12,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "AmberConsole"
-include(":app")
+include(":app", ":iconpack", ":watch")

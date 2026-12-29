@@ -202,7 +202,7 @@ final class WidgetArt {
         }
     }
 
-    /** Decoration only. */
+    /** Decoration only, except that it names Red Alert while that is on. */
     private void bar() {
         float column = Math.min(90, w * 0.2f), thick = Math.min(30, h * 0.4f), thin = thick * 0.45f;
         float end = column + (w - column) * 0.32f, y = thick + 8;
@@ -210,6 +210,11 @@ final class WidgetArt {
         c.bar(end + GAP, 0, w - end - GAP, thick, new float[] {60, 230, 200}, new int[] {DEEP, FRAME, BLOCK}, true);
         float from = column + Math.min(20, h * 0.26f) + 8;
         if (y + thin <= h) c.bar(from, y, w - from, thin, new float[] {180, 40, 280, 172}, new int[] {DEEP, ACTIVE, AUX, DEEP}, true);
+        float left = h - y - thin;
+        if (Look.alert(context) && left >= 14) {
+            description = context.getString(R.string.red_alert);
+            c.text(description.toUpperCase(Locale.getDefault()), w, h - left / 2, Math.min(24, left * 0.9f), ACTIVE, Paint.Align.RIGHT, w - from);
+        }
     }
 
     /** Shown when there is nothing to show yet, so that a widget is never empty without a reason. */

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="colours">Kleuren</string>
+    <string name="amber">Amber</string>
+    <string name="classic">Klassiek</string>
+    <string name="blue">Blauw</string>
+    <string name="slate">Leisteen</string>
+    <string name="steel">Staal</string>
+    <string name="red_alert">Red Alert</string>
+    <string name="extra">Extra informatie</string>
+</resources>

@@ -3,6 +3,7 @@ package io.github.nokibanl.amberconsole;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.StatusBarManager;
 import android.app.WallpaperManager;
 import android.app.role.RoleManager;
 import android.appwidget.AppWidgetManager;
@@ -18,6 +19,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Point;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Icon;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
@@ -31,6 +33,7 @@ import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -42,6 +45,8 @@ import org.json.JSONException;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.concurrent.Executor;
+import java.util.function.Consumer;
 
 /** The only screen: everything you can set, from top to bottom. */
 public class MainActivity extends Activity {
@@ -57,14 +62,32 @@ public class MainActivity extends Activity {
     private TouchSound touch;
     /** The sound that plays now, or null. */
     private MediaPlayer player;
+    /** The design that the buttons under the wallpapers set. */
+    private int design;
+    /** The colours that this screen was built with. */
+    private int shown;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         touch = new TouchSound(this);
+        if (state != null) design = state.getInt("design");
         build();
         if (!agreed()) askAgreement();
         else if (state == null && getIntent().getBooleanExtra(ASK_CALENDAR, false) && !Agenda.allowed(this)) askCalendar();
+    }
+
+    /** A button in the quick panel can have changed the colours while this screen was open. */
+    @Override
+    public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (focus && shown != Look.current(this)) rebuild();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putInt("design", design);
     }
 
     @Override
@@ -107,6 +130,7 @@ public class MainActivity extends Activity {
 
     /** Builds the whole screen. It is short enough to simply build again after a change. */
     private void build() {
+        shown = Look.current(this);
         final ScrollView scroll = new ScrollView(this);
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
@@ -128,6 +152,7 @@ public class MainActivity extends Activity {
         page.addView(new Bar(this), size(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
         text(R.string.intro, 16, Palette.TEXT, false);
 
+        look();
         wallpapers();
         calls();
         icons();
@@ -137,29 +162,111 @@ public class MainActivity extends Activity {
         section(R.string.screensaver);
         text(R.string.screensaver_text, 16, Palette.TEXT, false);
         button(R.string.open_settings, Palette.AUX, open(new Intent(Settings.ACTION_DREAM_SETTINGS)));
+        more();
         colours();
         about();
         setContentView(scroll);
     }
 
-    /** Two small examples, made by the same code as the real wallpapers. */
+    /** The colours, Red Alert and the buttons for the quick panel. */
+    private void look() {
+        section(R.string.look);
+        text(R.string.look_text, 16, Palette.TEXT, false);
+        final boolean alert = Look.alert(this);
+        for (int i = 0; i < Palette.CHOICES; i++) {
+            final int scheme = i;
+            boolean chosen = !alert && Look.scheme(this) == i;
+            String name = getString(Look.NAMES[i]);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(52));
+            row.setPadding(dp(12), 0, dp(12), 0);
+            row.setBackground(edge(chosen ? Palette.ACTIVE : Palette.SURFACE));
+            row.addView(new Sample(this, i), size(dp(120), dp(28)));
+            TextView label = new TextView(this);
+            label.setText(chosen ? getString(R.string.scheme_chosen, name) : name);
+            label.setTextColor(chosen ? Palette.ACTIVE : Palette.TEXT);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+            label.setPadding(dp(16), 0, 0, 0);
+            row.addView(label);
+            tap(row, new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Look.choose(MainActivity.this, scheme);
+                    rebuild();
+                }
+            });
+            page.addView(row, spaced(6));
+        }
+        text(R.string.alert_text, 16, Palette.TEXT, false);
+        button(alert ? R.string.alert_off : R.string.alert_on, Palette.FRAME, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Look.setAlert(MainActivity.this, !alert);
+                rebuild();
+            }
+        });
+        heading(text(R.string.tiles, 22, Palette.ACTIVE, true));
+        text(R.string.tiles_text, 16, Palette.TEXT, false);
+        tile(Tiles.Alert.class, R.string.red_alert, R.drawable.tile_alert, Palette.BLOCK);
+        tile(Tiles.Colours.class, R.string.tile_colours, R.drawable.tile_colours, Palette.AUX);
+        tile(Tiles.Calculator.class, R.string.calculator, R.drawable.tile_calculator, Palette.DEEP);
+        heading(text(R.string.alert_auto, 22, Palette.ACTIVE, true));
+        steps(R.array.alert_steps);
+    }
+
+    /** Asks Android to add a button to the quick panel. */
+    private void tile(final Class<?> type, final int name, final int icon, int color) {
+        button(name, color, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                StatusBarManager bar = getSystemService(StatusBarManager.class);
+                bar.requestAddTileService(new ComponentName(MainActivity.this, type), getString(name), Icon.createWithResource(MainActivity.this, icon),
+                        new Executor() {
+                            @Override
+                            public void execute(Runnable command) {
+                                runOnUiThread(command);
+                            }
+                        }, new Consumer<Integer>() {
+                            @Override
+                            public void accept(Integer result) {
+                                if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED
+                                        || result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) say(R.string.tile_added);
+                            }
+                        });
+            }
+        });
+    }
+
+    /** Small examples of every design, made by the same code as the real wallpapers. */
     private void wallpapers() {
         section(R.string.wallpapers);
+        text(R.string.design_text, 16, Palette.TEXT, false);
+        String[] names = getResources().getStringArray(R.array.designs);
         LinearLayout row = new LinearLayout(this);
-        Point screen = screen();
-        int width = dp(130), height = Math.round((float) width * screen.y / screen.x);
+        for (int i = 0; i < WallpaperArt.DESIGNS; i++) {
+            final int number = i;
+            ImageView view = example(false, i, 76);
+            view.setContentDescription(getString(design == i ? R.string.design_chosen : R.string.design_name, names[i]));
+            view.setForeground(edge(design == i ? Palette.ACTIVE : Palette.SURFACE));
+            tap(view, new View.OnClickListener() {
+                @Override
+                public void onClick(View clicked) {
+                    design = number;
+                    rebuild();
+                }
+            });
+            row.addView(view, beside(view));
+        }
+        HorizontalScrollView designs = new HorizontalScrollView(this);
+        designs.addView(row);
+        page.addView(designs, spaced(12));
+        row = new LinearLayout(this);
         for (int i = 0; i < 2; i++) {
-            ImageView view = new ImageView(this);
-            Bitmap small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            WallpaperArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x, i == 1, -1, 0);
-            view.setImageBitmap(small);
+            ImageView view = example(i == 1, design, 140);
             view.setContentDescription(getString(i == 0 ? R.string.home_wallpaper : R.string.lock_wallpaper));
-            GradientDrawable edge = new GradientDrawable();
-            edge.setStroke(dp(2), Palette.SURFACE);
-            view.setForeground(edge);
-            LinearLayout.LayoutParams place = size(width, height);
-            place.setMarginEnd(dp(12));
-            row.addView(view, place);
+            view.setForeground(edge(Palette.SURFACE));
+            row.addView(view, beside(view));
         }
         page.addView(row, spaced(12));
         button(R.string.set_home, Palette.FRAME, new View.OnClickListener() {
@@ -174,9 +281,45 @@ public class MainActivity extends Activity {
                 setWallpaper(true);
             }
         });
-        button(R.string.set_moving, Palette.AUX, open(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
-                .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(this, ConsoleWallpaper.class))));
+        button(R.string.set_moving, Palette.AUX, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Look.store(MainActivity.this).edit().putInt(ConsoleWallpaper.DESIGN, design).apply();
+                start(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
+                        .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(MainActivity.this, ConsoleWallpaper.class)));
+            }
+        });
+        button(R.string.save_wallpapers, Palette.DEEP, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                final Point screen = screen();
+                work(R.string.saved, new Work() {
+                    @Override
+                    public void run() throws IOException {
+                        Gallery.saveWallpapers(MainActivity.this, design, screen.x, screen.y);
+                    }
+                });
+            }
+        });
         text(R.string.moving_text, 14, Palette.TEXT, false);
+    }
+
+    /** A wallpaper at a small size. */
+    private ImageView example(boolean lock, int number, int widthInDp) {
+        Point screen = screen();
+        int width = dp(widthInDp), height = Math.round((float) width * screen.y / screen.x);
+        Bitmap small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        WallpaperArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x, lock, number,
+                WallpaperArt.NONE, 0);
+        ImageView view = new ImageView(this);
+        view.setImageBitmap(small);
+        return view;
+    }
+
+    private LinearLayout.LayoutParams beside(ImageView view) {
+        LinearLayout.LayoutParams place = size(view.getDrawable().getIntrinsicWidth(), view.getDrawable().getIntrinsicHeight());
+        place.setMarginEnd(dp(10));
+        return place;
     }
 
     private void setWallpaper(final boolean lock) {
@@ -184,10 +327,7 @@ public class MainActivity extends Activity {
         work(R.string.wallpaper_done, new Work() {
             @Override
             public void run() throws IOException {
-                Bitmap full = Bitmap.createBitmap(screen.x, screen.y, Bitmap.Config.ARGB_8888);
-                WallpaperArt.draw(MainActivity.this, new Canvas(full), screen.x, screen.y, getResources().getDisplayMetrics().density, lock, -1, 0);
-                WallpaperManager.getInstance(MainActivity.this).setBitmap(full, null, true,
-                        lock ? WallpaperManager.FLAG_LOCK : WallpaperManager.FLAG_SYSTEM);
+                Wallpapers.set(MainActivity.this, lock, design, screen.x, screen.y);
             }
         });
     }
@@ -220,20 +360,28 @@ public class MainActivity extends Activity {
         video(R.string.save_call_video, R.raw.call, "call", Palette.FRAME);
         video(R.string.save_call_ranks, R.raw.call_ranks, "ranks", Palette.AUX);
         video(R.string.save_call_admiral, R.raw.call_admiral, "admiral", Palette.ACTIVE);
-        button(R.string.save_call_image, Palette.BLOCK, new View.OnClickListener() {
+        still(R.string.save_call_image, "call", R.string.call_title, Palette.BLOCK);
+        still(R.string.save_call_admiral_image, "admiral", 0, Palette.DEEP);
+        text(R.string.call_colours, 14, Palette.TEXT, false);
+        steps(R.array.call_steps);
+        button(R.string.open_phone, Palette.AUX, open(new Intent(Intent.ACTION_DIAL)));
+        ranks();
+    }
+
+    /** A button that puts a still background in the Gallery. Without a title it gets the highest rank. */
+    private void still(int label, final String name, final int title, int color) {
+        final Point screen = screen();
+        button(label, color, new View.OnClickListener() {
             @Override
             public void onClick(View clicked) {
                 work(R.string.call_saved, new Work() {
                     @Override
                     public void run() throws IOException {
-                        Gallery.saveCallImage(MainActivity.this, screen.x, screen.y);
+                        Gallery.saveCallImage(MainActivity.this, name, title == 0 ? Ranks.ADMIRAL : getString(title), screen.x, screen.y);
                     }
                 });
             }
         });
-        steps(R.array.call_steps);
-        button(R.string.open_phone, Palette.AUX, open(new Intent(Intent.ACTION_DIAL)));
-        ranks();
     }
 
     /** A button that puts one of the videos in the Gallery. */
@@ -317,6 +465,8 @@ public class MainActivity extends Activity {
             grid.addView(view, place);
         }
         page.addView(grid, spaced(12));
+        text(R.string.icons_colours, 16, Palette.TEXT, false);
+        button(R.string.open_icons, Palette.BLOCK, open(new Intent(this, IconsActivity.class)));
         steps(R.array.icon_steps);
         button(R.string.open_theme_park, Palette.FRAME, new View.OnClickListener() {
             @Override
@@ -483,6 +633,13 @@ public class MainActivity extends Activity {
         player = null;
     }
 
+    /** The parts of One UI that Good Lock changes and that only take a colour. */
+    private void more() {
+        section(R.string.more);
+        text(R.string.more_text, 16, Palette.TEXT, false);
+        steps(R.array.more_steps);
+    }
+
     /** The colour codes to fill in by hand, because no app may change One UI itself. */
     private void colours() {
         section(R.string.colours);
@@ -498,7 +655,8 @@ public class MainActivity extends Activity {
                 heading(group);
                 continue;
             }
-            final int color = android.graphics.Color.parseColor(part[1]);
+            final int color = Palette.named(part[1]);
+            final String code = String.format("#%06X", color & 0xFFFFFF);
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(dp(48));
@@ -510,7 +668,7 @@ public class MainActivity extends Activity {
             place.setMarginEnd(dp(14));
             row.addView(sample, place);
             TextView label = new TextView(this);
-            label.setText(part[0] + "\n" + part[1]);
+            label.setText(part[0] + "\n" + code);
             label.setTextColor(Palette.TEXT);
             label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             row.addView(label);
@@ -518,7 +676,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void onClick(View view) {
                     ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                    clipboard.setPrimaryClip(ClipData.newPlainText(part[0], part[1]));
+                    clipboard.setPrimaryClip(ClipData.newPlainText(part[0], code));
                 }
             });
             page.addView(row, spaced(4));
@@ -676,6 +834,13 @@ public class MainActivity extends Activity {
         view.setStateListAnimator(null);
         view.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(0x66000000), shape(color), null));
+        tap(view, action);
+        page.addView(view, spaced(6));
+        return view;
+    }
+
+    /** Makes something a button, with the touch sound of this app. */
+    private void tap(View view, final View.OnClickListener action) {
         TouchSound.quiet(view);
         view.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -684,8 +849,14 @@ public class MainActivity extends Activity {
                 action.onClick(clicked);
             }
         });
-        page.addView(view, spaced(6));
-        return view;
+    }
+
+    /** Only a line around something. */
+    private GradientDrawable edge(int color) {
+        GradientDrawable edge = new GradientDrawable();
+        edge.setCornerRadius(dp(4));
+        edge.setStroke(dp(2), color);
+        return edge;
     }
 
     /** The block of this style: round on the left, nearly straight on the right. */
@@ -710,6 +881,23 @@ public class MainActivity extends Activity {
     /** From dp to pixels. */
     private int dp(float value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    /** The colours of a scheme as one bar. */
+    private static final class Sample extends View {
+        private final int[] colors;
+
+        Sample(Context context, int scheme) {
+            super(context);
+            colors = Palette.sample(scheme);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float density = getResources().getDisplayMetrics().density;
+            canvas.scale(density, density);
+            new Console(getContext(), canvas).bar(0, 0, getWidth() / density, getHeight() / density, new float[] {4, 3, 2, 2, 2}, colors, true);
+        }
     }
 
     /** The decoration under the title. */

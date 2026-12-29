@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/build_watch.py. Change that file instead. -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+  <UserConfigurations>
+    <ColorConfiguration id="colours" displayName="colours" screenReaderText="colours" defaultValue="amber">
+      <ColorOption id="amber" displayName="amber" colors="#EC943A #C082A9 #C47D69 #9C698A #F3B77A" />
+      <ColorOption id="classic" displayName="classic" colors="#FF9900 #CC99CC #9999CC #8899FF #FFCC33" />
+      <ColorOption id="blue" displayName="blue" colors="#2F6FFF #D29270 #6699FF #77779A #88BBFF" />
+      <ColorOption id="slate" displayName="slate" colors="#828CAD #CC9966 #99CCFF #74788B #FFBB33" />
+      <ColorOption id="steel" displayName="steel" colors="#6D748C #37A6D1 #9EA5BA #747B93 #FF977B" />
+      <ColorOption id="red_alert" displayName="red_alert" colors="#EE3344 #FF6B57 #D9524F #CC4C50 #FFB3A1" />
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#FF000000">
+    <!-- The ring and the bars. They go off when the watch rests, to save power and the screen. -->
+    <PartDraw x="0" y="0" width="450" height="450">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="182" endAngle="226"><Stroke color="[CONFIGURATION.colours.2]" thickness="24" cap="BUTT" /></Arc>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="228" endAngle="262"><Stroke color="[CONFIGURATION.colours.1]" thickness="24" cap="BUTT" /></Arc>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="264" endAngle="322"><Stroke color="[CONFIGURATION.colours.0]" thickness="24" cap="BUTT" /></Arc>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="324" endAngle="334"><Stroke color="[CONFIGURATION.colours.4]" thickness="24" cap="BUTT" /></Arc>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="336" endAngle="360"><Stroke color="[CONFIGURATION.colours.3]" thickness="24" cap="BUTT" /></Arc>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="2" endAngle="28"><Stroke color="[CONFIGURATION.colours.1]" thickness="24" cap="BUTT" /></Arc>
+        <Rectangle x="96" y="142" width="150" height="12"><Fill color="[CONFIGURATION.colours.0]" /></Rectangle>
+        <Rectangle x="250" y="142" width="20" height="12"><Fill color="[CONFIGURATION.colours.4]" /></Rectangle>
+        <Rectangle x="274" y="142" width="72" height="12"><Fill color="[CONFIGURATION.colours.1]" /></Rectangle>
+        <Rectangle x="96" y="296" width="60" height="7"><Fill color="[CONFIGURATION.colours.3]" /></Rectangle>
+        <Rectangle x="160" y="296" width="110" height="7"><Fill color="[CONFIGURATION.colours.2]" /></Rectangle>
+        <Rectangle x="274" y="296" width="72" height="7"><Fill color="[CONFIGURATION.colours.0]" /></Rectangle>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="60" endAngle="120"><Stroke color="[CONFIGURATION.colours.3]" thickness="24" cap="BUTT" /></Arc>
+        <Arc centerX="225" centerY="225" width="410" height="410" startAngle="60" endAngle="120"><Transform target="startAngle" value="120 - [BATTERY_PERCENT] * 0.6" /><Stroke color="[CONFIGURATION.colours.4]" thickness="24" cap="BUTT" /></Arc>
+    </PartDraw>
+    <PartText x="60" y="92" width="330" height="44">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER"><Font family="antonio" size="30" color="[CONFIGURATION.colours.4]"><Upper><Template>%s %d %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template></Upper></Font></Text>
+    </PartText>
+    <DigitalClock x="0" y="160" width="450" height="130">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="450" height="130" alpha="255">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Font family="antonio" size="112" color="[CONFIGURATION.colours.4]" />
+      </TimeText>
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="450" height="130" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255" />
+        <Font family="antonio" size="112" color="[CONFIGURATION.colours.3]" />
+      </TimeText>
+    </DigitalClock>
+    <PartText x="60" y="372" width="330" height="34">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Text align="CENTER"><Font family="antonio" size="24" color="[CONFIGURATION.colours.2]"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template></Font></Text>
+    </PartText>
+    <!-- One place where the user chooses what shows. It starts with the steps. -->
+    <ComplicationSlot x="125" y="312" width="200" height="54" slotId="0" displayName="extra" supportedTypes="SHORT_TEXT EMPTY">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+      <BoundingBox x="0" y="0" width="200" height="54" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="200" height="54">
+          <Text align="CENTER" ellipsis="TRUE"><Font family="antonio" size="34" color="[CONFIGURATION.colours.4]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font></Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+  </Scene>
+</WatchFace>

@@ -8,10 +8,15 @@ import android.graphics.Paint;
 
 /** Composes the wallpapers for the exact size of the screen, so nothing is ever stretched. */
 final class WallpaperArt {
+    /** The designs. Their names on the screen are in the string array "designs". */
+    static final int FRAME_DESIGN = 0, RAIL = 1, RINGS = 2, LINES = 3, DESIGNS = 4;
+    /** For "dimmed": no segment, or all of them. */
+    static final int NONE = -1, ALL = Console.ALL;
+
     private WallpaperArt() {}
 
     /** Returns the number of segments, so the moving wallpaper can choose one. */
-    static int draw(Context context, Canvas canvas, int width, int height, float density, boolean lock, int dimmed, float dimming) {
+    static int draw(Context context, Canvas canvas, int width, int height, float density, boolean lock, int design, int dimmed, float dimming) {
         canvas.save();
         canvas.drawColor(BACKGROUND);
         canvas.scale(density, density);
@@ -20,7 +25,13 @@ final class WallpaperArt {
         console.dimming = dimming;
         float w = width / density, h = height / density;
         boolean wide = Math.min(w, h) >= 600;
-        if (wide) {
+        if (design == RAIL) {
+            rail(console, w, h, wide ? 48 : lock ? 30 : 14, wide ? 24 : lock ? 18 : 12);
+        } else if (design == RINGS) {
+            rings(console, w, h, lock);
+        } else if (design == LINES) {
+            lines(console, w, h, h * (lock ? 0.34f : 0.275f));
+        } else if (wide) {
             frame(console, w, h, Math.min(w, h) * 0.1f, h * (w > h ? 0.33f : 0.39f), 24, 12, true);
         } else if (lock) {
             // The clock of One UI fits above the bars, notifications go under them
@@ -73,6 +84,51 @@ final class WallpaperArt {
             if (codes && i < 3) code(c, numbers[i], column, top + part - 14);
             top += part + gap;
         }
+    }
+
+    /** One frame along the right edge, open on the left. It stays clear of the clock and the icons. */
+    private static void rail(Console c, float w, float h, float column, float thick) {
+        float gap = Console.GAP, outer = thick + column * 0.9f, inner = Math.max(12, column * 0.6f);
+        float top = 40, bottom = h - 34 - thick, end = w * 0.46f, middle = h * 0.5f;
+        c.canvas.save();
+        // The elbows of the console bend to the left, so the whole drawing is mirrored
+        c.canvas.scale(-1, 1, w / 2, 0);
+        c.elbowUp(h * 0.3f, column, top, thick, end, outer, inner, FRAME);
+        c.bar(end + gap, top, w - end - gap - 6, thick, new float[] {20, 90, 50}, new int[] {ACTIVE, BLOCK, DEEP}, true);
+        c.segment(0, h * 0.3f + gap, column, h * 0.08f, ACTIVE);
+        c.segment(0, h * 0.38f + 2 * gap, column, middle - h * 0.38f - 2 * gap, DEEP);
+        c.segment(0, middle + gap, column, h * 0.2f, BLOCK);
+        c.elbowDown(middle + h * 0.2f + 2 * gap, column, bottom, thick, end, outer, inner, AUX);
+        c.bar(end + gap, bottom, w - end - gap - 6, thick, new float[] {70, 20, 70}, new int[] {FRAME, DEEP, BLOCK}, true);
+        c.canvas.restore();
+    }
+
+    /** Rings of blocks. Behind the icons they are darker and partly off the screen, so that names stay readable. */
+    private static void rings(Console c, float w, float h, boolean lock) {
+        float size = Math.min(w, h), x = lock ? w / 2 : w, y = h * (lock ? 0.6f : 0.56f), dark = lock ? 0.15f : 0.5f;
+        float[] radius = {0.46f, 0.38f, 0.27f, 0.2f}, thick = {0.045f, 0.075f, 0.022f, 0.06f};
+        int[][] shares = {{70, 20, 110, 40, 120}, {30, 100, 50, 130, 50}, {180, 60, 120}, {90, 40, 150, 80}};
+        int[] colors = {FRAME, BLOCK, AUX, ACTIVE, DEEP};
+        for (int ring = 0; ring < radius.length; ring++) {
+            float r = size * radius[ring] * (lock ? 1 : 1.75f), angle = ring * 47;
+            // The same gap in every ring, whatever its size
+            float gap = (float) Math.toDegrees(Console.GAP / r);
+            for (int i = 0; i < shares[ring].length; i++) {
+                c.arc(x, y, r, size * thick[ring] * (lock ? 1 : 1.4f), angle, shares[ring][i] - gap, Console.mix(colors[(i + ring) % colors.length], BACKGROUND, dark));
+                angle += shares[ring][i];
+            }
+        }
+    }
+
+    /** Only thin lines on black: the calmest design, and the one that uses the least power. */
+    private static void lines(Console c, float w, float h, float y) {
+        float gap = Console.GAP, end = w * 0.55f;
+        c.elbowDown(0, 3, y, 3, end, 36, 33, AUX);
+        c.bar(end + gap, y, w - end - gap - 16, 3, new float[] {1, 4}, new int[] {ACTIVE, DEEP}, true);
+        c.elbowUp(h * 0.62f, 3, y + 9, 3, w * 0.35f, 36, 33, DEEP);
+        c.bar(w * 0.35f + gap, y + 9, w * 0.4f, 3, new float[] {3, 1}, new int[] {FRAME, BLOCK}, true);
+        c.segment(0, h * 0.62f + gap, 3, h * 0.1f, BLOCK);
+        c.segment(0, h * 0.72f + 2 * gap, 3, h * 0.28f, FRAME);
     }
 
     /** A number without a meaning, as decoration. */
