@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.6.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.6.1 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -51,7 +51,7 @@ The app is in English and Dutch.
 
 ## Install
 
-The app is not in a store yet. The plan is a one-time purchase in Google Play, without a subscription. Whoever builds the app from this source code pays nothing.
+The app is free, and not in a store yet.
 
 Use this only on a phone that you manage yourself. If your employer or school does not allow apps from outside a store, wait for the store version.
 

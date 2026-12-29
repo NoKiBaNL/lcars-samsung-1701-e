@@ -4,15 +4,11 @@ Amber Console · Version 2, 29 December 2026 · [Nederlands](TERMS.nl.md)
 
 ## 1. The app
 
-Amber Console is an app by NoKiBaNL ("I" or "me" below). It holds wallpapers, icons, widgets, a calculator, a screen saver and sounds. By choosing "I agree" or by using the app you accept these terms. If you do not agree, do not use the app and remove it. Did you buy the app? Then you can ask for a refund under the rules of Google Play and the law.
+Amber Console is a free hobby project by NoKiBaNL ("I" or "me" below). It holds wallpapers, icons, widgets, a screen saver and sounds. It has no ads and nothing is for sale. By choosing "I agree" or by using the app you accept these terms. If you do not agree, do not use the app and remove it.
 
-## 2. What you buy and what you may do
+## 2. What you may do
 
-You buy the app once. There is no subscription and there are no other purchases. You may use it without an end date, on every device with your Google account on which it works. The right to use it is personal: you may not sell or pass on the app that you downloaded from the store.
-
-This does not promise that everything outside my control stays the same. Google Play, Android, One UI, Theme Park or the weather service can change or stop, and a part of the app can then stop working.
-
-The source code on the project page is under the MIT License. These terms do not limit that licence. It covers only my own work and gives you no rights to Star Trek, LCARS or other work by others.
+You may use the app and its source code under the MIT License, which is on the project page. That licence covers only my own work. It gives you no rights to Star Trek, LCARS or other work by others.
 
 ## 3. Star Trek and LCARS
 
@@ -30,11 +26,9 @@ Samsung, Galaxy, One UI, Good Lock and Theme Park are trademarks of Samsung. Nam
 
 The weather, clock, battery level, agenda and sounds can be wrong, late or missing. Do not use the app for anything where a mistake can cause harm, such as your safety, your health, medicines, travel in bad weather or appointments you must not miss. The app changes your wallpaper and, if you choose so, your sounds and widgets. Make a note or a copy of settings you want to keep.
 
-## 6. If the app does not work well
+## 6. No guarantee
 
-The app must do what the store page says and what you may reasonably expect of it. If it does not, you have the rights that the law gives you, such as repair and otherwise a lower price or your money back. I supply the updates that the law requires. Contact me first, so that I can solve it.
-
-Beyond what the law requires I give no guarantee. For example, I cannot promise that the app works on every device or suits every purpose.
+You get the app as it is. As far as the law allows, I give no guarantee that it works without errors, suits your purpose, works on your device or stays available. I do not have to give support or updates.
 
 ## 7. Liability
 
@@ -48,7 +42,7 @@ I collect no personal data. The privacy statement on the project page says which
 
 ## 9. Changes and ending
 
-I can change or stop the app and change these terms. A change does not take away what you have paid for or your legal rights. If a change matters to you, the app asks for your agreement again. You can stop at any time by removing the app.
+I can change or stop the app and change these terms. If a change matters to you, the app asks for your agreement again. You can stop at any time by removing the app.
 
 ## 10. Law
 

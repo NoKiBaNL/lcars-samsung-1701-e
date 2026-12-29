@@ -6,7 +6,7 @@ Use [private vulnerability reporting](https://github.com/NoKiBaNL/lcars-samsung-
 
 ## Changes after the review
 
-**1.6.0** gets the weather from MET Norway instead of Open-Meteo, whose free service does not allow paid apps. The name of a place goes to the map service of the phone. Redirects are still refused and the size of an answer is still limited, now to 1 MB. The app keeps only the few numbers it shows. A test with 40,000 damaged answers gives no crash. The scans were repeated without new findings.
+**1.6.0** gets the weather from MET Norway instead of Open-Meteo. The name of a place goes to the map service of the phone. Redirects are still refused and the size of an answer is still limited, now to 1 MB. The app keeps only the few numbers it shows. A test with 40,000 damaged answers gives no crash. The scans were repeated without new findings.
 
 **1.5.0** is a second review of all code. The scans gave no new findings. Solved:
 

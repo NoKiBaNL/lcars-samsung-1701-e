@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.nokibanl.amberconsole"
         minSdk = 35 // One UI 7
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.6.0"
+        versionCode = 10
+        versionName = "1.6.1"
     }
 
     buildTypes {
