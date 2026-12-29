@@ -44,12 +44,14 @@ final class Console {
 
     /** Counts the segment and sets its colour. Counting makes it possible to dim one of them. */
     private void nextSegment(int color) {
-        paint.setColor(count++ == dimmed ? darken(color, dimming) : color);
+        paint.setColor(count++ == dimmed ? mix(color, Palette.BACKGROUND, dimming) : color);
     }
 
-    private static int darken(int color, float amount) {
+    /** A colour between two others: 0 gives the first, 1 the second. */
+    static int mix(int from, int to, float amount) {
         float keep = 1 - amount;
-        return Color.rgb((int) (Color.red(color) * keep), (int) (Color.green(color) * keep), (int) (Color.blue(color) * keep));
+        return Color.rgb((int) (Color.red(from) * keep + Color.red(to) * amount), (int) (Color.green(from) * keep + Color.green(to) * amount),
+                (int) (Color.blue(from) * keep + Color.blue(to) * amount));
     }
 
     void segment(float x, float y, float width, float height, int color) {
@@ -62,6 +64,17 @@ final class Console {
         nextSegment(color);
         path.rewind();
         path.addRoundRect(new RectF(x, y, x + width, y + height), new float[] {tl, tl, tr, tr, br, br, bl, bl}, Path.Direction.CW);
+        canvas.drawPath(path, paint);
+    }
+
+    /** A curved block: part of a ring, with angles in degrees that start on the right and go clockwise. */
+    void arc(float x, float y, float radius, float thickness, float start, float sweep, int color) {
+        nextSegment(color);
+        float inner = radius - thickness;
+        path.rewind();
+        path.arcTo(new RectF(x - radius, y - radius, x + radius, y + radius), start, sweep, true);
+        path.arcTo(new RectF(x - inner, y - inner, x + inner, y + inner), start + sweep, -sweep, false);
+        path.close();
         canvas.drawPath(path, paint);
     }
 

@@ -128,4 +128,22 @@
         <item>Space bar|#F3B77A</item>
         <item>Text on the keys|#000000</item>
     </string-array>
+    <string name="calls">Phone calls</string>
+    <string name="calls_text">Makes a call look like an incoming transmission. The same background shows for incoming and outgoing calls.</string>
+    <string name="call_preview">Example of the call background</string>
+    <string name="save_call_video">Save the moving background</string>
+    <string name="save_call_image">Save the still background</string>
+    <string name="call_saved">Saved in the Gallery. Now follow the steps below.</string>
+    <string name="open_phone">Open the Phone app</string>
+    <string name="call_label">COMMUNICATIONS</string>
+    <string name="call_title">TRANSMISSION</string>
+    <string name="call_line">VOICE CHANNEL  •  06-22</string>
+    <string name="sound_hail">Call signal</string>
+    <string name="sound_channel">Channel open</string>
+    <string-array name="call_steps">
+        <item>Save a background with one of the buttons above.</item>
+        <item>Open the Phone app, tap the three dots and choose Settings, then Call background.</item>
+        <item>Tap Background, then the plus sign or Gallery, and choose the file from the album Amber Console.</item>
+        <item>Tap Set as call background. Then add the sounds below and choose Amber Console Hail as ringtone.</item>
+    </string-array>
 </resources>

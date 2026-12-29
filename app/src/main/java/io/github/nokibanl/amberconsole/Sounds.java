@@ -16,10 +16,12 @@ import java.util.Set;
 /** Puts the sounds in the normal lists of the phone, and takes them out again. */
 final class Sounds {
     /** The files, their names on the screen and their names in the phone, all in the same order. */
-    static final int[] FILES = {R.raw.ringtone, R.raw.notification, R.raw.message, R.raw.alarm, R.raw.confirm, R.raw.error, R.raw.timer};
+    static final int[] FILES = {R.raw.ringtone, R.raw.notification, R.raw.message, R.raw.alarm, R.raw.confirm, R.raw.error, R.raw.timer, R.raw.hail, R.raw.channel};
     static final int[] NAMES = {R.string.sound_ringtone, R.string.sound_notification, R.string.sound_message, R.string.sound_alarm,
-            R.string.sound_confirm, R.string.sound_error, R.string.sound_timer};
-    private static final String[] TITLES = {"Ringtone", "Notification", "Message", "Alarm", "Confirm", "Error", "Timer"};
+            R.string.sound_confirm, R.string.sound_error, R.string.sound_timer, R.string.sound_hail, R.string.sound_channel};
+    private static final String[] TITLES = {"Ringtone", "Notification", "Message", "Alarm", "Confirm", "Error", "Timer", "Hail", "Channel"};
+    /** In which list of the phone each sound belongs: r = ringtone, a = alarm, n = notification. */
+    private static final String LISTS = "rnnannarn";
     /** Where the addresses of the added files are kept, so that exactly those can be removed. */
     private static final String ADDED = "added";
 
@@ -40,7 +42,7 @@ final class Sounds {
         Set<String> added = new HashSet<>();
         try {
             for (int i = 0; i < FILES.length; i++) {
-                boolean ringtone = i == 0, alarm = i == 3 || i == 6;
+                boolean ringtone = LISTS.charAt(i) == 'r', alarm = LISTS.charAt(i) == 'a';
                 ContentValues values = new ContentValues();
                 values.put("_display_name", "amber_console_" + TITLES[i].toLowerCase(java.util.Locale.ROOT) + ".ogg");
                 values.put("title", "Amber Console " + TITLES[i]);

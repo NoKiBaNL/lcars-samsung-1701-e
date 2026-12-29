@@ -120,6 +120,7 @@ public class MainActivity extends Activity {
         text(R.string.intro, 16, Palette.TEXT, false);
 
         wallpapers();
+        calls();
         icons();
         widgets();
         sounds();
@@ -188,6 +189,47 @@ public class MainActivity extends Activity {
         // The home screen of a phone stays upright, also when this app is used on its side
         if (getResources().getConfiguration().smallestScreenWidthDp < 600 && screen.x > screen.y) screen.set(screen.y, screen.x);
         return screen;
+    }
+
+    /**
+     * The Phone app keeps doing the calling and only gets another background. An app that takes over
+     * the whole call screen would also be responsible for emergency calls, which is not worth the risk.
+     */
+    private void calls() {
+        section(R.string.calls);
+        text(R.string.calls_text, 16, Palette.TEXT, false);
+        final Point screen = screen();
+        int width = dp(130), height = Math.round((float) width * screen.y / screen.x);
+        Bitmap small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        CallArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x, 0);
+        ImageView view = new ImageView(this);
+        view.setImageBitmap(small);
+        view.setContentDescription(getString(R.string.call_preview));
+        page.addView(view, size(width, height));
+        button(R.string.save_call_video, Palette.FRAME, new View.OnClickListener() {
+            @Override
+            public void onClick(View clicked) {
+                work(R.string.call_saved, new Work() {
+                    @Override
+                    public void run() throws IOException {
+                        Gallery.saveVideo(MainActivity.this);
+                    }
+                });
+            }
+        });
+        button(R.string.save_call_image, Palette.BLOCK, new View.OnClickListener() {
+            @Override
+            public void onClick(View clicked) {
+                work(R.string.call_saved, new Work() {
+                    @Override
+                    public void run() throws IOException {
+                        Gallery.saveImage(MainActivity.this, screen.x, screen.y);
+                    }
+                });
+            }
+        });
+        steps(R.array.call_steps);
+        button(R.string.open_phone, Palette.AUX, open(new Intent(Intent.ACTION_DIAL)));
     }
 
     /** One UI has no setting for icon packs, so this part explains the way through Theme Park. */

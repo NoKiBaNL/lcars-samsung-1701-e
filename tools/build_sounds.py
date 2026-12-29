@@ -1,4 +1,4 @@
-"""Makes the seven sounds from pure tones. Nothing is recorded or copied from a film or series.
+"""Makes the nine sounds from pure tones. Nothing is recorded or copied from a film or series.
 
 Run: python tools/build_sounds.py   (needs numpy and ffmpeg)
 """
@@ -51,6 +51,20 @@ def alarm():
     return place(10, *parts)
 
 
+def hail():
+    """A calm call signal: a low tone that rises, answered by two higher ones."""
+    parts = []
+    for bar in range(4):
+        at = bar * 2
+        parts.append((at, tone(523, 0.5, end=784, tail=0.2)))
+        parts.append((at + 0.56, tone(1047, 0.16, level=0.8, tail=0.1)))
+        parts.append((at + 0.76, tone(1175, 0.55, level=0.8, tail=0.4)))
+        # The same answer once more and softer, like an echo
+        parts.append((at + 1.02, tone(1047, 0.16, level=0.2, tail=0.1)))
+        parts.append((at + 1.22, tone(1175, 0.5, level=0.2, tail=0.4)))
+    return place(8, *parts)
+
+
 SOUNDS = {
     "ringtone": ringtone(),
     "notification": place(0.6, (0, tone(1175, 0.11)), (0.14, tone(1568, 0.38, tail=0.3))),
@@ -59,6 +73,8 @@ SOUNDS = {
     "confirm": place(0.35, (0, tone(1047, 0.09)), (0.1, tone(1397, 0.2, tail=0.15))),
     "error": place(0.6, (0, tone(587, 0.2, end=523)), (0.26, tone(587, 0.28, end=494, tail=0.15))),
     "timer": place(3, *[(i * 0.75 + d, tone(f, 0.16)) for i in range(4) for d, f in ((0, 1319), (0.2, 1568))]),
+    "hail": hail(),
+    "channel": place(0.7, (0, tone(659, 0.22, end=988, tail=0.1)), (0.24, tone(1175, 0.4, tail=0.32))),
 }
 
 if __name__ == "__main__":
@@ -67,6 +83,6 @@ if __name__ == "__main__":
         wave = wave / np.abs(wave).max() * 0.7
         command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
                    "-c:a", "libvorbis", "-q:a", "4", "-fflags", "+bitexact", "-flags:a", "+bitexact"]
-        if name in ("ringtone", "alarm"):
+        if name in ("ringtone", "alarm", "hail"):
             command += ["-metadata", "ANDROID_LOOP=true"]
         subprocess.run([*command, str(OUT / f"{name}.ogg")], input=wave.astype("<f4").tobytes(), check=True)

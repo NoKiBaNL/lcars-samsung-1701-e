@@ -127,4 +127,22 @@
         <item>Spatiebalk|#F3B77A</item>
         <item>Tekst op toetsen|#000000</item>
     </string-array>
+    <string name="calls">Telefoongesprekken</string>
+    <string name="calls_text">Laat een gesprek eruitzien als een binnenkomende transmissie. Dezelfde achtergrond verschijnt bij inkomende en uitgaande gesprekken.</string>
+    <string name="call_preview">Voorbeeld van de achtergrond voor gesprekken</string>
+    <string name="save_call_video">Bewegende achtergrond opslaan</string>
+    <string name="save_call_image">Stilstaande achtergrond opslaan</string>
+    <string name="call_saved">Opgeslagen in Galerij. Volg nu de stappen hieronder.</string>
+    <string name="open_phone">Telefoon-app openen</string>
+    <string name="call_label">COMMUNICATIE</string>
+    <string name="call_title">TRANSMISSIE</string>
+    <string name="call_line">SPRAAKKANAAL  •  06-22</string>
+    <string name="sound_hail">Oproepsignaal</string>
+    <string name="sound_channel">Kanaal open</string>
+    <string-array name="call_steps">
+        <item>Sla met een van de knoppen hierboven een achtergrond op.</item>
+        <item>Open de Telefoon-app, tik op de drie puntjes en kies Instellingen, dan Oproepachtergrond.</item>
+        <item>Tik op Achtergrond, dan op het plusteken of Galerij, en kies het bestand uit het album Amber Console.</item>
+        <item>Tik op Instellen als oproepachtergrond. Voeg daarna onderaan de geluiden toe en kies Amber Console Hail als beltoon.</item>
+    </string-array>
 </resources>

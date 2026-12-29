@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.0.2 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.1.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -15,12 +15,15 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 | Icons | 158 app icons, 31 calendar days and a neutral block for all other apps |
 | Widgets | Clock with weather and battery, small clock, battery, agenda, weather, shortcuts and a decorative bar |
 | Screen saver | A quiet clock that moves a little every minute |
-| Sounds | Ringtone, notification, message, alarm, confirmation, error and timer |
+| Phone calls | A moving or still background that turns a call into a transmission |
+| Sounds | Two ringtones, notification, message, alarm, confirmation, error, timer and channel open |
 | One UI | Colour codes for the quick panel, notifications, volume panel and keyboard |
 
 ![Widgets](docs/widgets.png)
 
 ![Icons](docs/icons.png)
+
+![Call background](docs/calls.png)
 
 The app is in English and Dutch.
 
@@ -64,7 +67,9 @@ Open **Amber Console** and set the parts from top to bottom.
 1. In Theme Park, choose **Icon > Create new > Iconpack > Third-party icon packs**.
 2. Pick Amber Console, save and apply. Repeat this after an update of the app.
 
-**Remove:** choose the default theme in Theme Park, tap **Remove the sounds from the phone** in the app, choose another wallpaper and uninstall the app.
+**Phone calls:** save a background in the app. Then open the Phone app and choose **three dots > Settings > Call background > Background**, and pick it from the Gallery. Choose **Amber Console Hail** as ringtone.
+
+**Remove:** choose the default theme in Theme Park, tap **Remove the sounds from the phone** in the app, choose another wallpaper and call background, delete the album Amber Console from the Gallery and uninstall the app.
 
 ## Build
 
@@ -88,6 +93,8 @@ For a store you need a key of your own: **Build > Generate Signed App Bundle or 
 - The quick panel, keyboard and volume panel keep Samsung's shapes. Only their colours change, by hand in Theme Park.
 - The time in the clock widgets uses the narrow font of the phone, because Android does not allow an app font there.
 - The Always On Display cannot have a picture of its own. It can show the lock screen wallpaper.
+- One UI has one call background for incoming and outgoing calls. The name, photo and buttons on the call screen stay those of Samsung.
+- The moving call background is a video of the drawing in [`CallArt.java`](app/src/main/java/io/github/nokibanl/amberconsole/CallArt.java). It does not follow changed colours by itself; the still one does.
 - Touch, keyboard and charging sounds cannot be replaced.
 - ANWB, Schiphol, Swapfiets and Buds have an icon, but you have to choose it by hand.
 - Battery and agenda widgets refresh about every 15 minutes, the weather about every hour.
