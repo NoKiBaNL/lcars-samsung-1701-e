@@ -1,0 +1,160 @@
+# Name | symbol (Material Symbols Rounded) | kind | package names
+# Kinds: com = contact and web, media, plan = daily life, travel, sys = system and smart home
+Phone|call|com|com.samsung.android.dialer,com.google.android.dialer,com.android.dialer
+Contacts|contacts|com|com.samsung.android.app.contacts,com.samsung.android.contacts,com.google.android.contacts
+Messages|sms|com|com.samsung.android.messaging,com.google.android.apps.messaging
+WhatsApp|forum|com|com.whatsapp,com.whatsapp.w4b
+Signal|encrypted|com|org.thoughtcrime.securesms
+Telegram|send|com|org.telegram.messenger,org.telegram.messenger.web
+Messenger|mark_chat_unread|com|com.facebook.orca
+Discord|headset_mic|com|com.discord
+Slack|tag|com|com.Slack
+Teams|groups|com|com.microsoft.teams
+Zoom|videocam|com|us.zoom.videomeetings
+Google Meet|video_call|com|com.google.android.apps.tachyon,com.google.android.apps.meetings
+Gmail|mail|com|com.google.android.gm
+Outlook|stacked_email|com|com.microsoft.office.outlook
+Samsung Email|alternate_email|com|com.samsung.android.email.provider
+Facebook|diversity_3|com|com.facebook.katana,com.facebook.lite
+Instagram|photo_frame|com|com.instagram.android
+Threads|conversion_path|com|com.instagram.barcelona
+X|campaign|com|com.twitter.android
+Bluesky|cloud|com|xyz.blueskyweb.app
+Mastodon|hub|com|org.joinmastodon.android
+LinkedIn|work|com|com.linkedin.android
+Reddit|thumbs_up_down|com|com.reddit.frontpage
+Snapchat|timer_10|com|com.snapchat.android
+Pinterest|keep|com|com.pinterest
+Nextdoor|holiday_village|com|com.nextdoor
+Samsung Internet|language|com|com.sec.android.app.sbrowser
+Chrome|travel_explore|com|com.android.chrome
+Firefox|public|com|org.mozilla.firefox
+Edge|captive_portal|com|com.microsoft.emmx
+Brave|shield|com|com.brave.browser
+Camera|photo_camera|media|com.sec.android.app.camera,com.google.android.GoogleCamera
+Gallery|image|media|com.sec.android.gallery3d
+Google Photos|photo_library|media|com.google.android.apps.photos
+YouTube|play_circle|media|com.google.android.youtube
+YouTube Music|queue_music|media|com.google.android.apps.youtube.music
+Spotify|graphic_eq|media|com.spotify.music
+Samsung Music|music_note|media|com.sec.android.app.music
+Netflix|movie|media|com.netflix.mediaclient
+Prime Video|theaters|media|com.amazon.avod.thirdpartyclient
+Disney+|castle|media|com.disney.disneyplus
+Videoland|live_tv|media|com.videoland.android,nl.rtl.videoland,com.videoland.rtl,nl.rtl.videoland.v2
+NPO Start|tv|media|nl.uitzendinggemist,nl.npo.start,nl.npo.player.app
+HBO Max|confirmation_number|media|com.wbd.stream,com.hbo.hbomax
+Apple TV|tv_gen|media|com.apple.atve.androidtv.appletv,com.apple.atve.android.appletv
+Plex|video_library|media|com.plexapp.android
+Ziggo GO|connected_tv|media|com.lgi.ziggotv,com.lgi.orionandroid.ziggo
+NLZIET|cast|media|nl.nlziet
+TikTok|music_video|media|com.zhiliaoapp.musically,com.ss.android.ugc.trill
+Twitch|sports_esports|media|tv.twitch.android.app
+SoundCloud|waves|media|com.soundcloud.android
+Podcasts|podcasts|media|com.google.android.apps.podcasts,au.com.shiftyjelly.pocketcasts,de.danoeh.antennapod
+Audible|headphones|media|com.audible.application
+Storytel|auto_stories|media|grit.storytel.app
+Kindle|book_2|media|com.amazon.kindle
+Kobo|menu_book|media|com.kobobooks.android
+Shazam|hearing|media|com.shazam.android
+TuneIn|radio|media|tunein.player
+NOS|newspaper|media|nl.nos.app
+NU.nl|newsmode|media|nl.sanomamedia.android.nu
+AD|article|media|be.persgroep.android.news.mobilead
+Game Launcher|stadia_controller|media|com.samsung.android.game.gamehome
+VLC|interests|media|org.videolan.vlc
+Calendar|calendar_month|plan|com.samsung.android.calendar
+Google Calendar|event|plan|com.google.android.calendar
+Clock|schedule|plan|com.sec.android.app.clockpackage,com.google.android.deskclock
+Samsung Notes|edit_note|plan|com.samsung.android.app.notes
+Google Keep|lightbulb|plan|com.google.android.keep
+OneNote|description|plan|com.microsoft.office.onenote
+Reminder|checklist|plan|com.samsung.android.app.reminder
+To Do|task_alt|plan|com.microsoft.todos
+Notion|dashboard|plan|notion.id
+Calculator|calculate|plan|com.sec.android.app.popupcalculator,com.google.android.calculator
+My Files|folder|plan|com.sec.android.app.myfiles,com.google.android.apps.nbu.files
+Google Drive|folder_shared|plan|com.google.android.apps.docs
+OneDrive|cloud_upload|plan|com.microsoft.skydrive
+Dropbox|inventory_2|plan|com.dropbox.android
+Google Docs|docs|plan|com.google.android.apps.docs.editors.docs
+Google Sheets|table|plan|com.google.android.apps.docs.editors.sheets
+Word|article_shortcut|plan|com.microsoft.office.word
+Excel|grid_on|plan|com.microsoft.office.excel
+PowerPoint|slideshow|plan|com.microsoft.office.powerpoint
+ING|account_balance|plan|com.ing.mobile
+Rabobank|savings|plan|nl.rabomobiel
+ABN AMRO|account_balance_wallet|plan|com.abnamro.nl.mobile.payments
+ASN Bank|eco|plan|nl.devolksbank.asn.bankieren
+bunq|payments|plan|com.bunq.android
+Tikkie|request_quote|plan|com.abnamro.nl.tikkie
+PayPal|currency_exchange|plan|com.paypal.android.p2pmobile
+Samsung Wallet|wallet|plan|com.samsung.android.spay,com.samsung.android.samsungpay.gear
+Google Wallet|contactless|plan|com.google.android.apps.walletnfcrel
+DigiD|badge|plan|nl.rijksoverheid.digid.pub
+Berichtenbox|assured_workload|plan|nl.rijksoverheid.mbb.pub
+Bol|shopping_bag|plan|com.bol.shop
+Amazon|package_2|plan|com.amazon.mShop.android.shopping
+Albert Heijn|shopping_cart|plan|com.icemobile.albertheijn
+Jumbo|shopping_basket|plan|com.jumbo.extras
+Lidl|local_mall|plan|com.lidl.eci.lidlplus
+Marktplaats|storefront|plan|nl.marktplaats.android
+Vinted|checkroom|plan|fr.vinted
+PostNL|local_shipping|plan|nl.tpp.mobile.android
+DHL|delivery_truck_speed|plan|com.dhlparcel.nl,com.dhlparcel.consumerapp
+Thuisbezorgd|takeout_dining|plan|com.takeaway.android
+Uber Eats|lunch_dining|plan|com.ubercab.eats
+Google Maps|map|travel|com.google.android.apps.maps
+Waze|navigation|travel|com.waze
+Flitsmeister|speed|travel|nl.flitsmeister
+ANWB|car_repair|travel|
+NS|train|travel|nl.ns.android.activity,nl.ns.android
+9292|directions_bus|travel|nl.negentwee
+OVpay|credit_card|travel|nl.tls.ovpay
+Uber|local_taxi|travel|com.ubercab
+Booking.com|hotel|travel|com.booking
+Airbnb|cottage|travel|com.airbnb.android
+KLM|flight|travel|com.afklm.mobile.android.gomobile.klm
+Schiphol|flight_takeoff|travel|
+Buienradar|rainy|travel|com.supportware.Buienradar
+Weather|partly_cloudy_day|travel|com.sec.android.daemonapp,com.google.android.apps.weather
+Tesla|electric_car|travel|com.teslamotors.tesla
+Strava|directions_run|travel|com.strava
+Komoot|hiking|travel|de.komoot.android
+Samsung Health|monitor_heart|travel|com.sec.android.app.shealth
+Google Fit|fitness_center|travel|com.google.android.apps.fitness
+Google Earth|globe_asia|travel|com.google.earth
+Android Auto|directions_car|travel|com.google.android.projection.gearhead
+Swapfiets|pedal_bike|travel|
+Settings|settings|sys|com.android.settings
+Galaxy Store|deployed_code|sys|com.sec.android.app.samsungapps
+Play Store|shop|sys|com.android.vending
+Good Lock|lock_open|sys|com.samsung.android.goodlock
+Theme Park|palette|sys|com.samsung.android.themedesigner
+SmartThings|home_iot_device|sys|com.samsung.android.oneconnect
+Home Assistant|home|sys|io.homeassistant.companion.android,io.homeassistant.companion.android.minimal
+Philips Hue|wb_incandescent|sys|com.philips.lighting.hue2
+Google Home|nest_audio|sys|com.google.android.apps.chromecast.app
+Finder|search|sys|com.samsung.android.app.galaxyfinder
+Google|manage_search|sys|com.google.android.googlequicksearchbox
+Assistant|record_voice_over|sys|com.google.android.apps.googleassistant
+Bixby|mic|sys|com.samsung.android.bixby.agent
+Claude|neurology|sys|com.anthropic.claude
+ChatGPT|psychology|sys|com.openai.chatgpt
+Gemini|star_shine|sys|com.google.android.apps.bard
+Voice Recorder|mic_external_on|sys|com.sec.android.app.voicenote
+Device Care|build|sys|com.samsung.android.lool
+Quick Share|share|sys|com.samsung.android.app.sharelive
+Smart Switch|sync_alt|sys|com.sec.android.easyMover
+Galaxy Wearable|watch|sys|com.samsung.android.app.watchmanager
+Buds|earbuds|sys|
+Samsung Find|location_searching|sys|com.samsung.android.app.find,com.google.android.apps.adm
+Authenticator|key|sys|com.google.android.apps.authenticator2,com.azure.authenticator
+1Password|password|sys|com.onepassword.android
+Bitwarden|lock|sys|com.x8bit.bitwarden
+VPN|vpn_key|sys|com.wireguard.android,ch.protonvpn.android,com.nordvpn.android,net.mullvad.mullvadvpn
+Terminal|terminal|sys|com.termux
+GitHub|code|sys|com.github.android
+Translate|translate|sys|com.google.android.apps.translate
+Tips|help|sys|com.samsung.android.app.tips
+Secure Folder|folder_managed|sys|com.samsung.knox.securefolder

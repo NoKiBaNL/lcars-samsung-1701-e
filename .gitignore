@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+node_modules/
+# Never put a signing key in this repository
+*.jks
+*.keystore
+*.p12
+*.apk
+*.aab

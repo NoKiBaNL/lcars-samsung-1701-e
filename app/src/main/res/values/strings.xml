@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Amber Console</string>
+    <string name="intro">An amber console for your Galaxy: wallpapers, icons, widgets and sounds.</string>
+    <string name="wallpapers">Wallpapers</string>
+    <string name="home_wallpaper">Example of the home screen wallpaper</string>
+    <string name="lock_wallpaper">Example of the lock screen wallpaper</string>
+    <string name="set_home">Set on the home screen</string>
+    <string name="set_lock">Set on the lock screen</string>
+    <string name="set_moving">Moving wallpaper</string>
+    <string name="moving_name">Amber Console, moving</string>
+    <string name="moving_text">Now and then a block dims and lights up again. It stops in power saving and when animations are off.</string>
+    <string name="wallpaper_done">The wallpaper is set</string>
+    <string name="icons">Icons</string>
+    <string name="icons_text">158 app icons, plus a neutral block for every other app. One UI needs the free app Theme Park for this.</string>
+    <string name="open_theme_park">Open Theme Park</string>
+    <string name="widgets">Widgets</string>
+    <string name="widgets_text">Tap a widget to put it on your home screen. You can change its size there.</string>
+    <string name="widget_clock">Clock, weather and battery</string>
+    <string name="widget_small_clock">Small clock</string>
+    <string name="widget_battery">Battery</string>
+    <string name="widget_agenda">Agenda</string>
+    <string name="widget_weather">Weather</string>
+    <string name="widget_shortcuts">Shortcuts</string>
+    <string name="widget_bar">Decorative bar</string>
+    <string name="pin_by_hand">Hold an empty place on your home screen and choose Widgets</string>
+    <string name="choose_place">Choose a place for the weather</string>
+    <string name="place_now">Weather for %1$s</string>
+    <string name="place_hint">For example Utrecht</string>
+    <string name="place_privacy">The name of the place goes to open-meteo.com, which supplies the weather. The app does not use your location.</string>
+    <string name="place_done">The place is saved</string>
+    <string name="place_unknown">This place was not found</string>
+    <string name="calendar_on">The agenda widget can show your appointments.</string>
+    <string name="calendar_off">The agenda widget needs access to your calendar. Your appointments stay on this phone.</string>
+    <string name="allow_calendar">Allow access to the calendar</string>
+    <string name="sounds">Sounds</string>
+    <string name="sounds_text">Tap a sound to hear it. After adding them, you find them in the normal sound settings.</string>
+    <string name="sound_ringtone">Ringtone</string>
+    <string name="sound_notification">Notification</string>
+    <string name="sound_message">Message</string>
+    <string name="sound_alarm">Alarm</string>
+    <string name="sound_confirm">Confirmation</string>
+    <string name="sound_error">Error</string>
+    <string name="sound_timer">Timer</string>
+    <string name="play">Play %1$s</string>
+    <string name="add_sounds">Add all sounds to the phone</string>
+    <string name="remove_sounds">Remove the sounds from the phone</string>
+    <string name="choose_sounds">Open the sound settings</string>
+    <string name="sounds_added">The sounds are added</string>
+    <string name="sounds_removed">The sounds are removed</string>
+    <string name="screensaver">Screen saver</string>
+    <string name="screensaver_text">Shows a quiet clock while charging. Choose Amber Console in the settings.</string>
+    <string name="open_settings">Open the settings</string>
+    <string name="colours">Colours for One UI</string>
+    <string name="colours_text">Theme Park also changes the quick panel, the keyboard and the volume panel. The names in Theme Park can differ a little. Tap a colour to copy it.</string>
+    <string name="about">About</string>
+    <string name="about_text">No ads, no accounts and no trackers. Weather by Open-Meteo.com (CC BY 4.0). This is an independent fan project. It is not made or approved by Samsung or by the makers of any film or series.</string>
+    <string name="licences">Licences</string>
+    <string name="failed">This did not work. Try again.</string>
+    <string name="not_here">This is not available on this phone</string>
+    <string name="access_title">Access needed</string>
+    <string name="access_text">Tap to show your agenda</string>
+    <string name="free_title">No appointments</string>
+    <string name="free_text">Nothing planned this week</string>
+    <string name="place_title">Choose a place</string>
+    <string name="place_text">The weather needs a place</string>
+    <string name="loading_title">Loading</string>
+    <string name="loading_text">Getting the weather</string>
+    <string name="agenda">Agenda</string>
+    <string name="all_day">All day</string>
+    <string name="no_title">No title</string>
+    <string name="weather_clear">Clear</string>
+    <string name="weather_partly">Partly cloudy</string>
+    <string name="weather_cloudy">Cloudy</string>
+    <string name="weather_fog">Fog</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_snow">Snow</string>
+    <string name="weather_storm">Thunder</string>
+    <string name="say_weather">%1$d degrees, %2$s</string>
+    <string name="say_battery">Battery %1$d%%</string>
+    <string name="say_old">Last updated at %1$s</string>
+    <string name="say_day">%1$d degrees, %2$s, %3$d%% chance of rain</string>
+    <string name="zone_call">Phone</string>
+    <string name="zone_camera">Camera</string>
+    <string name="zone_torch">Torch</string>
+    <string name="zone_home">Smart home</string>
+    <string-array name="icon_steps">
+        <item>Install Good Lock from the Galaxy Store, and Theme Park inside Good Lock.</item>
+        <item>Open Theme Park and choose Icon, then Create new.</item>
+        <item>Choose Iconpack, then Third-party icon packs, and pick Amber Console.</item>
+        <item>Save the icon theme and apply it. Repeat this after an update of this app.</item>
+    </string-array>
+    <string-array name="colour_steps">
+        <item>Set your phone to dark mode in Settings, Display.</item>
+        <item>In Theme Park, make a new theme and choose the Basic effect. Set blur and transparency as low as possible.</item>
+        <item>Fill in the colours below. Use the same colours for light and dark.</item>
+        <item>Save the theme and apply it. To undo it, choose the default theme in Theme Park.</item>
+    </string-array>
+    <string-array name="colours">
+        <item>Quick panel</item>
+        <item>Background|#000000</item>
+        <item>Button, on|#F3B77A</item>
+        <item>Button, off|#2B1B27</item>
+        <item>Icon on a lit button|#000000</item>
+        <item>Icon on a dark button|#EF9A72</item>
+        <item>Text|#EF9A72</item>
+        <item>Brightness slider|#EC943A</item>
+        <item>Notifications</item>
+        <item>Background|#2B1B27</item>
+        <item>Title|#F3B77A</item>
+        <item>Text|#EF9A72</item>
+        <item>Volume panel</item>
+        <item>Background|#2B1B27</item>
+        <item>Slider|#C082A9</item>
+        <item>Icon|#000000</item>
+        <item>Keyboard</item>
+        <item>Background|#000000</item>
+        <item>Letters|#C082A9</item>
+        <item>Numbers|#9C698A</item>
+        <item>Shift, delete, enter|#EC943A</item>
+        <item>Symbols and comma|#C47D69</item>
+        <item>Space bar|#F3B77A</item>
+        <item>Text on the keys|#000000</item>
+    </string-array>
+</resources>

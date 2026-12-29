@@ -1,14 +1,80 @@
 # LCARS 1701-E for Samsung Galaxy
 
-A theme in the style of the 1701-E for Samsung Galaxy phones and tablets: app icons, wallpapers, widgets and sounds.
+A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpapers, app icons, widgets, a screen saver and sounds. The app itself is called **Amber Console**.
 
-> [!NOTE]
-> The theme is being designed. There is nothing to install yet.
+![Home screen, lock screen and screen saver](docs/screens.png)
 
-See also the [LCARS Enterprise 1701 themes for Home Assistant](https://github.com/NoKiBaNL/lcars-enterprise-1701), which use the same colours.
+> [!IMPORTANT]
+> Version 1.0.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+
+## What it does
+
+| Part | What you get |
+| --- | --- |
+| Wallpapers | Home and lock screen, drawn for the exact size of your screen. Also a moving version |
+| Icons | 158 app icons, 31 calendar days and a neutral block for all other apps |
+| Widgets | Clock with weather and battery, small clock, battery, agenda, weather, shortcuts and a decorative bar |
+| Screen saver | A quiet clock that moves a little every minute |
+| Sounds | Ringtone, notification, message, alarm, confirmation, error and timer |
+| One UI | Colour codes for the quick panel, notifications, volume panel and keyboard |
+
+![Widgets](docs/widgets.png)
+
+![Icons](docs/icons.png)
+
+The app is in English and Dutch.
+
+## Install
+
+1. Build the app (see below) and copy the APK to your phone.
+2. Open the APK. If Auto Blocker stops it, switch Auto Blocker off under **Settings > Security and privacy**, install the app and switch it on again.
+3. Open **Amber Console** and set the parts from top to bottom.
+
+**Icons** need the free Samsung app Theme Park, which is part of Good Lock:
+
+1. In Theme Park, choose **Icon > Create new > Iconpack > Third-party icon packs**.
+2. Pick Amber Console, save and apply. Repeat this after an update of the app.
+
+**Remove:** choose the default theme in Theme Park, tap **Remove the sounds from the phone** in the app, choose another wallpaper and uninstall the app.
+
+## Build
+
+Open the folder in a current version of Android Studio and choose **Build > Generate App Bundles or APKs**. On the command line:
+
+```sh
+./gradlew assembleDebug
+```
+
+For a store you need a key of your own: **Build > Generate Signed App Bundle or APK > Create new**. Keep that key and its password safe and outside this folder. Without it you can never update the app.
+
+## Change it
+
+- **Colours:** [`Palette.java`](app/src/main/java/io/github/nokibanl/amberconsole/Palette.java) for the app, and the list at the top of [`tools/build_icons.mjs`](tools/build_icons.mjs) for the icons.
+- **Icons:** add a line to [`tools/icons.txt`](tools/icons.txt) and run `tools/build_icons.mjs`. The top of that file says how.
+- **Sounds:** change the notes in [`tools/build_sounds.py`](tools/build_sounds.py) and run it.
+- **Language:** copy `app/src/main/res/values/strings.xml` to a folder such as `values-de` and translate it.
+
+## Known limits
+
+- The quick panel, keyboard and volume panel keep Samsung's shapes. Only their colours change, by hand in Theme Park.
+- The time in the clock widgets uses the narrow font of the phone, because Android does not allow an app font there.
+- The Always On Display cannot have a picture of its own. It can show the lock screen wallpaper.
+- Touch, keyboard and charging sounds cannot be replaced.
+- ANWB, Schiphol, Swapfiets and Buds have an icon, but you have to choose it by hand.
+- Battery and agenda widgets refresh about every 15 minutes, the weather about every hour.
+
+## Privacy
+
+No ads, accounts or trackers. See [PRIVACY.md](PRIVACY.md).
+
+See also the [LCARS themes for Home Assistant](https://github.com/NoKiBaNL/lcars-enterprise-1701), which use the same colours.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code, drawings and sounds. Other work in this project:
 
-This is an unofficial fan project. It is not affiliated with or endorsed by Paramount, CBS or Samsung. Star Trek, Samsung Galaxy and related names are trademarks of their owners.
+- [Material Symbols](https://github.com/google/material-design-icons) and the app list of [Lawnicons](https://github.com/LawnchairLauncher/lawnicons): Apache 2.0
+- [Antonio](https://github.com/googlefonts/antonioFont): SIL Open Font License 1.1
+- Weather by [Open-Meteo](https://open-meteo.com/): CC BY 4.0
+
+This is an unofficial fan project. It is not affiliated with or endorsed by Paramount, CBS or Samsung. Star Trek, Samsung Galaxy and related names are trademarks of their owners. The names of apps are only used to give the right app the right icon. The project contains no logos, images or sounds from the series or films.

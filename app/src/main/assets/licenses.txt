@@ -1,0 +1,14 @@
+Amber Console: MIT License, Copyright (c) 2026 NoKiBaNL
+
+Material Symbols: Apache License 2.0, Copyright Google LLC. Symbols placed on coloured blocks.
+https://www.apache.org/licenses/LICENSE-2.0
+
+App list from Lawnicons: Apache License 2.0, Copyright Lawnchair Launcher. Only the names that link apps to icons are used.
+
+Antonio: SIL Open Font License 1.1, Copyright The Antonio Project Authors. The full text is in antonio-license.txt in this app.
+https://openfontlicense.org
+
+Weather data: Open-Meteo.com, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+App names belong to their owners. They are only used to give the right app the right icon.

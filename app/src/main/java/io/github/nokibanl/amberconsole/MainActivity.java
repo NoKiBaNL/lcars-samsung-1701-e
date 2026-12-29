@@ -1,0 +1,514 @@
+package io.github.nokibanl.amberconsole;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.WallpaperManager;
+import android.appwidget.AppWidgetManager;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.GradientDrawable;
+import android.media.MediaPlayer;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONException;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+/** The only screen: everything you can set, from top to bottom. */
+public class MainActivity extends Activity {
+    static final String ASK_CALENDAR = "calendar";
+    private static final String THEME_PARK = "com.samsung.android.themedesigner";
+    private static final int CALENDAR = 1;
+
+    private LinearLayout page;
+    private MediaPlayer player;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        build();
+        if (state == null && getIntent().getBooleanExtra(ASK_CALENDAR, false) && !Agenda.allowed(this)) askCalendar();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        silence();
+    }
+
+    private void build() {
+        final ScrollView scroll = new ScrollView(this);
+        page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(20), dp(16), dp(20), dp(32));
+        scroll.addView(page);
+        // Keeps the content out of the camera cut-out and the navigation bar
+        scroll.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
+                view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                return insets;
+            }
+        });
+
+        TextView title = text(R.string.app_name, 40, Palette.ACTIVE, true);
+        title.setAllCaps(true);
+        heading(title);
+        page.addView(new Bar(this), size(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        text(R.string.intro, 16, Palette.TEXT, false);
+
+        wallpapers();
+        icons();
+        widgets();
+        sounds();
+        section(R.string.screensaver);
+        text(R.string.screensaver_text, 16, Palette.TEXT, false);
+        button(R.string.open_settings, Palette.AUX, open(new Intent(Settings.ACTION_DREAM_SETTINGS)));
+        colours();
+        about();
+        setContentView(scroll);
+    }
+
+    private void wallpapers() {
+        section(R.string.wallpapers);
+        LinearLayout row = new LinearLayout(this);
+        Point screen = screen();
+        int width = dp(130), height = Math.round((float) width * screen.y / screen.x);
+        for (int i = 0; i < 2; i++) {
+            ImageView view = new ImageView(this);
+            Bitmap small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            WallpaperArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x, i == 1, -1, 0);
+            view.setImageBitmap(small);
+            view.setContentDescription(getString(i == 0 ? R.string.home_wallpaper : R.string.lock_wallpaper));
+            GradientDrawable edge = new GradientDrawable();
+            edge.setStroke(dp(2), Palette.SURFACE);
+            view.setForeground(edge);
+            LinearLayout.LayoutParams place = size(width, height);
+            place.setMarginEnd(dp(12));
+            row.addView(view, place);
+        }
+        page.addView(row, spaced(12));
+        button(R.string.set_home, Palette.FRAME, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                setWallpaper(false);
+            }
+        });
+        button(R.string.set_lock, Palette.BLOCK, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                setWallpaper(true);
+            }
+        });
+        button(R.string.set_moving, Palette.AUX, open(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
+                .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(this, ConsoleWallpaper.class))));
+        text(R.string.moving_text, 14, Palette.TEXT, false);
+    }
+
+    private void setWallpaper(final boolean lock) {
+        final Point screen = screen();
+        work(R.string.wallpaper_done, new Work() {
+            @Override
+            public void run() throws IOException {
+                Bitmap full = Bitmap.createBitmap(screen.x, screen.y, Bitmap.Config.ARGB_8888);
+                WallpaperArt.draw(MainActivity.this, new Canvas(full), screen.x, screen.y, getResources().getDisplayMetrics().density, lock, -1, 0);
+                WallpaperManager.getInstance(MainActivity.this).setBitmap(full, null, true,
+                        lock ? WallpaperManager.FLAG_LOCK : WallpaperManager.FLAG_SYSTEM);
+            }
+        });
+    }
+
+    private Point screen() {
+        Point screen = new Point();
+        // The real size, including the parts behind the system bars
+        getWindowManager().getDefaultDisplay().getRealSize(screen);
+        return screen;
+    }
+
+    private void icons() {
+        section(R.string.icons);
+        text(R.string.icons_text, 16, Palette.TEXT, false);
+        GridLayout grid = new GridLayout(this);
+        grid.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        int[] samples = {R.drawable.ic_phone, R.drawable.ic_whatsapp, R.drawable.ic_camera, R.drawable.ic_spotify, R.drawable.ic_calendar,
+                R.drawable.ic_digid, R.drawable.ic_ns, R.drawable.ic_buienradar, R.drawable.ic_settings, R.drawable.ic_home_assistant};
+        grid.setColumnCount(5);
+        for (int sample : samples) {
+            ImageView view = new ImageView(this);
+            view.setImageResource(sample);
+            GridLayout.LayoutParams place = new GridLayout.LayoutParams();
+            place.width = place.height = dp(48);
+            place.setMargins(0, 0, dp(12), dp(12));
+            grid.addView(view, place);
+        }
+        page.addView(grid, spaced(12));
+        steps(R.array.icon_steps);
+        button(R.string.open_theme_park, Palette.FRAME, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent app = getPackageManager().getLaunchIntentForPackage(THEME_PARK);
+                start(app != null ? app : new Intent(Intent.ACTION_VIEW, Uri.parse("samsungapps://ProductDetail/" + THEME_PARK)));
+            }
+        });
+    }
+
+    private void widgets() {
+        section(R.string.widgets);
+        text(R.string.widgets_text, 16, Palette.TEXT, false);
+        int[] names = {R.string.widget_clock, R.string.widget_small_clock, R.string.widget_battery, R.string.widget_agenda,
+                R.string.widget_weather, R.string.widget_shortcuts, R.string.widget_bar};
+        int[] colors = {Palette.FRAME, Palette.BLOCK, Palette.AUX, Palette.DEEP};
+        for (int i = 0; i < names.length; i++) {
+            final Class<?> type = ConsoleWidget.ALL[i];
+            button(names[i], colors[i % colors.length], new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    AppWidgetManager manager = AppWidgetManager.getInstance(MainActivity.this);
+                    if (!manager.isRequestPinAppWidgetSupported()
+                            || !manager.requestPinAppWidget(new ComponentName(MainActivity.this, type), null, null)) say(R.string.pin_by_hand);
+                }
+            });
+        }
+        String place = Weather.place(this);
+        TextView current = text(R.string.place_text, 16, Palette.TEXT, false);
+        if (place != null) current.setText(getString(R.string.place_now, place));
+        button(R.string.choose_place, Palette.ACTIVE, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                askPlace();
+            }
+        });
+        text(Agenda.allowed(this) ? R.string.calendar_on : R.string.calendar_off, 16, Palette.TEXT, false);
+        if (!Agenda.allowed(this)) {
+            button(R.string.allow_calendar, Palette.ACTIVE, new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    askCalendar();
+                }
+            });
+        }
+    }
+
+    private void askCalendar() {
+        requestPermissions(new String[] {Manifest.permission.READ_CALENDAR}, CALENDAR);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request != CALENDAR) return;
+        if (!Agenda.allowed(this) && !shouldShowRequestPermissionRationale(Manifest.permission.READ_CALENDAR) && results.length > 0) {
+            // Android no longer shows the question, so only Settings can change it
+            start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
+        }
+        ConsoleWidget.showAll(this);
+        build();
+    }
+
+    private void askPlace() {
+        final EditText field = new EditText(this);
+        field.setSingleLine(true);
+        field.setHint(R.string.place_hint);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        new AlertDialog.Builder(this).setTitle(R.string.choose_place).setMessage(R.string.place_privacy).setView(field)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        final String name = field.getText().toString().trim();
+                        if (name.isEmpty()) return;
+                        work(R.string.place_done, new Work() {
+                            @Override
+                            public void run() throws IOException, JSONException {
+                                if (!Weather.choose(MainActivity.this, name)) throw new Unknown();
+                                RefreshJob.plan(MainActivity.this);
+                                ConsoleWidget.showAll(MainActivity.this);
+                            }
+                        });
+                    }
+                }).show();
+    }
+
+    private void sounds() {
+        section(R.string.sounds);
+        text(R.string.sounds_text, 16, Palette.TEXT, false);
+        for (int i = 0; i < Sounds.FILES.length; i++) {
+            final int file = Sounds.FILES[i];
+            Button play = button(Sounds.NAMES[i], Palette.DEEP, new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    silence();
+                    player = MediaPlayer.create(MainActivity.this, file);
+                    if (player != null) player.start();
+                }
+            });
+            play.setContentDescription(getString(R.string.play, getString(Sounds.NAMES[i])));
+        }
+        final boolean installed = Sounds.installed(this);
+        button(installed ? R.string.remove_sounds : R.string.add_sounds, Palette.FRAME, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                work(installed ? R.string.sounds_removed : R.string.sounds_added, new Work() {
+                    @Override
+                    public void run() throws IOException {
+                        if (installed) Sounds.remove(MainActivity.this);
+                        else Sounds.install(MainActivity.this);
+                    }
+                });
+            }
+        });
+        if (installed) button(R.string.choose_sounds, Palette.BLOCK, open(new Intent(Settings.ACTION_SOUND_SETTINGS)));
+    }
+
+    private void silence() {
+        if (player != null) player.release();
+        player = null;
+    }
+
+    private void colours() {
+        section(R.string.colours);
+        text(R.string.colours_text, 16, Palette.TEXT, false);
+        steps(R.array.colour_steps);
+        String[] rows = getResources().getStringArray(R.array.colours);
+        for (String line : rows) {
+            // A line without a colour is the name of a group
+            final String[] part = line.split("\\|");
+            if (part.length == 1) {
+                TextView group = text(0, 22, Palette.ACTIVE, true);
+                group.setText(part[0]);
+                heading(group);
+                continue;
+            }
+            final int color = android.graphics.Color.parseColor(part[1]);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(48));
+            View sample = new View(this);
+            GradientDrawable block = shape(color);
+            block.setStroke(dp(1), Palette.DEEP);
+            sample.setBackground(block);
+            LinearLayout.LayoutParams place = size(dp(56), dp(32));
+            place.setMarginEnd(dp(14));
+            row.addView(sample, place);
+            TextView label = new TextView(this);
+            label.setText(part[0] + "\n" + part[1]);
+            label.setTextColor(Palette.TEXT);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+            row.addView(label);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    clipboard.setPrimaryClip(ClipData.newPlainText(part[0], part[1]));
+                }
+            });
+            page.addView(row, spaced(4));
+        }
+    }
+
+    private void about() {
+        section(R.string.about);
+        text(R.string.about_text, 15, Palette.TEXT, false);
+        button(R.string.licences, Palette.AUX, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                new AlertDialog.Builder(MainActivity.this).setTitle(R.string.licences).setMessage(asset("licenses.txt"))
+                        .setPositiveButton(android.R.string.ok, null).show();
+            }
+        });
+    }
+
+    private String asset(String name) {
+        try (InputStream in = getAssets().open(name)) {
+            ByteArrayOutputStream all = new ByteArrayOutputStream();
+            byte[] part = new byte[4096];
+            for (int read; (read = in.read(part)) > 0; ) all.write(part, 0, read);
+            return all.toString("UTF-8");
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    // Helpers
+
+    private interface Work {
+        void run() throws IOException, JSONException;
+    }
+
+    @SuppressWarnings("serial")
+    private static final class Unknown extends IOException {}
+
+    private void work(final int done, final Work work) {
+        new Thread("work") {
+            @Override
+            public void run() {
+                int message = done;
+                try {
+                    work.run();
+                } catch (Unknown e) {
+                    message = R.string.place_unknown;
+                } catch (IOException | JSONException | RuntimeException e) {
+                    message = R.string.failed;
+                }
+                final int result = message;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        say(result);
+                        if (!isFinishing() && !isDestroyed()) rebuild();
+                    }
+                });
+            }
+        }.start();
+    }
+
+    private void rebuild() {
+        View old = (View) page.getParent();
+        final int position = old.getScrollY();
+        build();
+        final View scroll = (View) page.getParent();
+        scroll.post(new Runnable() {
+            @Override
+            public void run() {
+                scroll.scrollTo(0, position);
+            }
+        });
+    }
+
+    private void say(int message) {
+        Toast.makeText(getApplicationContext(), message, Toast.LENGTH_LONG).show();
+    }
+
+    private View.OnClickListener open(final Intent intent) {
+        return new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                start(intent);
+            }
+        };
+    }
+
+    private void start(Intent intent) {
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            say(R.string.not_here);
+        }
+    }
+
+    private void section(int name) {
+        TextView title = text(name, 28, Palette.ACTIVE, true);
+        title.setAllCaps(true);
+        ((LinearLayout.LayoutParams) title.getLayoutParams()).topMargin = dp(40);
+        heading(title);
+        View line = new View(this);
+        line.setBackgroundColor(Palette.FRAME);
+        page.addView(line, size(ViewGroup.LayoutParams.MATCH_PARENT, dp(6)));
+    }
+
+    private void heading(TextView view) {
+        view.setAccessibilityHeading(true);
+    }
+
+    private void steps(int list) {
+        String[] steps = getResources().getStringArray(list);
+        for (int i = 0; i < steps.length; i++) {
+            text(0, 16, Palette.TEXT, false).setText(String.format(java.util.Locale.getDefault(), "%d.  %s", i + 1, steps[i]));
+        }
+    }
+
+    private TextView text(int string, float size, int color, boolean display) {
+        TextView view = new TextView(this);
+        if (string != 0) view.setText(string);
+        view.setTextColor(color);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
+        if (display) view.setTypeface(Console.font(this));
+        else view.setLineSpacing(0, 1.2f);
+        page.addView(view, spaced(12));
+        return view;
+    }
+
+    private Button button(int string, int color, View.OnClickListener action) {
+        Button view = new Button(this);
+        view.setText(string);
+        view.setTextColor(Palette.ON_BLOCK);
+        view.setTypeface(Console.font(this));
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
+        view.setAllCaps(false);
+        view.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        view.setPadding(dp(24), dp(8), dp(24), dp(8));
+        view.setMinHeight(dp(52));
+        view.setStateListAnimator(null);
+        view.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x66000000), shape(color), null));
+        view.setOnClickListener(action);
+        page.addView(view, spaced(6));
+        return view;
+    }
+
+    private GradientDrawable shape(int color) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(color);
+        float big = dp(26), small = dp(6);
+        shape.setCornerRadii(new float[] {big, big, small, small, small, small, big, big});
+        return shape;
+    }
+
+    private LinearLayout.LayoutParams size(int width, int height) {
+        return new LinearLayout.LayoutParams(width, height);
+    }
+
+    private LinearLayout.LayoutParams spaced(int top) {
+        LinearLayout.LayoutParams params = size(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = dp(top);
+        return params;
+    }
+
+    private int dp(float value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private static final class Bar extends View {
+        Bar(Context context) {
+            super(context);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float density = getResources().getDisplayMetrics().density;
+            canvas.scale(density, density);
+            float w = getWidth() / density;
+            Console c = new Console(getContext(), canvas);
+            c.elbowUp(44, 56, 0, 18, w * 0.4f, 28, 14, Palette.FRAME);
+            c.bar(w * 0.4f + 4, 0, w * 0.6f - 4, 18, new float[] {1, 4, 3}, new int[] {Palette.DEEP, Palette.FRAME, Palette.BLOCK}, true);
+            c.bar(78, 25, w - 78, 9, new float[] {3, 1, 5}, new int[] {Palette.DEEP, Palette.ACTIVE, Palette.AUX}, true);
+        }
+    }
+}

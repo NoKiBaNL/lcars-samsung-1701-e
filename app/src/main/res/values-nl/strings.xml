@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro">Een amberkleurige console voor je Galaxy: achtergronden, iconen, widgets en geluiden.</string>
+    <string name="wallpapers">Achtergronden</string>
+    <string name="home_wallpaper">Voorbeeld van de achtergrond voor het beginscherm</string>
+    <string name="lock_wallpaper">Voorbeeld van de achtergrond voor het vergrendelscherm</string>
+    <string name="set_home">Instellen op beginscherm</string>
+    <string name="set_lock">Instellen op vergrendelscherm</string>
+    <string name="set_moving">Bewegende achtergrond</string>
+    <string name="moving_name">Amber Console, bewegend</string>
+    <string name="moving_text">Af en toe dimt een blok en licht het weer op. Dit stopt bij energiebesparing en als animaties uit staan.</string>
+    <string name="wallpaper_done">De achtergrond is ingesteld</string>
+    <string name="icons">Iconen</string>
+    <string name="icons_text">158 app-iconen, plus een neutraal blok voor elke andere app. One UI heeft hiervoor de gratis app Theme Park nodig.</string>
+    <string name="open_theme_park">Theme Park openen</string>
+    <string name="widgets">Widgets</string>
+    <string name="widgets_text">Tik op een widget om hem op je beginscherm te zetten. Daar kun je de grootte aanpassen.</string>
+    <string name="widget_clock">Klok, weer en accu</string>
+    <string name="widget_small_clock">Kleine klok</string>
+    <string name="widget_battery">Accu</string>
+    <string name="widget_agenda">Agenda</string>
+    <string name="widget_weather">Weer</string>
+    <string name="widget_shortcuts">Snelkoppelingen</string>
+    <string name="widget_bar">Sierbalk</string>
+    <string name="pin_by_hand">Houd een lege plek op je beginscherm vast en kies Widgets</string>
+    <string name="choose_place">Plaats voor het weer kiezen</string>
+    <string name="place_now">Weer voor %1$s</string>
+    <string name="place_hint">Bijvoorbeeld Utrecht</string>
+    <string name="place_privacy">De plaatsnaam gaat naar open-meteo.com, dat het weer levert. De app gebruikt je locatie niet.</string>
+    <string name="place_done">De plaats is opgeslagen</string>
+    <string name="place_unknown">Deze plaats is niet gevonden</string>
+    <string name="calendar_on">De agendawidget kan je afspraken tonen.</string>
+    <string name="calendar_off">De agendawidget heeft toegang tot je agenda nodig. Je afspraken blijven op deze telefoon.</string>
+    <string name="allow_calendar">Toegang tot agenda geven</string>
+    <string name="sounds">Geluiden</string>
+    <string name="sounds_text">Tik op een geluid om het te horen. Na het toevoegen vind je ze in de gewone geluidsinstellingen.</string>
+    <string name="sound_ringtone">Beltoon</string>
+    <string name="sound_notification">Melding</string>
+    <string name="sound_message">Bericht</string>
+    <string name="sound_alarm">Alarm</string>
+    <string name="sound_confirm">Bevestiging</string>
+    <string name="sound_error">Fout</string>
+    <string name="sound_timer">Timer</string>
+    <string name="play">%1$s afspelen</string>
+    <string name="add_sounds">Alle geluiden toevoegen</string>
+    <string name="remove_sounds">Geluiden van telefoon verwijderen</string>
+    <string name="choose_sounds">Geluidsinstellingen openen</string>
+    <string name="sounds_added">De geluiden zijn toegevoegd</string>
+    <string name="sounds_removed">De geluiden zijn verwijderd</string>
+    <string name="screensaver">Schermbeveiliging</string>
+    <string name="screensaver_text">Toont een rustige klok tijdens het opladen. Kies Amber Console in de instellingen.</string>
+    <string name="open_settings">Instellingen openen</string>
+    <string name="colours">Kleuren voor One UI</string>
+    <string name="colours_text">Theme Park verandert ook het snelpaneel, het toetsenbord en het volumepaneel. De namen in Theme Park kunnen iets afwijken. Tik op een kleur om hem te kopiëren.</string>
+    <string name="about">Over</string>
+    <string name="about_text">Geen advertenties, accounts of trackers. Weer van Open-Meteo.com (CC BY 4.0). Dit is een onafhankelijk fanproject. Het is niet gemaakt of goedgekeurd door Samsung of door de makers van een film of serie.</string>
+    <string name="licences">Licenties</string>
+    <string name="failed">Dit is niet gelukt. Probeer het opnieuw.</string>
+    <string name="not_here">Dit is niet beschikbaar op deze telefoon</string>
+    <string name="access_title">Toegang nodig</string>
+    <string name="access_text">Tik om je agenda te tonen</string>
+    <string name="free_title">Geen afspraken</string>
+    <string name="free_text">Deze week is niets gepland</string>
+    <string name="place_title">Kies een plaats</string>
+    <string name="place_text">Het weer heeft een plaats nodig</string>
+    <string name="loading_title">Laden</string>
+    <string name="loading_text">Het weer wordt opgehaald</string>
+    <string name="agenda">Agenda</string>
+    <string name="all_day">Hele dag</string>
+    <string name="no_title">Geen titel</string>
+    <string name="weather_clear">Helder</string>
+    <string name="weather_partly">Half bewolkt</string>
+    <string name="weather_cloudy">Bewolkt</string>
+    <string name="weather_fog">Mist</string>
+    <string name="weather_rain">Regen</string>
+    <string name="weather_snow">Sneeuw</string>
+    <string name="weather_storm">Onweer</string>
+    <string name="say_weather">%1$d graden, %2$s</string>
+    <string name="say_battery">Accu %1$d%%</string>
+    <string name="say_old">Bijgewerkt om %1$s</string>
+    <string name="say_day">%1$d graden, %2$s, %3$d%% kans op regen</string>
+    <string name="zone_call">Telefoon</string>
+    <string name="zone_camera">Camera</string>
+    <string name="zone_torch">Zaklamp</string>
+    <string name="zone_home">Slim huis</string>
+    <string-array name="icon_steps">
+        <item>Installeer Good Lock uit de Galaxy Store, en daarin Theme Park.</item>
+        <item>Open Theme Park en kies Icon (Pictogram), dan Create new (Nieuwe maken).</item>
+        <item>Kies Iconpack, dan Third-party icon packs, en kies Amber Console.</item>
+        <item>Sla het icoonthema op en pas het toe. Herhaal dit na een update van deze app.</item>
+    </string-array>
+    <string-array name="colour_steps">
+        <item>Zet je telefoon op donkere stand bij Instellingen, Display.</item>
+        <item>Maak in Theme Park een nieuw thema en kies het effect Basic. Zet vervaging en doorzichtigheid zo laag mogelijk.</item>
+        <item>Vul de kleuren hieronder in. Gebruik dezelfde kleuren voor licht en donker.</item>
+        <item>Sla het thema op en pas het toe. Terug naar normaal: kies in Theme Park het standaardthema.</item>
+    </string-array>
+    <string-array name="colours">
+        <item>Snelpaneel</item>
+        <item>Achtergrond|#000000</item>
+        <item>Knop, aan|#F3B77A</item>
+        <item>Knop, uit|#2B1B27</item>
+        <item>Icoon op knop die aan is|#000000</item>
+        <item>Icoon op knop die uit is|#EF9A72</item>
+        <item>Tekst|#EF9A72</item>
+        <item>Helderheidsbalk|#EC943A</item>
+        <item>Meldingen</item>
+        <item>Achtergrond|#2B1B27</item>
+        <item>Titel|#F3B77A</item>
+        <item>Tekst|#EF9A72</item>
+        <item>Volumepaneel</item>
+        <item>Achtergrond|#2B1B27</item>
+        <item>Schuif|#C082A9</item>
+        <item>Icoon|#000000</item>
+        <item>Toetsenbord</item>
+        <item>Achtergrond|#000000</item>
+        <item>Letters|#C082A9</item>
+        <item>Cijfers|#9C698A</item>
+        <item>Shift, wissen, enter|#EC943A</item>
+        <item>Symbolen en komma|#C47D69</item>
+        <item>Spatiebalk|#F3B77A</item>
+        <item>Tekst op toetsen|#000000</item>
+    </string-array>
+</resources>

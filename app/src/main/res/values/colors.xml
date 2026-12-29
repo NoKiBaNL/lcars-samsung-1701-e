@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Android reads from XML. The other colours are in Palette.java. -->
+<resources>
+    <color name="background">#000000</color>
+    <color name="text">#EF9A72</color>
+    <color name="active">#F3B77A</color>
+</resources>

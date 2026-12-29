@@ -1,0 +1,80 @@
+package io.github.nokibanl.amberconsole;
+
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.provider.MediaStore;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.HashSet;
+import java.util.Set;
+
+/** Puts the sounds in the normal lists of the phone, and takes them out again. */
+final class Sounds {
+    static final int[] FILES = {R.raw.ringtone, R.raw.notification, R.raw.message, R.raw.alarm, R.raw.confirm, R.raw.error, R.raw.timer};
+    static final int[] NAMES = {R.string.sound_ringtone, R.string.sound_notification, R.string.sound_message, R.string.sound_alarm,
+            R.string.sound_confirm, R.string.sound_error, R.string.sound_timer};
+    private static final String[] TITLES = {"Ringtone", "Notification", "Message", "Alarm", "Confirm", "Error", "Timer"};
+    private static final String KEY = "sounds";
+
+    private Sounds() {}
+
+    private static SharedPreferences store(Context context) {
+        return context.getSharedPreferences("sounds", Context.MODE_PRIVATE);
+    }
+
+    static boolean installed(Context context) {
+        return !store(context).getStringSet(KEY, new HashSet<String>()).isEmpty();
+    }
+
+    static void install(Context context) throws IOException {
+        remove(context);
+        ContentResolver resolver = context.getContentResolver();
+        Set<String> added = new HashSet<>();
+        try {
+            for (int i = 0; i < FILES.length; i++) {
+                boolean ringtone = i == 0, alarm = i == 3 || i == 6;
+                ContentValues values = new ContentValues();
+                values.put("_display_name", "amber_console_" + TITLES[i].toLowerCase(java.util.Locale.ROOT) + ".ogg");
+                values.put("title", "Amber Console " + TITLES[i]);
+                values.put("mime_type", "audio/ogg");
+                values.put("relative_path", ringtone ? "Ringtones/Amber Console" : alarm ? "Alarms/Amber Console" : "Notifications/Amber Console");
+                values.put("is_ringtone", ringtone);
+                values.put("is_alarm", alarm);
+                values.put("is_notification", !ringtone && !alarm);
+                values.put("is_music", false);
+                // Other apps see the file only when it is complete
+                values.put("is_pending", 1);
+                Uri uri = resolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values);
+                if (uri == null) throw new IOException("No place for the sound");
+                added.add(uri.toString());
+                try (InputStream in = context.getResources().openRawResource(FILES[i]); OutputStream out = resolver.openOutputStream(uri)) {
+                    if (out == null) throw new IOException("No place for the sound");
+                    byte[] part = new byte[8192];
+                    for (int read; (read = in.read(part)) > 0; ) out.write(part, 0, read);
+                }
+                values.clear();
+                values.put("is_pending", 0);
+                resolver.update(uri, values, null, null);
+            }
+        } finally {
+            // Also after a failure, so that "remove" can clean up
+            store(context).edit().putStringSet(KEY, added).apply();
+        }
+    }
+
+    static void remove(Context context) {
+        for (String uri : store(context).getStringSet(KEY, new HashSet<String>())) {
+            try {
+                context.getContentResolver().delete(Uri.parse(uri), null, null);
+            } catch (SecurityException | IllegalArgumentException e) {
+                // The user already removed the file
+            }
+        }
+        store(context).edit().clear().apply();
+    }
+}

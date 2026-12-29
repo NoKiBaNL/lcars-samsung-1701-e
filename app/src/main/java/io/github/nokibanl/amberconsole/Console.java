@@ -1,0 +1,146 @@
+package io.github.nokibanl.amberconsole;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+
+/**
+ * Draws the building blocks of the style: segments, elbows, symbols and text.
+ * All sizes are in dp, because the caller scales the canvas once.
+ */
+final class Console {
+    static final float GAP = 4;
+    private static Typeface font;
+
+    final Canvas canvas;
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path path = new Path();
+
+    /** The segment that dims, or -1. Used by the moving wallpaper. */
+    int dimmed = -1;
+    /** 0 is the normal colour, 1 is black. */
+    float dimming;
+    private int count;
+
+    Console(Context context, Canvas canvas) {
+        this.canvas = canvas;
+        paint.setTypeface(font(context));
+    }
+
+    static synchronized Typeface font(Context context) {
+        if (font == null) font = Typeface.createFromAsset(context.getAssets(), "antonio.ttf");
+        return font;
+    }
+
+    int segments() {
+        return count;
+    }
+
+    private void nextSegment(int color) {
+        paint.setColor(count++ == dimmed ? darken(color, dimming) : color);
+    }
+
+    private static int darken(int color, float amount) {
+        float keep = 1 - amount;
+        return Color.rgb((int) (Color.red(color) * keep), (int) (Color.green(color) * keep), (int) (Color.blue(color) * keep));
+    }
+
+    void segment(float x, float y, float width, float height, int color) {
+        nextSegment(color);
+        canvas.drawRect(x, y, x + width, y + height, paint);
+    }
+
+    /** A block with its own radius per corner: top left, top right, bottom right, bottom left. */
+    void block(float x, float y, float width, float height, int color, float tl, float tr, float br, float bl) {
+        nextSegment(color);
+        path.rewind();
+        path.addRoundRect(new RectF(x, y, x + width, y + height), new float[] {tl, tl, tr, tr, br, br, bl, bl}, Path.Direction.CW);
+        canvas.drawPath(path, paint);
+    }
+
+    /** A column that bends to the right at its lower end. */
+    void elbowDown(float top, float column, float barY, float thickness, float end, float outer, float inner, int color) {
+        nextSegment(color);
+        float bottom = barY + thickness;
+        path.rewind();
+        path.moveTo(0, top);
+        path.lineTo(column, top);
+        path.lineTo(column, barY - inner);
+        path.arcTo(new RectF(column, barY - 2 * inner, column + 2 * inner, barY), 180, -90, false);
+        path.lineTo(end, barY);
+        path.lineTo(end, bottom);
+        path.lineTo(outer, bottom);
+        path.arcTo(new RectF(0, bottom - 2 * outer, 2 * outer, bottom), 90, 90, false);
+        path.close();
+        canvas.drawPath(path, paint);
+    }
+
+    /** A bar that bends down into a column at its left end. */
+    void elbowUp(float bottom, float column, float barY, float thickness, float end, float outer, float inner, int color) {
+        nextSegment(color);
+        float under = barY + thickness;
+        path.rewind();
+        path.moveTo(outer, barY);
+        path.lineTo(end, barY);
+        path.lineTo(end, under);
+        path.lineTo(column + inner, under);
+        path.arcTo(new RectF(column, under, column + 2 * inner, under + 2 * inner), 270, -90, false);
+        path.lineTo(column, bottom);
+        path.lineTo(0, bottom);
+        path.lineTo(0, barY + outer);
+        path.arcTo(new RectF(0, barY, 2 * outer, barY + 2 * outer), 180, 90, false);
+        path.close();
+        canvas.drawPath(path, paint);
+    }
+
+    /**
+     * A segmented bar. The shares are divided over the width that is left after the gaps,
+     * so a bar always ends exactly at the edge, whatever the screen size.
+     */
+    void bar(float x, float y, float width, float height, float[] shares, int[] colors, boolean round) {
+        float total = 0;
+        for (float share : shares) total += share;
+        float usable = width - GAP * (shares.length - 1);
+        for (int i = 0; i < shares.length; i++) {
+            float part = usable * shares[i] / total;
+            float end = round && i == shares.length - 1 ? height / 2 : 0;
+            block(x, y, part, height, colors[i], 0, end, end, 0);
+            x += part + GAP;
+        }
+    }
+
+    float textWidth(String text, float size) {
+        paint.setTextSize(size);
+        return paint.measureText(text);
+    }
+
+    /** Draws text on its vertical middle. Text that does not fit first gets smaller, and is shortened after that. */
+    void text(String text, float x, float middle, float size, int color, Paint.Align align, float maxWidth) {
+        paint.setTextSize(size);
+        paint.setColor(color);
+        paint.setTextAlign(align);
+        float width = paint.measureText(text);
+        if (width > maxWidth) paint.setTextSize(size * Math.max(0.7f, maxWidth / width * 0.99f));
+        if (paint.measureText(text) > maxWidth) {
+            int length = text.length();
+            while (length > 1 && paint.measureText(text.substring(0, length) + "…") > maxWidth) length--;
+            text = text.substring(0, length).trim() + "…";
+        }
+        Paint.FontMetrics metrics = paint.getFontMetrics();
+        canvas.drawText(text, x, middle - (metrics.ascent + metrics.descent) / 2, paint);
+    }
+
+    /** Draws a Material Symbol, whose outline runs from (0, -960) to (960, 0). */
+    void glyph(String outline, float centerX, float centerY, float size, int color) {
+        paint.setColor(color);
+        canvas.save();
+        canvas.translate(centerX - size / 2, centerY + size / 2);
+        canvas.scale(size / 960, size / 960);
+        canvas.drawPath(Outline.parse(outline), paint);
+        canvas.restore();
+    }
+}

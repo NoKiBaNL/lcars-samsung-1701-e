@@ -1,0 +1,9 @@
+# Component names that are not in the Lawnicons list
+nl.nlziet/nl.nlziet.mobile.app.di.mobile.InjectActivity
+nl.tls.ovpay/nl.tls.ovpay.MainActivity
+com.lgi.ziggotv/com.libertyglobal.horizonx.MainActivity
+be.persgroep.android.news.mobilead/com.kubusapp.ConsentPrivacyActivity
+nl.rijksoverheid.mbb.pub/crc64a62658a83f4e9f0e.MainActivity
+nl.rijksoverheid.mbb.pub/crc64966c675d1653be38.MainActivity
+nl.tpp.mobile.android/nl.postnl.app.splash.SplashActivity
+com.jumbo.extras/com.jumbo.extras.MainActivity

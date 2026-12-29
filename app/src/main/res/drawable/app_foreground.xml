@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything stays inside the middle 66 dp, because each launcher cuts its own shape -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#EC943A" android:pathData="M30,28h14v16a8,8 0,0 0,8 8h10v8h-18a14,14 0,0 1,-14 -14z" />
+    <path android:fillColor="#C082A9" android:pathData="M65,52h9a4,4 0,0 1,0 8h-9z" />
+    <path android:fillColor="#C47D69" android:pathData="M44,63h18v5h-10a8,8 0,0 0,-8 8v4h-14v-3a14,14 0,0 1,14 -14z" />
+    <path android:fillColor="#F3B77A" android:pathData="M65,63h9.500a2.500,2.500 0,0 1,0 5h-9.500z" />
+    <path android:fillColor="#9C698A" android:pathData="M56,34h18a4,4 0,0 1,4 4v8h-22z" />
+</vector>
