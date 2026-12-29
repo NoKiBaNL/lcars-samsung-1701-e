@@ -4,7 +4,6 @@ import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
 import android.provider.Settings;
-import android.view.View;
 
 /**
  * The touch sound of this app. Android has one touch sound for the whole phone that no app can replace,
@@ -20,11 +19,6 @@ final class TouchSound {
         pool = new SoundPool.Builder().setMaxStreams(2).setAudioAttributes(new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build();
         sound = pool.load(context, R.raw.touch, 1);
-    }
-
-    /** Switches off the normal touch sound of a button, because otherwise both would play. */
-    static void quiet(View view) {
-        view.setSoundEffectsEnabled(false);
     }
 
     /** Follows the setting of the phone: who has touch sounds off, hears nothing here either. */

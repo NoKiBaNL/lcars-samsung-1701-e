@@ -22,14 +22,20 @@ final class Gallery {
 
     private Gallery() {}
 
+    /** Copies everything from one stream to another. The caller closes both. */
+    static void copy(InputStream in, OutputStream out) throws IOException {
+        byte[] part = new byte[8192];
+        for (int read; (read = in.read(part)) > 0; ) out.write(part, 0, read);
+    }
+
     /** @param name part of the file name, so the videos stay apart in the Gallery */
     static void saveVideo(final Context context, final int file, String name) throws IOException {
-        save(context, "video_" + name, MediaStore.Video.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".mp4", "video/mp4", "Movies/Amber Console", new Writer() {
+        save(context, "video_" + name, MediaStore.Video.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".mp4",
+                "video/mp4", "Movies/Amber Console", new Writer() {
             @Override
             public void write(OutputStream out) throws IOException {
                 try (InputStream in = context.getResources().openRawResource(file)) {
-                    byte[] part = new byte[8192];
-                    for (int read; (read = in.read(part)) > 0; ) out.write(part, 0, read);
+                    copy(in, out);
                 }
             }
         });
@@ -67,7 +73,8 @@ final class Gallery {
     }
 
     static void saveImage(Context context, String name, final Bitmap image) throws IOException {
-        save(context, "image_" + name, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".png", "image/png", "Pictures/Amber Console", new Writer() {
+        save(context, "image_" + name, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "amber_console_" + name + ".png",
+                "image/png", "Pictures/Amber Console", new Writer() {
             @Override
             public void write(OutputStream out) throws IOException {
                 if (!image.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IOException("The image could not be saved");
@@ -75,7 +82,8 @@ final class Gallery {
         });
     }
 
-    private static void save(Context context, String key, Uri collection, String name, String type, String folder, Writer writer) throws IOException {
+    /** Synchronized, because two quick taps on the same button would otherwise leave two files. */
+    private static synchronized void save(Context context, String key, Uri collection, String name, String type, String folder, Writer writer) throws IOException {
         SharedPreferences store = context.getSharedPreferences("gallery", Context.MODE_PRIVATE);
         ContentResolver resolver = context.getContentResolver();
         delete(resolver, store.getString(key, null)); // Saving twice must not leave two files

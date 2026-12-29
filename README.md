@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.4.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.5.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -14,7 +14,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 | Colours | Five sets for wallpapers, widgets, screen saver, calculator and still call backgrounds |
 | Red Alert | Everything turns red with a signal of its own, from the app or the quick panel |
 | Wallpapers | Four designs for home and lock screen, drawn for the exact size of your screen |
-| Moving wallpaper | Every design can move. Lively: a light travels through the console, rings turn and numbers change. Calm: now and then a block dims |
+| Moving wallpaper | Every design can move, and you choose how. **Lively:** a light travels through the console, rings turn and numbers change. **Calm:** now and then a block dims. The choice works at once |
 | Icons | 158 app icons, 44 other versions, 15 folders, 31 calendar days and a neutral block for all other apps |
 | Icon search | Find an icon by name, and see which of your own apps have none yet |
 | Widgets | Clock with weather and battery, small clock, battery, agenda, weather, shortcuts and a decorative bar |
@@ -126,6 +126,12 @@ This builds three modules:
 In a store, each app needs a listing of its own. You only need `app`; the others are optional.
 
 For a store you need a key of your own: **Build > Generate Signed App Bundle or APK > Create new**. Keep that key and its password safe and outside this folder. Without it you can never update the app.
+
+The tests check the calculator, the ranks, the icon search, the contrast of all colours and that nothing flashes:
+
+```sh
+./gradlew test
+```
 
 ## Change it
 

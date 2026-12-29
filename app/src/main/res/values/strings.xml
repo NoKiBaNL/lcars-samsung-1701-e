@@ -8,7 +8,7 @@
     <string name="set_home">Set on the home screen</string>
     <string name="set_lock">Set on the lock screen</string>
     <string name="moving_name">Amber Console, moving</string>
-    <string name="moving_text">A light travels through the console and parts move. The calm version only dims a block now and then. Both stop while the screen is off, in power saving and when animations are off.</string>
+    <string name="moving_text">Every design can move, in one of two versions. Both stop while the screen is off, in power saving and when animations are off.</string>
     <string name="wallpaper_done">The wallpaper is set</string>
     <string name="icons">Icons</string>
     <string name="icons_text">158 app icons, 44 other versions and 15 icons for folders, plus a neutral block for every other app. One UI needs the free app Theme Park for this.</string>
@@ -258,8 +258,6 @@
     </string-array>
     <string name="moving">Moving wallpaper</string>
     <string name="moving_example">Example of the moving wallpaper</string>
-    <string name="set_lively">Set it, lively</string>
-    <string name="set_calm">Set it, calm</string>
     <string name="side_panel">Side panel and dock</string>
     <string name="side_panel_text">The side panel, called Edge panels by Samsung, and the row of apps at the bottom can both have a picture from One UI 9. The app saves them together with the pictures for the quick panel.</string>
     <string-array name="side_panel_steps">
@@ -268,4 +266,11 @@
         <item>For the dock: switch on Home Screen in Home Up, tap it, choose Favorites background and pick panel_dock.</item>
         <item>For the handle: open Settings, Display, Edge panels, Handle, and choose the colour that comes closest.</item>
     </string-array>
+    <string name="lively">Lively</string>
+    <string name="lively_text">A light travels through the console, rings turn and numbers change. Uses more power.</string>
+    <string name="calm">Calm</string>
+    <string name="calm_text">Now and then a block dims and lights up again. Uses little power.</string>
+    <string name="set_moving">Set as moving wallpaper</string>
+    <string name="moving_design">Move with this design</string>
+    <string name="moving_in_use">The moving wallpaper is in use. A choice between lively and calm works at once.</string>
 </resources>

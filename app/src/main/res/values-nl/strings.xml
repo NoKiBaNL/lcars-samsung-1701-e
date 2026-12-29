@@ -7,7 +7,7 @@
     <string name="set_home">Instellen op beginscherm</string>
     <string name="set_lock">Instellen op vergrendelscherm</string>
     <string name="moving_name">Amber Console, bewegend</string>
-    <string name="moving_text">Een licht reist door de console en onderdelen bewegen. De rustige versie dimt alleen af en toe een blok. Beide stoppen als het scherm uit is, bij energiebesparing en als animaties uit staan.</string>
+    <string name="moving_text">Elk ontwerp kan bewegen, in een van twee versies. Beide stoppen als het scherm uit is, bij energiebesparing en als animaties uit staan.</string>
     <string name="wallpaper_done">De achtergrond is ingesteld</string>
     <string name="icons">Iconen</string>
     <string name="icons_text">158 app-iconen, 44 andere versies en 15 iconen voor mappen, plus een neutraal blok voor elke andere app. One UI heeft hiervoor de gratis app Theme Park nodig.</string>
@@ -257,8 +257,6 @@
     </string-array>
     <string name="moving">Bewegende achtergrond</string>
     <string name="moving_example">Voorbeeld van de bewegende achtergrond</string>
-    <string name="set_lively">Instellen, levendig</string>
-    <string name="set_calm">Instellen, rustig</string>
     <string name="side_panel">Zijpaneel en dock</string>
     <string name="side_panel_text">Het zijpaneel (Edge-panelen bij Samsung) en de rij apps onderaan kunnen vanaf One UI 9 allebei een beeld krijgen. De app slaat die op, samen met de beelden voor het snelpaneel.</string>
     <string-array name="side_panel_steps">
@@ -267,4 +265,11 @@
         <item>Voor het dock: zet in Home Up Home Screen (Startscherm) aan, tik erop, kies Favorites background en pak panel_dock.</item>
         <item>Voor de greep: open Instellingen, Display, Edge-panelen, Greep, en kies de kleur die het dichtst in de buurt komt.</item>
     </string-array>
+    <string name="lively">Levendig</string>
+    <string name="lively_text">Een licht reist door de console, ringen draaien en cijfers veranderen. Kost meer accu.</string>
+    <string name="calm">Rustig</string>
+    <string name="calm_text">Af en toe dimt een blok en licht het weer op. Kost weinig accu.</string>
+    <string name="set_moving">Instellen als bewegende achtergrond</string>
+    <string name="moving_design">Laten bewegen met dit ontwerp</string>
+    <string name="moving_in_use">De bewegende achtergrond is in gebruik. De keuze tussen levendig en rustig werkt meteen.</string>
 </resources>

@@ -6,6 +6,16 @@ Use [private vulnerability reporting](https://github.com/NoKiBaNL/lcars-samsung-
 
 ## Changes after the review
 
+**1.5.0** is a second review of all code. The scans gave no new findings. Solved:
+
+- After power saving ended, the lively wallpaper could take up to 9 minutes to move again. Now it takes 5 seconds.
+- A wallpaper refused by the phone, for example one managed by an employer, was reported as set. A refusal during a change of colours is now handled as well.
+- After an update with a new sound, that sound could not be added.
+- Two quick taps on a save button could leave two files.
+- Reading the calendar for the widgets happened on the main thread.
+- Moving parts of the app kept drawing at full speed while scrolled off the screen.
+- Android was asked 30 times a second whether power saving was on. Now this happens once in two seconds.
+
 **1.4.0** adds a lively moving wallpaper and pictures for the side panel and dock. There are no new permissions or connections. The light never changes the brightness of the whole screen by more than 0.3% per image, so nothing flashes. The scans were repeated without new findings.
 
 **1.3.0** adds colours, Red Alert, quick panel buttons, an icon search, four icon apps and a watch face. Only Android itself can connect to the buttons. The icon search looks at the names of apps with a screen of their own, without the permission to see all apps, and the list leaves the phone only when the user shares it. The icon apps and the watch face ask for no permissions, and the watch face contains no code. The watch face passed the official format validator. The scans were repeated: the only notes are the ones below and warnings about the build tools, which run on your own computer with fixed input.

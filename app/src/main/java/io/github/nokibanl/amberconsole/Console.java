@@ -138,11 +138,11 @@ final class Console {
      * so a bar always ends exactly at the edge, whatever the screen size.
      */
     void bar(float x, float y, float width, float height, float[] shares, int[] colors, boolean round) {
-        float total = 0;
-        for (float share : shares) total += share;
+        float all = 0;
+        for (float share : shares) all += share;
         float usable = width - GAP * (shares.length - 1);
         for (int i = 0; i < shares.length; i++) {
-            float part = usable * shares[i] / total;
+            float part = usable * shares[i] / all;
             float end = round && i == shares.length - 1 ? height / 2 : 0;
             block(x, y, part, height, colors[i], 0, end, end, 0);
             x += part + GAP;

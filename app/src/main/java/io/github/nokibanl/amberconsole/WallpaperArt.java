@@ -147,7 +147,8 @@ final class WallpaperArt {
             // The same gap in every ring, whatever its size
             float gap = (float) Math.toDegrees(Console.GAP / r);
             for (int i = 0; i < shares[ring].length; i++) {
-                c.arc(x, y, r, size * thick[ring] * (lock ? 1 : 1.4f), angle, shares[ring][i] - gap, Console.mix(colors[(i + ring) % colors.length], BACKGROUND, dark));
+                c.arc(x, y, r, size * thick[ring] * (lock ? 1 : 1.4f), angle, shares[ring][i] - gap,
+                        Console.mix(colors[(i + ring) % colors.length], BACKGROUND, dark));
                 angle += shares[ring][i];
             }
         }

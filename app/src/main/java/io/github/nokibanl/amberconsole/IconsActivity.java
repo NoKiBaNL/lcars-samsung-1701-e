@@ -6,7 +6,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -14,7 +13,6 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowInsets;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.Button;
@@ -43,6 +41,7 @@ public class IconsActivity extends Activity {
     private int apps;
 
     private final Rows rows = new Rows();
+    private Ui ui;
     private EditText search;
     private TextView note;
     private Button change, share;
@@ -51,6 +50,7 @@ public class IconsActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         if (state != null) showMissing = state.getBoolean("missing");
+        ui = new Ui(this);
         setContentView(build());
         show();
         load();
@@ -62,17 +62,16 @@ public class IconsActivity extends Activity {
         state.putBoolean("missing", showMissing);
     }
 
+    @Override
+    protected void onDestroy() {
+        ui.release();
+        super.onDestroy();
+    }
+
     private View build() {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
-            @Override
-            public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
-                view.setPadding(insets.getSystemWindowInsetLeft() + dp(20), insets.getSystemWindowInsetTop() + dp(16),
-                        insets.getSystemWindowInsetRight() + dp(20), insets.getSystemWindowInsetBottom());
-                return insets;
-            }
-        });
+        ui.keepClear(page, 20, 16, 0);
         TextView title = text(28, Palette.ACTIVE);
         title.setText(R.string.icons);
         title.setAllCaps(true);
@@ -96,25 +95,25 @@ public class IconsActivity extends Activity {
                 show();
             }
         });
-        page.addView(search, wide(8));
-        change = button(Palette.FRAME, new View.OnClickListener() {
+        page.addView(search, ui.wide(8));
+        change = ui.button(Palette.FRAME, new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 showMissing = !showMissing;
                 show();
             }
         });
-        page.addView(change, wide(6));
-        share = button(Palette.BLOCK, new View.OnClickListener() {
+        page.addView(change, ui.wide(6));
+        share = ui.button(Palette.BLOCK, new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 shareMissing();
             }
         });
         share.setText(R.string.share_missing);
-        page.addView(share, wide(6));
+        page.addView(share, ui.wide(6));
         note = text(15, Palette.TEXT);
-        page.addView(note, wide(10));
+        page.addView(note, ui.wide(10));
         ListView list = new ListView(this);
         list.setDivider(null);
         list.setAdapter(rows);
@@ -126,7 +125,7 @@ public class IconsActivity extends Activity {
             }
         });
         LinearLayout.LayoutParams rest = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
-        rest.topMargin = dp(8);
+        rest.topMargin = ui.dp(8);
         page.addView(list, rest);
         return page;
     }
@@ -181,8 +180,8 @@ public class IconsActivity extends Activity {
     private void offer(final IconList.Entry entry) {
         ImageView view = new ImageView(this);
         view.setImageResource(entry.icon);
-        view.setPadding(0, dp(24), 0, dp(8));
-        view.setMinimumHeight(dp(140));
+        view.setPadding(0, ui.dp(24), 0, ui.dp(8));
+        view.setMinimumHeight(ui.dp(140));
         new AlertDialog.Builder(this).setTitle(entry.name).setView(view)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.save_icon, new DialogInterface.OnClickListener() {
@@ -244,10 +243,10 @@ public class IconsActivity extends Activity {
             if (row == null) {
                 row = new LinearLayout(IconsActivity.this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setMinimumHeight(dp(64));
-                row.addView(new ImageView(IconsActivity.this), new LinearLayout.LayoutParams(dp(48), dp(48)));
+                row.setMinimumHeight(ui.dp(64));
+                row.addView(new ImageView(IconsActivity.this), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
                 TextView name = text(18, Palette.TEXT);
-                name.setPadding(dp(16), 0, 0, 0);
+                name.setPadding(ui.dp(16), 0, 0, 0);
                 row.addView(name);
             }
             IconList.Entry entry = shown.get(position);
@@ -264,34 +263,5 @@ public class IconsActivity extends Activity {
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
         view.setTextColor(color);
         return view;
-    }
-
-    private Button button(int color, View.OnClickListener action) {
-        Button view = new Button(this);
-        view.setTypeface(Console.font(this));
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
-        view.setTextColor(Palette.ON_BLOCK);
-        view.setAllCaps(false);
-        view.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-        view.setPadding(dp(24), dp(8), dp(24), dp(8));
-        view.setMinHeight(dp(52));
-        view.setStateListAnimator(null);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(color);
-        float big = dp(26), small = dp(6);
-        shape.setCornerRadii(new float[] {big, big, small, small, small, small, big, big});
-        view.setBackground(shape);
-        view.setOnClickListener(action);
-        return view;
-    }
-
-    private LinearLayout.LayoutParams wide(int top) {
-        LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        place.topMargin = dp(top);
-        return place;
-    }
-
-    private int dp(float value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }

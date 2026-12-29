@@ -1,12 +1,10 @@
 package io.github.nokibanl.amberconsole;
 
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
-import android.service.quicksettings.TileService;
 
 /** Remembers the chosen colours and Red Alert, and passes a change on to everything that is on the screen. */
 final class Look {
@@ -58,7 +56,7 @@ final class Look {
         // The new colours must be in use before the wallpaper hears about the change
         Palette.use(alert ? Palette.ALERT : scheme);
         store(app).edit().putInt(SCHEME, scheme).putBoolean(ALERT, alert).apply();
-        for (Class<?> tile : new Class<?>[] {Tiles.Alert.class, Tiles.Colours.class}) TileService.requestListeningState(app, new ComponentName(app, tile));
+        // The buttons in the quick panel need nothing: they read the choice each time the panel opens
         new Thread("look") {
             @Override
             public void run() {
@@ -71,9 +69,9 @@ final class Look {
     /** Plays as a notification, so it stays quiet when the phone is on silent. */
     private static synchronized void sound(Context context) {
         if (signal != null) signal.release();
-        AudioManager audio = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         signal = MediaPlayer.create(context.getApplicationContext(), R.raw.alert, new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_NOTIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build(), audio.generateAudioSessionId());
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build(), AudioManager.AUDIO_SESSION_ID_GENERATE);
         if (signal == null) return;
         signal.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override

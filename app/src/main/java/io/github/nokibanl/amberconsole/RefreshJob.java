@@ -43,16 +43,13 @@ public class RefreshJob extends JobService {
 
     @Override
     public boolean onStartJob(final JobParameters job) {
-        if (job.getJobId() == LOCAL) {
-            ConsoleWidget.showAll(this);
-            return false;
-        }
-        new Thread("weather") {
+        // Beside the main thread, because reading the calendar and drawing can take a moment
+        new Thread("refresh") {
             @Override
             public void run() {
                 boolean failed = false;
                 try {
-                    Weather.refresh(RefreshJob.this);
+                    if (job.getJobId() == WEATHER) Weather.refresh(RefreshJob.this);
                 } catch (IOException | JSONException e) {
                     failed = true;
                 }

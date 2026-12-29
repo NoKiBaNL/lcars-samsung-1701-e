@@ -29,6 +29,8 @@ final class Wallpapers {
     /** Synchronized, so that two quick changes of colour end with the last one. */
     static synchronized void set(Context context, boolean lock, int design, int width, int height) throws IOException {
         int id = WallpaperManager.getInstance(context).setBitmap(image(context, lock, design, width, height), null, true, flag(lock));
+        // Zero means that Android refused, for example because an employer manages the phone
+        if (id <= 0) throw new IOException("The wallpaper was not accepted");
         // Android numbers every wallpaper. With this number the app knows later whether its own is still there.
         store(context).edit().putInt(key(lock) + "_id", id).putInt(key(lock) + "_design", design).putInt("width", width).putInt("height", height).apply();
     }
@@ -43,7 +45,7 @@ final class Wallpapers {
             if (id <= 0 || id != WallpaperManager.getInstance(context).getWallpaperId(flag(lock))) continue;
             try {
                 set(context, lock, store.getInt(key(lock) + "_design", 0), width, height);
-            } catch (IOException e) {
+            } catch (IOException | RuntimeException e) {
                 // The old colours stay, and the next change tries again
             }
         }
