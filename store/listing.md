@@ -8,6 +8,8 @@ Texts for the Galaxy Store. They leave out names of films, series and ships on p
 
 **Privacy policy:** https://github.com/NoKiBaNL/lcars-samsung-1701-e/blob/main/PRIVACY.md
 
+**Terms of use:** https://github.com/NoKiBaNL/lcars-samsung-1701-e/blob/main/TERMS.md
+
 **Tags:** icon pack, wallpaper, widgets, retro, console, amber
 
 **English**

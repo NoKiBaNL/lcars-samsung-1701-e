@@ -10,7 +10,9 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Point;
@@ -46,6 +48,8 @@ public class MainActivity extends Activity {
     static final String ASK_CALENDAR = "calendar";
     private static final String THEME_PARK = "com.samsung.android.themedesigner";
     private static final int CALENDAR = 1;
+    /** Raise this after an important change to terms.txt, and everyone gets the question again. */
+    private static final int TERMS_VERSION = 1;
 
     /** The column that all parts are added to. */
     private LinearLayout page;
@@ -56,13 +60,40 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         build();
-        if (state == null && getIntent().getBooleanExtra(ASK_CALENDAR, false) && !Agenda.allowed(this)) askCalendar();
+        if (!agreed()) askAgreement();
+        else if (state == null && getIntent().getBooleanExtra(ASK_CALENDAR, false) && !Agenda.allowed(this)) askCalendar();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
         silence();
+    }
+
+    private SharedPreferences agreement() {
+        return getSharedPreferences("agreement", MODE_PRIVATE);
+    }
+
+    private boolean agreed() {
+        return agreement().getInt("terms", 0) >= TERMS_VERSION;
+    }
+
+    /** Shows the terms before the first use. Without agreement the app closes. */
+    private void askAgreement() {
+        new AlertDialog.Builder(this).setTitle(R.string.terms).setMessage(read(getResources().openRawResource(R.raw.terms)))
+                .setCancelable(false)
+                .setPositiveButton(R.string.agree, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        agreement().edit().putInt("terms", TERMS_VERSION).apply();
+                    }
+                })
+                .setNegativeButton(R.string.disagree, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        finish();
+                    }
+                }).show();
     }
 
     /** Builds the whole screen. It is short enough to simply build again after a change. */
@@ -248,9 +279,9 @@ public class MainActivity extends Activity {
         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         new AlertDialog.Builder(this).setTitle(R.string.choose_place).setMessage(R.string.place_privacy).setView(field)
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok, new android.content.DialogInterface.OnClickListener() {
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
                     @Override
-                    public void onClick(android.content.DialogInterface dialog, int which) {
+                    public void onClick(DialogInterface dialog, int which) {
                         final String name = field.getText().toString().trim();
                         if (name.isEmpty()) return;
                         work(R.string.place_done, new Work() {
@@ -348,17 +379,26 @@ public class MainActivity extends Activity {
     private void about() {
         section(R.string.about);
         text(R.string.about_text, 15, Palette.TEXT, false);
-        button(R.string.licences, Palette.AUX, new View.OnClickListener() {
+        text(R.string.credits, 15, Palette.TEXT, false);
+        text(R.string.rights, 15, Palette.TEXT, false);
+        document(R.string.terms, R.raw.terms, Palette.BLOCK);
+        document(R.string.licences, R.raw.licenses, Palette.AUX);
+    }
+
+    /** A button that shows a text file. */
+    private void document(final int title, final int file, int color) {
+        button(title, color, new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                new AlertDialog.Builder(MainActivity.this).setTitle(R.string.licences).setMessage(asset("licenses.txt"))
+                new AlertDialog.Builder(MainActivity.this).setTitle(title).setMessage(read(getResources().openRawResource(file)))
                         .setPositiveButton(android.R.string.ok, null).show();
             }
         });
     }
 
-    private String asset(String name) {
-        try (InputStream in = getAssets().open(name)) {
+    /** Reads a whole text file and closes it. */
+    private static String read(InputStream file) {
+        try (InputStream in = file) {
             ByteArrayOutputStream all = new ByteArrayOutputStream();
             byte[] part = new byte[4096];
             for (int read; (read = in.read(part)) > 0; ) all.write(part, 0, read);

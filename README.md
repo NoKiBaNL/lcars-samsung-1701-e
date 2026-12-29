@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.0.1 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.0.2 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -25,6 +25,8 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 The app is in English and Dutch.
 
 ## Install
+
+Use this only on a phone that you manage yourself. If your employer or school does not allow apps from outside a store, wait for the store version.
 
 You need a Galaxy with One UI 7 or newer.
 
@@ -104,4 +106,16 @@ See also the [LCARS themes for Home Assistant](https://github.com/NoKiBaNL/lcars
 - [Antonio](https://github.com/googlefonts/antonioFont): SIL Open Font License 1.1
 - Weather by [Open-Meteo](https://open-meteo.com/): CC BY 4.0
 
-This is an unofficial fan project. It is not affiliated with or endorsed by Paramount, CBS or Samsung. Star Trek, Samsung Galaxy and related names are trademarks of their owners. The names of apps are only used to give the right app the right icon. The project contains no logos, images or sounds from the series or films.
+## Credits and rights
+
+The look of this project is inspired by **LCARS**, the screen style that [Michael Okuda](https://en.wikipedia.org/wiki/Michael_Okuda) designed for Star Trek. With respect for his work and that of [Denise Okuda](https://en.wikipedia.org/wiki/Denise_Okuda), [John Eaves](https://en.wikipedia.org/wiki/John_Eaves) and [Herman Zimmerman](https://en.wikipedia.org/wiki/Herman_Zimmerman), who with their colleagues gave the Enterprise-E of *Star Trek: First Contact* (1996) its look.
+
+Star Trek and all related names, marks, logos, characters and designs, including LCARS and Enterprise, belong to CBS Studios Inc., Paramount Pictures Corporation or their other rightful owners. All those rights are reserved to them. The MIT License of this project does not cover them.
+
+This is an unofficial fan project. The people and companies named here, and Samsung, did not make, sponsor or approve it. Samsung Galaxy and related names are trademarks of Samsung. The names of apps are only used to give the right app the right icon. The project contains no logos, images or sounds from the series or films.
+
+Do you hold rights and object to something? Open an [issue](https://github.com/NoKiBaNL/lcars-samsung-1701-e/issues) and it will be changed or removed.
+
+## Terms of use
+
+[English](TERMS.md) · [Nederlands](TERMS.nl.md). The app shows them before the first use. The same text is in `app/src/main/res/raw/terms.txt` and `raw-nl/terms.txt`, so change all four together.

@@ -55,6 +55,11 @@
     <string name="colours_text">Theme Park verandert ook het snelpaneel, het toetsenbord en het volumepaneel. De namen in Theme Park kunnen iets afwijken. Tik op een kleur om hem te kopiëren.</string>
     <string name="about">Over</string>
     <string name="about_text">Geen advertenties, accounts of trackers. Weer van Open-Meteo.com (CC BY 4.0). Dit is een onafhankelijk fanproject. Het is niet gemaakt of goedgekeurd door Samsung of door de makers van een film of serie.</string>
+    <string name="terms">Gebruiksvoorwaarden</string>
+    <string name="agree">Akkoord</string>
+    <string name="disagree">App sluiten</string>
+    <string name="credits">Het uiterlijk is geïnspireerd op LCARS, ontworpen door Michael Okuda voor Star Trek. Met respect voor zijn werk en dat van Denise Okuda, John Eaves, Herman Zimmerman en hun collega\'s aan Star Trek: First Contact (1996). Zij hebben geen band met deze app.</string>
+    <string name="rights">Star Trek en alle bijbehorende namen, merken en ontwerpen zijn van CBS Studios Inc., Paramount Pictures Corporation of hun andere rechtmatige eigenaren. Al die rechten zijn aan hen voorbehouden.</string>
     <string name="licences">Licenties</string>
     <string name="failed">Dit is niet gelukt. Probeer het opnieuw.</string>
     <string name="not_here">Dit is niet beschikbaar op deze telefoon</string>
