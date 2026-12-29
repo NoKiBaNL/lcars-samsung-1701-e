@@ -1,0 +1,26 @@
+{
+  "name": "1701-E",
+  "roles": {
+    "background": "#000000",
+    "on-block": "#000000",
+    "text": "#EF9A72",
+    "frame": "#EC943A",
+    "block": "#C082A9",
+    "aux": "#C47D69",
+    "deep": "#9C698A",
+    "active": "#F3B77A",
+    "success": "#A9B86A",
+    "warning": "#EEBB55",
+    "error": "#DD3355",
+    "unavailable": "#8C7583",
+    "surface": "#2B1B27"
+  },
+  "text-on-surface": {
+    "error": "#E8607A",
+    "unavailable": "#A08A97",
+    "deep": "#B47FA2"
+  },
+  "optional": {
+    "data": "#BEBCDF"
+  }
+}
