@@ -125,7 +125,9 @@ This builds three modules:
 
 In a store, each app needs a listing of its own. You only need `app`; the others are optional.
 
-For a store you need a key of your own: **Build > Generate Signed App Bundle or APK > Create new**. Keep that key and its password safe and outside this folder. Without it you can never update the app.
+On a Chromebook or other Debian computer, `bash tools/chromebook.sh` installs what is needed, builds, tests and signs the app for Google Play, without Android Studio. [PUBLISH.nl.md](PUBLISH.nl.md) has all steps up to the store, in Dutch.
+
+In Android Studio you need a key of your own for a store: **Build > Generate Signed App Bundle or APK > Create new**. Keep that key and its password safe and outside this folder. Without it you can never update the app.
 
 The tests check the calculator, the ranks, the icon search, the contrast of all colours and that nothing flashes:
 
