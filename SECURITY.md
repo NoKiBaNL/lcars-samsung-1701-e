@@ -6,6 +6,8 @@ Use [private vulnerability reporting](https://github.com/NoKiBaNL/lcars-samsung-
 
 ## Changes after the review
 
+**1.4.0** adds a lively moving wallpaper and pictures for the side panel and dock. There are no new permissions or connections. The light never changes the brightness of the whole screen by more than 0.3% per image, so nothing flashes. The scans were repeated without new findings.
+
 **1.3.0** adds colours, Red Alert, quick panel buttons, an icon search, four icon apps and a watch face. Only Android itself can connect to the buttons. The icon search looks at the names of apps with a screen of their own, without the permission to see all apps, and the list leaves the phone only when the user shares it. The icon apps and the watch face ask for no permissions, and the watch face contains no code. The watch face passed the official format validator. The scans were repeated: the only notes are the ones below and warnings about the build tools, which run on your own computer with fixed input.
 
 **1.2.0** adds access to contacts and the role for caller ID, both off until the user asks for them. The service accepts only Android itself, lets every call through before it does anything else, stores nothing about calls and hides names on a locked screen. The scans were repeated without new findings.

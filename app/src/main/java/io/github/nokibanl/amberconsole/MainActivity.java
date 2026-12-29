@@ -281,14 +281,6 @@ public class MainActivity extends Activity {
                 setWallpaper(true);
             }
         });
-        button(R.string.set_moving, Palette.AUX, new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Look.store(MainActivity.this).edit().putInt(ConsoleWallpaper.DESIGN, design).apply();
-                start(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
-                        .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(MainActivity.this, ConsoleWallpaper.class)));
-            }
-        });
         button(R.string.save_wallpapers, Palette.DEEP, new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -301,7 +293,29 @@ public class MainActivity extends Activity {
                 });
             }
         });
-        text(R.string.moving_text, 14, Palette.TEXT, false);
+        heading(text(R.string.moving, 22, Palette.ACTIVE, true));
+        text(R.string.moving_text, 16, Palette.TEXT, false);
+        Point screen = screen();
+        int width = dp(140), height = Math.round((float) width * screen.y / screen.x);
+        View example = new Example(this, design, (float) width / screen.x);
+        example.setContentDescription(getString(R.string.moving_example));
+        example.setForeground(edge(Palette.SURFACE));
+        page.addView(example, size(width, height));
+        ((LinearLayout.LayoutParams) example.getLayoutParams()).topMargin = dp(12);
+        moving(R.string.set_lively, true, Palette.FRAME);
+        moving(R.string.set_calm, false, Palette.AUX);
+    }
+
+    /** Opens the screen of Android that sets a moving wallpaper. */
+    private void moving(int label, final boolean lively, int color) {
+        button(label, color, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Look.store(MainActivity.this).edit().putInt(ConsoleWallpaper.DESIGN, design).putBoolean(ConsoleWallpaper.LIVELY, lively).apply();
+                start(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
+                        .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(MainActivity.this, ConsoleWallpaper.class)));
+            }
+        });
     }
 
     /** A wallpaper at a small size. */
@@ -310,7 +324,7 @@ public class MainActivity extends Activity {
         int width = dp(widthInDp), height = Math.round((float) width * screen.y / screen.x);
         Bitmap small = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         WallpaperArt.draw(this, new Canvas(small), width, height, getResources().getDisplayMetrics().density * width / screen.x, lock, number,
-                WallpaperArt.NONE, 0);
+                WallpaperArt.STILL);
         ImageView view = new ImageView(this);
         view.setImageBitmap(small);
         return view;
@@ -618,6 +632,9 @@ public class MainActivity extends Activity {
             }
         });
         steps(R.array.panel_steps);
+        heading(text(R.string.side_panel, 22, Palette.ACTIVE, true));
+        text(R.string.side_panel_text, 16, Palette.TEXT, false);
+        steps(R.array.side_panel_steps);
     }
 
     /** Opens the notification settings of the messages app, where its sound can be chosen. */
@@ -901,20 +918,39 @@ public class MainActivity extends Activity {
     }
 
     /** The decoration under the title. */
-    private static final class Bar extends View {
+    private static final class Bar extends MovingView {
         Bar(Context context) {
             super(context);
         }
 
         @Override
-        protected void onDraw(Canvas canvas) {
-            float density = getResources().getDisplayMetrics().density;
-            canvas.scale(density, density);
-            float w = getWidth() / density;
-            Console c = new Console(getContext(), canvas);
+        void draw(Console c, float w) {
             c.elbowUp(44, 56, 0, 18, w * 0.4f, 28, 14, Palette.FRAME);
             c.bar(w * 0.4f + 4, 0, w * 0.6f - 4, 18, new float[] {1, 4, 3}, new int[] {Palette.DEEP, Palette.FRAME, Palette.BLOCK}, true);
             c.bar(78, 25, w - 78, 9, new float[] {3, 1, 5}, new int[] {Palette.DEEP, Palette.ACTIVE, Palette.AUX}, true);
+        }
+    }
+
+    /** The moving wallpaper at a small size, in the lively version. */
+    private static final class Example extends View {
+        private final WallpaperArt.Motion motion = new WallpaperArt.Motion();
+        private final int design;
+        private final float shrink;
+
+        /** @param shrink how much smaller this is than the screen */
+        Example(Context context, int design, float shrink) {
+            super(context);
+            this.design = design;
+            this.shrink = shrink;
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            boolean moving = ConsoleWallpaper.mayMove(getContext());
+            if (moving) ConsoleWallpaper.lively(motion, Look.alert(getContext()));
+            motion.total = WallpaperArt.draw(getContext(), canvas, getWidth(), getHeight(), getResources().getDisplayMetrics().density * shrink,
+                    false, design, motion);
+            if (moving) postInvalidateDelayed(33);
         }
     }
 }

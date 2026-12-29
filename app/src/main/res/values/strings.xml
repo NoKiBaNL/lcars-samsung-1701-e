@@ -7,9 +7,8 @@
     <string name="lock_wallpaper">Example of the lock screen wallpaper</string>
     <string name="set_home">Set on the home screen</string>
     <string name="set_lock">Set on the lock screen</string>
-    <string name="set_moving">Moving wallpaper</string>
     <string name="moving_name">Amber Console, moving</string>
-    <string name="moving_text">Now and then a block dims and lights up again. It stops in power saving and when animations are off.</string>
+    <string name="moving_text">A light travels through the console and parts move. The calm version only dims a block now and then. Both stop while the screen is off, in power saving and when animations are off.</string>
     <string name="wallpaper_done">The wallpaper is set</string>
     <string name="icons">Icons</string>
     <string name="icons_text">158 app icons, 44 other versions and 15 icons for folders, plus a neutral block for every other app. One UI needs the free app Theme Park for this.</string>
@@ -131,6 +130,9 @@
         <item>Edge lighting|FRAME</item>
         <item>Second colour for the edge|BLOCK</item>
         <item>Clock|ACTIVE</item>
+        <item>Side panel and dock</item>
+        <item>Background|SURFACE</item>
+        <item>Handle|FRAME</item>
     </string-array>
     <string name="calls">Phone calls</string>
     <string name="calls_text">Makes a call look like an incoming transmission. The same background shows for incoming and outgoing calls.</string>
@@ -253,5 +255,17 @@
         <item>Edge lighting: open Settings, Notifications, Notification pop-up style, and choose Brief. In Edge Lighting+ of Good Lock you then set the effect, colour, width and duration.</item>
         <item>Navigation bar: switch on NavStar in Good Lock. With buttons you can choose other icons there. Its colour follows the app that is open.</item>
         <item>Clock: hold the lock screen, tap the clock and choose a narrow font and the colour for Clock. ClockFace in Good Lock has more clocks, and with the plus sign you make your own.</item>
+    </string-array>
+    <string name="moving">Moving wallpaper</string>
+    <string name="moving_example">Example of the moving wallpaper</string>
+    <string name="set_lively">Set it, lively</string>
+    <string name="set_calm">Set it, calm</string>
+    <string name="side_panel">Side panel and dock</string>
+    <string name="side_panel_text">The side panel, called Edge panels by Samsung, and the row of apps at the bottom can both have a picture from One UI 9. The app saves them together with the pictures for the quick panel.</string>
+    <string-array name="side_panel_steps">
+        <item>Tap Save pictures for the quick panel above.</item>
+        <item>Open Home Up in Good Lock, tap Edge Panel, then Edge Panel background, and choose panel_side from the Gallery. Set blur to zero.</item>
+        <item>For the dock: switch on Home Screen in Home Up, tap it, choose Favorites background and pick panel_dock.</item>
+        <item>For the handle: open Settings, Display, Edge panels, Handle, and choose the colour that comes closest.</item>
     </string-array>
 </resources>

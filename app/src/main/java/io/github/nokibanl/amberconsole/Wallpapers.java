@@ -22,7 +22,7 @@ final class Wallpapers {
 
     static Bitmap image(Context context, boolean lock, int design, int width, int height) {
         Bitmap image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        WallpaperArt.draw(context, new Canvas(image), width, height, context.getResources().getDisplayMetrics().density, lock, design, WallpaperArt.NONE, 0);
+        WallpaperArt.draw(context, new Canvas(image), width, height, context.getResources().getDisplayMetrics().density, lock, design, WallpaperArt.STILL);
         return image;
     }
 

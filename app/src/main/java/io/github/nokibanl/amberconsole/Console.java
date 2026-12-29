@@ -26,6 +26,10 @@ final class Console {
     int dimmed = -1;
     /** 0 is the normal colour, 1 is black. */
     float dimming;
+    /** From 0 to 1: the place of the light that travels through all segments, or -1 for no light. */
+    float signal = -1;
+    /** How many segments the light has to pass. */
+    int total;
     private int count;
 
     Console(Context context, Canvas canvas) {
@@ -47,6 +51,12 @@ final class Console {
     /** Counts the segment and sets its colour. Counting makes it possible to dim one of them. */
     private void nextSegment(int color) {
         boolean dim = dimmed == ALL || dimmed == count;
+        if (signal >= 0 && total > 0) {
+            // The light fades out behind it, so it glides and never flashes
+            float behind = ((signal - (float) count / total) % 1 + 1) % 1;
+            float light = Math.min(1, Math.max(0, 1 - behind * 4) + Math.max(0, 1 - (1 - behind) * 10));
+            color = light > 0.5f ? mix(color, 0xFFFFFFFF, (light - 0.5f) * 0.7f) : mix(color, Palette.BACKGROUND, 0.16f - light * 0.32f);
+        }
         count++;
         paint.setColor(dim ? mix(color, Palette.BACKGROUND, dimming) : color);
     }
@@ -60,6 +70,12 @@ final class Console {
 
     void segment(float x, float y, float width, float height, int color) {
         nextSegment(color);
+        canvas.drawRect(x, y, x + width, y + height, paint);
+    }
+
+    /** A light that glides over a bar. It is not a segment, so it never dims. */
+    void light(float x, float y, float width, float height) {
+        paint.setColor(mix(Palette.ACTIVE, 0xFFFFFFFF, 0.55f));
         canvas.drawRect(x, y, x + width, y + height, paint);
     }
 

@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.3.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.4.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -13,7 +13,8 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 | --- | --- |
 | Colours | Five sets for wallpapers, widgets, screen saver, calculator and still call backgrounds |
 | Red Alert | Everything turns red with a signal of its own, from the app or the quick panel |
-| Wallpapers | Four designs for home and lock screen, drawn for the exact size of your screen. Also moving |
+| Wallpapers | Four designs for home and lock screen, drawn for the exact size of your screen |
+| Moving wallpaper | Every design can move. Lively: a light travels through the console, rings turn and numbers change. Calm: now and then a block dims |
 | Icons | 158 app icons, 44 other versions, 15 folders, 31 calendar days and a neutral block for all other apps |
 | Icon search | Find an icon by name, and see which of your own apps have none yet |
 | Widgets | Clock with weather and battery, small clock, battery, agenda, weather, shortcuts and a decorative bar |
@@ -21,6 +22,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 | Phone calls | Backgrounds that turn a call into a transmission. Favourites are Admiral, other contacts get a changing rank |
 | Calculator | A calculator of its own, because the one of Samsung only takes over colours |
 | Quick panel | Buttons for Red Alert, colours and calculator. Pictures for the sliders, media player and button box, from One UI 8.5 |
+| Side panel and dock | A picture for the background of both, from One UI 9 |
 | Sounds | Two ringtones, notification, message, alarm, confirmation, error, timer, channel open, touch and Red Alert |
 | One UI | Colour codes for the quick panel, notifications, volume panel, keyboard, edge lighting and clock |
 | Watch face | A separate app for a Galaxy Watch, with the same colours |
@@ -97,6 +99,10 @@ The icons in the main app are amber. For another colour, install the icon app of
 
 **Quick panel:** save the pictures in the app, and pick them in QuickStar (Good Lock) under **Edit panel style**.
 
+**Side panel and dock:** save the pictures in the app. In Home Up (Good Lock), choose **Edge Panel > Edge Panel background** for `panel_side`, and **Home Screen > Favorites background** for `panel_dock`.
+
+**Moving lock screen without the app:** the folder [`extras`](extras) has five videos of 12 seconds. Open one in the Gallery and choose **three dots > Set as wallpaper > Lock screen**. One UI does not take a video on the home screen; the app does that with its own moving wallpaper.
+
 **Samsung apps:** choose the palette that fits your colours, such as orange for Amber, under **Settings > Wallpaper and style > Color palette**. Phone, Contacts, Messages, Calendar, Clock, Calculator, Settings and the keyboard take over its colours.
 
 **Remove:** choose the default theme in Theme Park, tap **Remove the sounds from the phone** in the app, choose another wallpaper and call background, delete the album Amber Console from the Gallery and uninstall the app.
@@ -129,6 +135,10 @@ For a store you need a key of your own: **Build > Generate Signed App Bundle or 
 - **Language:** copy `app/src/main/res/values/strings.xml` to a folder such as `values-de` and translate it.
 
 ## Known limits
+
+- The app does not add a side panel of its own, because Samsung no longer publishes the SDK for it.
+- Widgets, icons and Samsung's own apps cannot move. Android draws widgets again only now and then.
+- The lively wallpaper uses more power than a still one. It stops while the screen is off, in power saving and when animations are off.
 
 - Icons do not change colour by themselves, also not during Red Alert. Theme Park makes a copy of them when you apply them.
 - One UI Home has no place for folder icons, so those are for other launchers.

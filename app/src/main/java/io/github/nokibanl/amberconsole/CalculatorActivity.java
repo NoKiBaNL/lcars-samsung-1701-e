@@ -2,7 +2,6 @@ package io.github.nokibanl.amberconsole;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
@@ -182,17 +181,13 @@ public class CalculatorActivity extends Activity {
     }
 
     /** The bars between the display and the keys. */
-    private static final class Frame extends View {
+    private static final class Frame extends MovingView {
         Frame(Context context) {
             super(context);
         }
 
         @Override
-        protected void onDraw(Canvas canvas) {
-            float density = getResources().getDisplayMetrics().density;
-            canvas.scale(density, density);
-            Console c = new Console(getContext(), canvas);
-            float w = getWidth() / density;
+        void draw(Console c, float w) {
             c.bar(0, 12, w, 14, new float[] {3, 1, 4, 2}, new int[] {Palette.FRAME, Palette.DEEP, Palette.FRAME, Palette.BLOCK}, true);
             c.bar(0, 30, w, 7, new float[] {2, 1, 5}, new int[] {Palette.DEEP, Palette.ACTIVE, Palette.AUX}, true);
         }

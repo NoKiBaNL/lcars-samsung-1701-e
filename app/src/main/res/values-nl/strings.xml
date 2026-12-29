@@ -6,9 +6,8 @@
     <string name="lock_wallpaper">Voorbeeld van de achtergrond voor het vergrendelscherm</string>
     <string name="set_home">Instellen op beginscherm</string>
     <string name="set_lock">Instellen op vergrendelscherm</string>
-    <string name="set_moving">Bewegende achtergrond</string>
     <string name="moving_name">Amber Console, bewegend</string>
-    <string name="moving_text">Af en toe dimt een blok en licht het weer op. Dit stopt bij energiebesparing en als animaties uit staan.</string>
+    <string name="moving_text">Een licht reist door de console en onderdelen bewegen. De rustige versie dimt alleen af en toe een blok. Beide stoppen als het scherm uit is, bij energiebesparing en als animaties uit staan.</string>
     <string name="wallpaper_done">De achtergrond is ingesteld</string>
     <string name="icons">Iconen</string>
     <string name="icons_text">158 app-iconen, 44 andere versies en 15 iconen voor mappen, plus een neutraal blok voor elke andere app. One UI heeft hiervoor de gratis app Theme Park nodig.</string>
@@ -130,6 +129,9 @@
         <item>Schermrand|FRAME</item>
         <item>Tweede kleur voor de rand|BLOCK</item>
         <item>Klok|ACTIVE</item>
+        <item>Zijpaneel en dock</item>
+        <item>Achtergrond|SURFACE</item>
+        <item>Greep|FRAME</item>
     </string-array>
     <string name="calls">Telefoongesprekken</string>
     <string name="calls_text">Laat een gesprek eruitzien als een binnenkomende transmissie. Dezelfde achtergrond verschijnt bij inkomende en uitgaande gesprekken.</string>
@@ -252,5 +254,17 @@
         <item>Schermrand: open Instellingen, Meldingen, Pop-upstijl voor meldingen, en kies Kort. In Edge Lighting+ van Good Lock stel je daarna effect, kleur, breedte en duur in.</item>
         <item>Navigatiebalk: zet NavStar aan in Good Lock. Gebruik je knoppen, dan kun je daar andere iconen kiezen. De kleur volgt de app die open is.</item>
         <item>Klok: houd het vergrendelscherm vast, tik op de klok en kies een smal lettertype en de kleur bij Klok. ClockFace in Good Lock heeft meer klokken, en met het plusteken maak je er zelf een.</item>
+    </string-array>
+    <string name="moving">Bewegende achtergrond</string>
+    <string name="moving_example">Voorbeeld van de bewegende achtergrond</string>
+    <string name="set_lively">Instellen, levendig</string>
+    <string name="set_calm">Instellen, rustig</string>
+    <string name="side_panel">Zijpaneel en dock</string>
+    <string name="side_panel_text">Het zijpaneel (Edge-panelen bij Samsung) en de rij apps onderaan kunnen vanaf One UI 9 allebei een beeld krijgen. De app slaat die op, samen met de beelden voor het snelpaneel.</string>
+    <string-array name="side_panel_steps">
+        <item>Tik hierboven op Beelden voor snelpaneel opslaan.</item>
+        <item>Open Home Up in Good Lock, tik op Edge Panel, dan Edge Panel background (Achtergrond), en kies panel_side uit Galerij. Zet vervaging op nul.</item>
+        <item>Voor het dock: zet in Home Up Home Screen (Startscherm) aan, tik erop, kies Favorites background en pak panel_dock.</item>
+        <item>Voor de greep: open Instellingen, Display, Edge-panelen, Greep, en kies de kleur die het dichtst in de buurt komt.</item>
     </string-array>
 </resources>
