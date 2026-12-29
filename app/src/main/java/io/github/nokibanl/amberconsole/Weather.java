@@ -2,6 +2,8 @@ package io.github.nokibanl.amberconsole;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.location.Address;
+import android.location.Geocoder;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -12,24 +14,27 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLEncoder;
+import java.util.List;
 import java.util.Locale;
+import java.util.TimeZone;
 
 /**
- * Weather from open-meteo.com, which needs no account.
+ * Weather from MET Norway (api.met.no), which allows paid apps and needs no account.
  * The user types a place, so the app never asks for the location of the phone.
+ *
+ * The rules of MET Norway: say which app this is, use at most four decimals, and never ask again before the time in "Expires".
  */
 final class Weather {
-    /** The most bytes to read. A normal answer is about 1000. */
-    private static final int LIMIT = 100_000;
-    /** More days than this never fit in a widget. */
-    private static final int MOST_DAYS = 7;
+    /** The most bytes to read. A normal answer is about 100,000. */
+    private static final int LIMIT = 1_000_000;
     /** After three hours the widgets show that the weather is old. */
     private static final long STALE = 3 * 60 * 60 * 1000L;
+    private static final String FORECAST = "https://api.met.no/weatherapi/locationforecast/2.0/complete";
+    private static final String PROJECT = "github.com/NoKiBaNL/lcars-samsung-1701-e";
 
     static final class Day {
         long date;
-        /** Weather code, highest temperature and chance of rain in percent. */
+        /** Weather code, highest temperature and chance of rain in percent, or -1 when the chance is not known. */
         int code, high, rain;
     }
 
@@ -51,10 +56,13 @@ final class Weather {
     /** The last known weather, or null when there is none yet. */
     static Weather last(Context context) {
         SharedPreferences store = store(context);
-        String json = store.getString("json", null);
-        if (json == null) return null;
+        String report = store.getString("report", null);
+        if (report == null) return null;
         try {
-            return parse(json, store.getString("place", ""), store.getLong("updated", 0));
+            Weather weather = read(report);
+            weather.place = store.getString("place", "");
+            weather.updated = store.getLong("updated", 0);
+            return weather;
         } catch (JSONException e) {
             return null;
         }
@@ -64,25 +72,28 @@ final class Weather {
         return System.currentTimeMillis() - updated > STALE;
     }
 
-    /** Reads the answer of Open-Meteo. Anything unexpected gives a JSONException, never half a result. */
-    static Weather parse(String json, String place, long updated) throws JSONException {
-        JSONObject root = new JSONObject(json), now = root.getJSONObject("current"), daily = root.getJSONObject("daily");
+    /** The few numbers that the widgets need, because the whole forecast is far too large to keep. */
+    String write() throws JSONException {
+        JSONArray list = new JSONArray();
+        for (Day day : days) list.put(new JSONObject().put("date", day.date).put("code", day.code).put("high", day.high).put("rain", day.rain));
+        return new JSONObject().put("temperature", temperature).put("code", code).put("daylight", daylight).put("days", list).toString();
+    }
+
+    static Weather read(String report) throws JSONException {
+        JSONObject root = new JSONObject(report);
         Weather weather = new Weather();
-        weather.place = place;
-        weather.updated = updated;
-        weather.temperature = (int) Math.round(now.getDouble("temperature_2m"));
-        weather.code = now.getInt("weather_code");
-        weather.daylight = now.getInt("is_day") == 1;
-        JSONArray time = daily.getJSONArray("time"), codes = daily.getJSONArray("weather_code");
-        JSONArray high = daily.getJSONArray("temperature_2m_max"), rain = daily.getJSONArray("precipitation_probability_max");
-        weather.days = new Day[Math.min(MOST_DAYS, time.length())];
+        weather.temperature = root.getInt("temperature");
+        weather.code = root.getInt("code");
+        weather.daylight = root.getBoolean("daylight");
+        JSONArray list = root.getJSONArray("days");
+        weather.days = new Day[list.length()];
         for (int i = 0; i < weather.days.length; i++) {
+            JSONObject from = list.getJSONObject(i);
             Day day = weather.days[i] = new Day();
-            // Noon, so that a shift of a few hours never lands on another day
-            day.date = (time.getLong(i) + 12 * 3600) * 1000;
-            day.code = codes.optInt(i);
-            day.high = (int) Math.round(high.optDouble(i, 0));
-            day.rain = Math.max(0, Math.min(100, rain.optInt(i)));
+            day.date = from.getLong("date");
+            day.code = from.getInt("code");
+            day.high = from.getInt("high");
+            day.rain = from.getInt("rain");
         }
         return weather;
     }
@@ -92,79 +103,100 @@ final class Weather {
      * Nothing changes until everything has worked, so a lost connection keeps the old place and its weather.
      * Call this off the main thread.
      */
+    @SuppressWarnings("deprecation") // The newer version of this call only adds a listener, and this already runs beside the screen
     static synchronized boolean choose(Context context, String name) throws IOException, JSONException {
-        String language = Locale.getDefault().getLanguage();
-        JSONArray results = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=1&language="
-                + language + "&name=" + URLEncoder.encode(name, "UTF-8"))).optJSONArray("results");
-        if (results == null || results.length() == 0) return false;
-        JSONObject found = results.getJSONObject(0);
+        List<Address> found = new Geocoder(context, Locale.getDefault()).getFromLocationName(name, 1);
+        if (found == null || found.isEmpty()) return false;
+        Address address = found.get(0);
         // Two decimals is about a kilometre: enough for the weather, and it does not point to a house
-        String latitude = String.format(Locale.ROOT, "%.2f", found.getDouble("latitude"));
-        String longitude = String.format(Locale.ROOT, "%.2f", found.getDouble("longitude"));
-        String json = forecast(latitude, longitude);
-        store(context).edit()
-                .putString("place", found.getString("name"))
+        String latitude = String.format(Locale.ROOT, "%.2f", address.getLatitude());
+        String longitude = String.format(Locale.ROOT, "%.2f", address.getLongitude());
+        String place = address.getLocality() != null ? address.getLocality() : address.getFeatureName() != null ? address.getFeatureName() : name;
+        Answer answer = get(context, latitude, longitude, null);
+        store(context).edit().clear()
+                .putString("place", place)
                 .putString("latitude", latitude)
                 .putString("longitude", longitude)
-                .putString("json", json)
-                .putLong("updated", System.currentTimeMillis())
                 .commit();
+        keep(context, answer);
         return true;
     }
 
     /**
-     * Gets new weather for the chosen place. Synchronized with choose(), because otherwise
-     * a slow answer for the old place could end up under the name of the new one.
+     * Gets new weather for the chosen place, unless MET Norway has said that there is nothing new yet.
+     * Synchronized with choose(), because otherwise a slow answer for the old place could end up under the name of the new one.
      * Call this off the main thread.
      */
     static synchronized void refresh(Context context) throws IOException, JSONException {
         SharedPreferences store = store(context);
         String latitude = store.getString("latitude", null);
-        if (latitude == null) return;
-        String json = forecast(latitude, store.getString("longitude", ""));
-        store.edit().putString("json", json).putLong("updated", System.currentTimeMillis()).commit();
+        if (latitude == null || System.currentTimeMillis() < store.getLong("expires", 0)) return;
+        keep(context, get(context, latitude, store.getString("longitude", ""), store.getString("modified", null)));
     }
 
-    private static String forecast(String latitude, String longitude) throws IOException, JSONException {
-        String json = get("https://api.open-meteo.com/v1/forecast?timezone=auto&timeformat=unixtime&forecast_days=5"
-                + "&current=temperature_2m,weather_code,is_day"
-                + "&daily=weather_code,temperature_2m_max,precipitation_probability_max"
-                + "&latitude=" + latitude + "&longitude=" + longitude);
-        parse(json, "", 0); // Never keep an answer that cannot be read
-        return json;
+    /** What came back from MET Norway. */
+    private static final class Answer {
+        /** Null when nothing has changed since the last time. */
+        String report;
+        String modified;
+        long expires;
     }
 
-    /** Gets a text over HTTPS. The size is limited, because a server is never fully trusted. */
-    private static String get(String address) throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
+    private static void keep(Context context, Answer answer) {
+        SharedPreferences.Editor store = store(context).edit().putLong("updated", System.currentTimeMillis()).putLong("expires", answer.expires);
+        if (answer.report != null) store.putString("report", answer.report).putString("modified", answer.modified);
+        store.commit();
+    }
+
+    /** Gets the forecast over HTTPS. The size is limited, because a server is never fully trusted. */
+    private static Answer get(Context context, String latitude, String longitude, String modified) throws IOException, JSONException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(FORECAST + "?lat=" + latitude + "&lon=" + longitude).openConnection();
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(10_000);
-        // Both services answer directly. A redirect would send the place somewhere else.
+        // The service answers directly. A redirect would send the place somewhere else.
         connection.setInstanceFollowRedirects(false);
+        connection.setRequestProperty("User-Agent", "AmberConsole/" + version(context) + " " + PROJECT);
+        if (modified != null) connection.setRequestProperty("If-Modified-Since", modified);
         try {
-            if (connection.getResponseCode() != 200) throw new IOException("HTTP " + connection.getResponseCode());
+            int status = connection.getResponseCode();
+            Answer answer = new Answer();
+            // A clock that is far off must not keep the weather old for days
+            answer.expires = Math.min(connection.getHeaderFieldDate("Expires", 0), System.currentTimeMillis() + STALE);
+            if (status == 304 && modified != null) return answer;
+            // 203 is a normal answer too. It only warns that this version of the service will stop one day.
+            if (status != 200 && status != 203) throw new IOException("HTTP " + status);
             ByteArrayOutputStream all = new ByteArrayOutputStream();
-            byte[] part = new byte[4096];
+            byte[] part = new byte[8192];
             try (InputStream in = connection.getInputStream()) {
                 for (int read; (read = in.read(part)) > 0; ) {
                     all.write(part, 0, read);
                     if (all.size() > LIMIT) throw new IOException("The answer is too large");
                 }
             }
-            return all.toString("UTF-8");
+            answer.modified = connection.getHeaderField("Last-Modified");
+            answer.report = Forecast.parse(all.toString("UTF-8"), System.currentTimeMillis(), TimeZone.getDefault()).write();
+            return answer;
         } finally {
             connection.disconnect();
         }
     }
 
-    // Codes of the World Meteorological Organization, as used by Open-Meteo
+    private static String version(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return "0"; // Cannot happen: this app is always there while it runs
+        }
+    }
+
+    // The codes are those of the World Meteorological Organization. Forecast translates the names of MET Norway to them.
     static String glyph(int code, boolean daylight) {
         if (code == 0) return daylight ? Glyphs.SUN : Glyphs.NIGHT;
         if (code <= 2) return daylight ? Glyphs.PARTLY : Glyphs.CLOUD;
         if (code == 3) return Glyphs.CLOUD;
-        if (code == 45 || code == 48) return Glyphs.FOG;
-        if (code >= 95) return Glyphs.STORM;
-        if (code >= 71 && code <= 77 || code == 85 || code == 86) return Glyphs.SNOW;
+        if (code == 45) return Glyphs.FOG;
+        if (code == 95) return Glyphs.STORM;
+        if (code == 71) return Glyphs.SNOW;
         return Glyphs.RAIN;
     }
 
@@ -172,9 +204,9 @@ final class Weather {
         if (code == 0) return R.string.weather_clear;
         if (code <= 2) return R.string.weather_partly;
         if (code == 3) return R.string.weather_cloudy;
-        if (code == 45 || code == 48) return R.string.weather_fog;
-        if (code >= 95) return R.string.weather_storm;
-        if (code >= 71 && code <= 77 || code == 85 || code == 86) return R.string.weather_snow;
+        if (code == 45) return R.string.weather_fog;
+        if (code == 95) return R.string.weather_storm;
+        if (code == 71) return R.string.weather_snow;
         return R.string.weather_rain;
     }
 }

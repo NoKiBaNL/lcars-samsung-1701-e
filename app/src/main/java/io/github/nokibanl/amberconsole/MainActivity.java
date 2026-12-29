@@ -55,7 +55,7 @@ public class MainActivity extends Activity {
     private static final String THEME_PARK = "com.samsung.android.themedesigner";
     private static final int CALENDAR = 1, RANKS = 2;
     /** Raise this after an important change to terms.txt, and everyone gets the question again. */
-    private static final int TERMS_VERSION = 1;
+    private static final int TERMS_VERSION = 2;
 
     /** The column that all parts are added to. */
     private LinearLayout page;

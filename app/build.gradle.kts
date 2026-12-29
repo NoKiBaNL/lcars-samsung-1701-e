@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.nokibanl.amberconsole"
         minSdk = 35 // One UI 7
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.5.0"
+        versionCode = 9
+        versionName = "1.6.0"
     }
 
     buildTypes {
@@ -29,7 +29,9 @@ android {
     }
 }
 
-// The app itself has no dependencies: it only uses what Android offers. JUnit is for the tests and never gets into the app.
+// The app itself has no dependencies: it only uses what Android offers. JUnit and org.json are for the tests
+// and never get into the app: Android has org.json itself, but not in tests on a computer.
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

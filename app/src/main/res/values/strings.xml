@@ -26,7 +26,7 @@
     <string name="choose_place">Choose a place for the weather</string>
     <string name="place_now">Weather for %1$s</string>
     <string name="place_hint">For example Utrecht</string>
-    <string name="place_privacy">The name of the place goes to open-meteo.com, which supplies the weather. The app does not use your location.</string>
+    <string name="place_privacy">The map service of your phone, normally that of Google, looks up the name. The rounded place then goes to MET Norway, which supplies the weather. The app does not use your location.</string>
     <string name="place_done">The place is saved</string>
     <string name="place_unknown">This place was not found</string>
     <string name="calendar_on">The agenda widget can show your appointments.</string>
@@ -54,7 +54,7 @@
     <string name="colours">Colours for One UI</string>
     <string name="colours_text">Theme Park also changes the quick panel, the keyboard and the volume panel. The names in Theme Park can differ a little. Tap a colour to copy it.</string>
     <string name="about">About</string>
-    <string name="about_text">No ads, no accounts and no trackers. Weather by Open-Meteo.com (CC BY 4.0). This is an independent fan project. It is not made or approved by Samsung or by the makers of any film or series.</string>
+    <string name="about_text">You pay once: no subscription, no ads, no accounts and no trackers. Weather: data from MET Norway, summarised per day (CC BY 4.0, creativecommons.org/licenses/by/4.0). This is an independent fan project. It is not made or approved by Samsung or by the makers of any film or series.</string>
     <string name="terms">Terms of use</string>
     <string name="agree">I agree</string>
     <string name="disagree">Close the app</string>

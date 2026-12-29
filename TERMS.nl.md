@@ -1,14 +1,18 @@
 # Gebruiksvoorwaarden
 
-Amber Console · Versie 1, 29 december 2026 · [English](TERMS.md)
+Amber Console · Versie 2, 29 december 2026 · [English](TERMS.md)
 
 ## 1. De app
 
-Amber Console is een gratis hobbyproject van NoKiBaNL (hierna "ik"). De app bevat achtergronden, iconen, widgets, een schermbeveiliging en geluiden. Er zijn geen advertenties en er is niets te koop. Door op "Akkoord" te tikken of de app te gebruiken, ga je akkoord met deze voorwaarden. Ga je niet akkoord, gebruik de app dan niet en verwijder hem.
+Amber Console is een app van NoKiBaNL (hierna "ik"). De app bevat achtergronden, iconen, widgets, een rekenmachine, een schermbeveiliging en geluiden. Door op "Akkoord" te tikken of de app te gebruiken, ga je akkoord met deze voorwaarden. Ga je niet akkoord, gebruik de app dan niet en verwijder hem. Heb je de app gekocht? Dan kun je je geld terugvragen volgens de regels van Google Play en de wet.
 
-## 2. Wat je mag
+## 2. Wat je koopt en wat je mag
 
-Je mag de app en de broncode gebruiken volgens de MIT-licentie, die op de projectpagina staat. Die licentie geldt alleen voor mijn eigen werk. Je krijgt er geen rechten mee op Star Trek, LCARS of ander werk van anderen.
+Je koopt de app één keer. Er is geen abonnement en er zijn geen andere aankopen. Je mag de app zonder einddatum gebruiken, op elk toestel met jouw Google-account waarop hij werkt. Het gebruiksrecht is persoonlijk: je mag de app die je uit de winkel hebt gedownload niet verkopen of doorgeven.
+
+Dit is geen belofte dat alles waar ik geen invloed op heb gelijk blijft. Google Play, Android, One UI, Theme Park of de weerdienst kan veranderen of stoppen, en dan kan een deel van de app niet meer werken.
+
+De broncode op de projectpagina valt onder de MIT-licentie. Deze voorwaarden beperken die licentie niet. De licentie geldt alleen voor mijn eigen werk en geeft je geen rechten op Star Trek, LCARS of ander werk van anderen.
 
 ## 3. Star Trek en LCARS
 
@@ -20,15 +24,17 @@ Dit is een niet-officieel fanproject. De genoemde personen en bedrijven hebben h
 
 ## 4. Anderen
 
-Samsung, Galaxy, One UI, Good Lock en Theme Park zijn merken van Samsung. Namen van andere apps zijn van hun eigenaren en laten alleen zien welk icoon bij welke app hoort. Die apps en diensten, zoals Theme Park en Open-Meteo, hebben eigen voorwaarden. Ik ben er niet verantwoordelijk voor.
+Samsung, Galaxy, One UI, Good Lock en Theme Park zijn merken van Samsung. Namen van andere apps zijn van hun eigenaren en laten alleen zien welk icoon bij welke app hoort. Die apps en diensten, zoals Theme Park en MET Norway, hebben eigen voorwaarden. Ik ben er niet verantwoordelijk voor.
 
 ## 5. Vertrouw niet blind op de app
 
 Het weer, de klok, de accustand, de agenda en de geluiden kunnen onjuist of te laat zijn of ontbreken. Gebruik de app niet voor iets waarbij een fout schade kan geven, zoals je veiligheid, je gezondheid, medicijnen, reizen bij slecht weer of afspraken die je niet mag missen. De app verandert je achtergrond en, als jij daarvoor kiest, je geluiden en widgets. Noteer of bewaar instellingen die je wilt houden.
 
-## 6. Geen garantie
+## 6. Als de app niet goed werkt
 
-Je krijgt de app zoals hij is. Voor zover de wet dat toestaat, geef ik geen garantie dat de app foutloos werkt, geschikt is voor jouw doel, op jouw toestel werkt of beschikbaar blijft. Ik hoef geen hulp of updates te geven.
+De app moet doen wat op de winkelpagina staat en wat je er redelijkerwijs van mag verwachten. Is dat niet zo, dan heb je de rechten die de wet je geeft, zoals herstel en anders een lagere prijs of je geld terug. Ik lever de updates die de wet vereist. Neem eerst contact met mij op, zodat ik het kan oplossen.
+
+Verder dan de wet vereist geef ik geen garantie. Zo kan ik niet beloven dat de app op elk toestel werkt of voor elk doel geschikt is.
 
 ## 7. Aansprakelijkheid
 
@@ -38,11 +44,11 @@ Deze beperking geldt niet voor schade door mijn opzet of bewuste roekeloosheid, 
 
 ## 8. Privacy
 
-De app verzamelt geen persoonsgegevens. In de privacyverklaring op de projectpagina staat welke gegevens naar de weerdienst gaan.
+Ik verzamel geen persoonsgegevens. In de privacyverklaring op de projectpagina staat welke gegevens naar de kaartendienst van je telefoon en naar de weerdienst gaan.
 
 ## 9. Wijzigen en stoppen
 
-Ik kan de app wijzigen of ermee stoppen en deze voorwaarden aanpassen. Is een wijziging voor jou van belang, dan vraagt de app opnieuw om je akkoord. Je kunt altijd stoppen door de app te verwijderen.
+Ik kan de app wijzigen of ermee stoppen en deze voorwaarden aanpassen. Een wijziging neemt niet weg waarvoor je hebt betaald en raakt je wettelijke rechten niet. Is een wijziging voor jou van belang, dan vraagt de app opnieuw om je akkoord. Je kunt altijd stoppen door de app te verwijderen.
 
 ## 10. Recht
 

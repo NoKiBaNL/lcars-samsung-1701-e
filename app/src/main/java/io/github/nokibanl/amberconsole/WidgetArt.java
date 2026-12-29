@@ -177,14 +177,15 @@ final class WidgetArt {
                 c.text(day.high + "°", right, middle, size, TEXT, Paint.Align.RIGHT, number);
                 float from = x + 50 + 34 * scale, to = right - number - 6;
                 // The bar is the chance of rain, with the number beside it
-                if (to - from > 64) {
+                if (day.rain >= 0 && to - from > 64) {
                     c.text(day.rain + "%", to, middle, 15 * scale, TEXT, Paint.Align.RIGHT, number);
                     to -= number + 4;
                     c.block(from, middle - 5, to - from, 10, DEEP, 5, 5, 5, 5);
                     if (day.rain > 0) c.block(from, middle - 5, Math.max(10, (to - from) * day.rain / 100f), 10, FRAME, 5, 5, 5, 5);
                 }
                 say.append(". ").append(DateFormat.format("EEEE", day.date)).append(": ")
-                        .append(context.getString(R.string.say_day, day.high, context.getString(Weather.name(day.code)), day.rain));
+                        .append(day.rain < 0 ? context.getString(R.string.say_weather, day.high, context.getString(Weather.name(day.code)))
+                                : context.getString(R.string.say_day, day.high, context.getString(Weather.name(day.code)), day.rain));
             }
         }
         description = say.toString();

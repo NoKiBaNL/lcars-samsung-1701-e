@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.5.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.6.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -50,6 +50,8 @@ The names in the app are neutral on purpose, because the names of the ships are 
 The app is in English and Dutch.
 
 ## Install
+
+The app is not in a store yet. The plan is a one-time purchase in Google Play, without a subscription. Whoever builds the app from this source code pays nothing.
 
 Use this only on a phone that you manage yourself. If your employer or school does not allow apps from outside a store, wait for the store version.
 
@@ -129,7 +131,7 @@ On a Chromebook or other Debian computer, `bash tools/chromebook.sh` installs wh
 
 In Android Studio you need a key of your own for a store: **Build > Generate Signed App Bundle or APK > Create new**. Keep that key and its password safe and outside this folder. Without it you can never update the app.
 
-The tests check the calculator, the ranks, the icon search, the contrast of all colours and that nothing flashes:
+The tests check the calculator, the ranks, the icon search, the weather, the contrast of all colours and that nothing flashes:
 
 ```sh
 ./gradlew test
@@ -176,7 +178,7 @@ See also the [LCARS themes for Home Assistant](https://github.com/NoKiBaNL/lcars
 
 - [Material Symbols](https://github.com/google/material-design-icons) and the app list of [Lawnicons](https://github.com/LawnchairLauncher/lawnicons): Apache 2.0
 - [Antonio](https://github.com/googlefonts/antonioFont): SIL Open Font License 1.1
-- Weather by [Open-Meteo](https://open-meteo.com/): CC BY 4.0
+- Weather: data from [MET Norway](https://api.met.no/), summarised per day: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Credits and rights
 

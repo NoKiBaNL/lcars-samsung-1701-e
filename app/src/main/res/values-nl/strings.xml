@@ -25,7 +25,7 @@
     <string name="choose_place">Plaats voor het weer kiezen</string>
     <string name="place_now">Weer voor %1$s</string>
     <string name="place_hint">Bijvoorbeeld Utrecht</string>
-    <string name="place_privacy">De plaatsnaam gaat naar open-meteo.com, dat het weer levert. De app gebruikt je locatie niet.</string>
+    <string name="place_privacy">De kaartendienst van je telefoon, meestal die van Google, zoekt de naam op. Daarna gaat de afgeronde plaats naar MET Norway, dat het weer levert. De app gebruikt je locatie niet.</string>
     <string name="place_done">De plaats is opgeslagen</string>
     <string name="place_unknown">Deze plaats is niet gevonden</string>
     <string name="calendar_on">De agendawidget kan je afspraken tonen.</string>
@@ -53,7 +53,7 @@
     <string name="colours">Kleuren voor One UI</string>
     <string name="colours_text">Theme Park verandert ook het snelpaneel, het toetsenbord en het volumepaneel. De namen in Theme Park kunnen iets afwijken. Tik op een kleur om hem te kopiëren.</string>
     <string name="about">Over</string>
-    <string name="about_text">Geen advertenties, accounts of trackers. Weer van Open-Meteo.com (CC BY 4.0). Dit is een onafhankelijk fanproject. Het is niet gemaakt of goedgekeurd door Samsung of door de makers van een film of serie.</string>
+    <string name="about_text">Je betaalt één keer: geen abonnement, advertenties, accounts of trackers. Weer: gegevens van MET Norway, samengevat per dag (CC BY 4.0, creativecommons.org/licenses/by/4.0). Dit is een onafhankelijk fanproject. Het is niet gemaakt of goedgekeurd door Samsung of door de makers van een film of serie.</string>
     <string name="terms">Gebruiksvoorwaarden</string>
     <string name="agree">Akkoord</string>
     <string name="disagree">App sluiten</string>
