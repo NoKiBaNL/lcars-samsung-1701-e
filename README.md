@@ -5,7 +5,7 @@ A theme app in the style of the 1701-E for the Galaxy S25 with One UI 9: wallpap
 ![Home screen, lock screen and screen saver](docs/screens.png)
 
 > [!IMPORTANT]
-> Version 1.0.0 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
+> Version 1.0.1 has not been tested on a real phone yet. The images here are made with the drawing code of the app, not photographed from a phone.
 
 ## What it does
 
@@ -26,9 +26,36 @@ The app is in English and Dutch.
 
 ## Install
 
-1. Build the app (see below) and copy the APK to your phone.
-2. Open the APK. If Auto Blocker stops it, switch Auto Blocker off under **Settings > Security and privacy**, install the app and switch it on again.
-3. Open **Amber Console** and set the parts from top to bottom.
+You need a Galaxy with One UI 7 or newer.
+
+### On the phone
+
+1. Put the APK on your phone, for example in **Downloads**. Only use a file that you built yourself or got from someone you trust.
+2. Go to **Settings > Security and privacy > Auto Blocker** and switch it off. From One UI 8.5 you can let it switch on again after 30 minutes.
+3. Open **My Files > Downloads** and tap the APK.
+4. If Android says that this source is not allowed, tap **Settings**, switch on **Allow from this source** and go back.
+5. Tap **Install**. Play Protect can warn that it does not know the maker.
+6. Switch **Auto Blocker** on again, and **Allow from this source** off.
+
+Does Android say that the developer is not verified? Google is adding that check step by step around the world from January 2027. You can then allow the app under **Developer options > Allow apps from unverified developers**, with a one-time wait of 24 hours, or install it with a cable.
+
+### With a cable
+
+1. Install Google's [Platform Tools](https://developer.android.com/tools/releases/platform-tools) on your computer.
+2. On the phone, tap **Settings > About phone > Software information > Build number** seven times. Switch off Auto Blocker, and switch on **Developer options > USB debugging**.
+3. Connect the phone, allow the computer and run:
+
+```sh
+adb install -r Amber-Console.apk
+```
+
+4. Switch USB debugging off and Auto Blocker on again.
+
+**"App not installed"** usually means that an older version with another signature is still there. Remove that one first.
+
+### After installing
+
+Open **Amber Console** and set the parts from top to bottom.
 
 **Icons** need the free Samsung app Theme Park, which is part of Good Lock:
 
@@ -63,9 +90,9 @@ For a store you need a key of your own: **Build > Generate Signed App Bundle or 
 - ANWB, Schiphol, Swapfiets and Buds have an icon, but you have to choose it by hand.
 - Battery and agenda widgets refresh about every 15 minutes, the weather about every hour.
 
-## Privacy
+## Privacy and security
 
-No ads, accounts or trackers. See [PRIVACY.md](PRIVACY.md).
+No ads, accounts or trackers. See [PRIVACY.md](PRIVACY.md), and [SECURITY.md](SECURITY.md) for the security review.
 
 See also the [LCARS themes for Home Assistant](https://github.com/NoKiBaNL/lcars-enterprise-1701), which use the same colours.
 

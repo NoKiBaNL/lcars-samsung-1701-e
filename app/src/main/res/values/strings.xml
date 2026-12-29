@@ -32,6 +32,7 @@
     <string name="place_unknown">This place was not found</string>
     <string name="calendar_on">The agenda widget can show your appointments.</string>
     <string name="calendar_off">The agenda widget needs access to your calendar. Your appointments stay on this phone.</string>
+    <string name="calendar_denied">Access was not given. You can still change this in Settings, Apps, Amber Console.</string>
     <string name="allow_calendar">Allow access to the calendar</string>
     <string name="sounds">Sounds</string>
     <string name="sounds_text">Tap a sound to hear it. After adding them, you find them in the normal sound settings.</string>

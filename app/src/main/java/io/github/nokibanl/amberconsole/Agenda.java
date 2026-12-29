@@ -23,10 +23,12 @@ final class Agenda {
 
     private Agenda() {}
 
+    /** Whether the user lets the app read the calendar. */
     static boolean allowed(Context context) {
         return context.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED;
     }
 
+    /** Appointments of the coming seven days that have not ended yet. */
     static List<Event> next(Context context, int most) {
         List<Event> events = new ArrayList<>();
         if (!allowed(context)) return events;

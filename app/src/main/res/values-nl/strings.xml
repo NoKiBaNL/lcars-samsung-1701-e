@@ -31,6 +31,7 @@
     <string name="place_unknown">Deze plaats is niet gevonden</string>
     <string name="calendar_on">De agendawidget kan je afspraken tonen.</string>
     <string name="calendar_off">De agendawidget heeft toegang tot je agenda nodig. Je afspraken blijven op deze telefoon.</string>
+    <string name="calendar_denied">Er is geen toegang gegeven. Je kunt dit nog wijzigen bij Instellingen, Apps, Amber Console.</string>
     <string name="allow_calendar">Toegang tot agenda geven</string>
     <string name="sounds">Geluiden</string>
     <string name="sounds_text">Tik op een geluid om het te horen. Na het toevoegen vind je ze in de gewone geluidsinstellingen.</string>

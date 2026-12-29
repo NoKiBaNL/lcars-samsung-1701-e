@@ -20,11 +20,16 @@ import java.util.Locale;
  * The user types a place, so the app never asks for the location of the phone.
  */
 final class Weather {
+    /** The most bytes to read. A normal answer is about 1000. */
     private static final int LIMIT = 100_000;
+    /** More days than this never fit in a widget. */
+    private static final int MOST_DAYS = 7;
+    /** After three hours the widgets show that the weather is old. */
     private static final long STALE = 3 * 60 * 60 * 1000L;
 
     static final class Day {
         long date;
+        /** Weather code, highest temperature and chance of rain in percent. */
         int code, high, rain;
     }
 
@@ -38,6 +43,7 @@ final class Weather {
         return context.getSharedPreferences("weather", Context.MODE_PRIVATE);
     }
 
+    /** The name of the chosen place, or null. */
     static String place(Context context) {
         return store(context).getString("place", null);
     }
@@ -58,6 +64,7 @@ final class Weather {
         return System.currentTimeMillis() - updated > STALE;
     }
 
+    /** Reads the answer of Open-Meteo. Anything unexpected gives a JSONException, never half a result. */
     static Weather parse(String json, String place, long updated) throws JSONException {
         JSONObject root = new JSONObject(json), now = root.getJSONObject("current"), daily = root.getJSONObject("daily");
         Weather weather = new Weather();
@@ -68,51 +75,72 @@ final class Weather {
         weather.daylight = now.getInt("is_day") == 1;
         JSONArray time = daily.getJSONArray("time"), codes = daily.getJSONArray("weather_code");
         JSONArray high = daily.getJSONArray("temperature_2m_max"), rain = daily.getJSONArray("precipitation_probability_max");
-        weather.days = new Day[time.length()];
+        weather.days = new Day[Math.min(MOST_DAYS, time.length())];
         for (int i = 0; i < weather.days.length; i++) {
             Day day = weather.days[i] = new Day();
             // Noon, so that a shift of a few hours never lands on another day
             day.date = (time.getLong(i) + 12 * 3600) * 1000;
             day.code = codes.optInt(i);
             day.high = (int) Math.round(high.optDouble(i, 0));
-            day.rain = rain.optInt(i);
+            day.rain = Math.max(0, Math.min(100, rain.optInt(i)));
         }
         return weather;
     }
 
-    /** Looks up a place and remembers it. Returns false when it does not exist. Call this off the main thread. */
-    static boolean choose(Context context, String name) throws IOException, JSONException {
+    /**
+     * Looks up a place, gets its weather and remembers both. Returns false when the place does not exist.
+     * Nothing changes until everything has worked, so a lost connection keeps the old place and its weather.
+     * Call this off the main thread.
+     */
+    static synchronized boolean choose(Context context, String name) throws IOException, JSONException {
         String language = Locale.getDefault().getLanguage();
         JSONArray results = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=1&language="
                 + language + "&name=" + URLEncoder.encode(name, "UTF-8"))).optJSONArray("results");
         if (results == null || results.length() == 0) return false;
         JSONObject found = results.getJSONObject(0);
-        store(context).edit().clear()
+        // Two decimals is about a kilometre: enough for the weather, and it does not point to a house
+        String latitude = String.format(Locale.ROOT, "%.2f", found.getDouble("latitude"));
+        String longitude = String.format(Locale.ROOT, "%.2f", found.getDouble("longitude"));
+        String json = forecast(latitude, longitude);
+        store(context).edit()
                 .putString("place", found.getString("name"))
-                .putString("latitude", String.format(Locale.ROOT, "%.2f", found.getDouble("latitude")))
-                .putString("longitude", String.format(Locale.ROOT, "%.2f", found.getDouble("longitude")))
+                .putString("latitude", latitude)
+                .putString("longitude", longitude)
+                .putString("json", json)
+                .putLong("updated", System.currentTimeMillis())
                 .commit();
-        refresh(context);
         return true;
     }
 
-    /** Call this off the main thread. */
-    static void refresh(Context context) throws IOException, JSONException {
+    /**
+     * Gets new weather for the chosen place. Synchronized with choose(), because otherwise
+     * a slow answer for the old place could end up under the name of the new one.
+     * Call this off the main thread.
+     */
+    static synchronized void refresh(Context context) throws IOException, JSONException {
         SharedPreferences store = store(context);
         String latitude = store.getString("latitude", null);
         if (latitude == null) return;
-        String json = get("https://api.open-meteo.com/v1/forecast?timezone=auto&timeformat=unixtime&forecast_days=5"
-                + "&current=temperature_2m,weather_code,is_day"
-                + "&daily=weather_code,temperature_2m_max,precipitation_probability_max"
-                + "&latitude=" + latitude + "&longitude=" + store.getString("longitude", ""));
-        parse(json, "", 0); // Never keep an answer that cannot be read
+        String json = forecast(latitude, store.getString("longitude", ""));
         store.edit().putString("json", json).putLong("updated", System.currentTimeMillis()).commit();
     }
 
+    private static String forecast(String latitude, String longitude) throws IOException, JSONException {
+        String json = get("https://api.open-meteo.com/v1/forecast?timezone=auto&timeformat=unixtime&forecast_days=5"
+                + "&current=temperature_2m,weather_code,is_day"
+                + "&daily=weather_code,temperature_2m_max,precipitation_probability_max"
+                + "&latitude=" + latitude + "&longitude=" + longitude);
+        parse(json, "", 0); // Never keep an answer that cannot be read
+        return json;
+    }
+
+    /** Gets a text over HTTPS. The size is limited, because a server is never fully trusted. */
     private static String get(String address) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(10_000);
+        // Both services answer directly. A redirect would send the place somewhere else.
+        connection.setInstanceFollowRedirects(false);
         try {
             if (connection.getResponseCode() != 200) throw new IOException("HTTP " + connection.getResponseCode());
             ByteArrayOutputStream all = new ByteArrayOutputStream();

@@ -15,6 +15,7 @@ final class Outline {
         return new Outline(data).read();
     }
 
+    /** Uppercase commands hold positions on the grid, lowercase ones the distance from the last point. */
     private Path read() {
         Path path = new Path();
         float x = 0, y = 0, startX = 0, startY = 0, controlX = 0, controlY = 0;
@@ -76,11 +77,13 @@ final class Outline {
         return path;
     }
 
+    /** Skips spaces and tells whether anything is left. */
     private boolean more() {
         while (at < data.length() && (data.charAt(at) == ' ' || data.charAt(at) == ',')) at++;
         return at < data.length();
     }
 
+    /** Reads one number. The outlines leave out every space they can do without. */
     private float number() {
         more();
         int from = at;

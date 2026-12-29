@@ -31,15 +31,18 @@ final class Console {
         paint.setTypeface(font(context));
     }
 
+    /** Reads the font once and shares it, because reading it for every widget would be slow. */
     static synchronized Typeface font(Context context) {
         if (font == null) font = Typeface.createFromAsset(context.getAssets(), "antonio.ttf");
         return font;
     }
 
+    /** How many segments have been drawn. */
     int segments() {
         return count;
     }
 
+    /** Counts the segment and sets its colour. Counting makes it possible to dim one of them. */
     private void nextSegment(int color) {
         paint.setColor(count++ == dimmed ? darken(color, dimming) : color);
     }

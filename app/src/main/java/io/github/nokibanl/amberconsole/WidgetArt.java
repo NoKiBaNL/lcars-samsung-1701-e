@@ -18,11 +18,13 @@ import java.util.Locale;
  * so everything except the running clock is drawn as an image with a description for TalkBack.
  */
 final class WidgetArt {
+    /** The kinds of widget, in the same order as ConsoleWidget.ALL. */
     static final int CLOCK = 0, SMALL_CLOCK = 1, BATTERY = 2, AGENDA = 3, WEATHER = 4, SHORTCUTS = 5, BAR = 6;
     private static final float GAP = Console.GAP;
     private static final int MOST_PIXELS = 2_000_000;
 
     final Bitmap bitmap;
+    /** What TalkBack reads instead of the image. */
     String description = "";
     /** The widget needs something from the user, so a tap must open the app. */
     boolean needsApp;
@@ -55,6 +57,7 @@ final class WidgetArt {
         }
     }
 
+    /** The large corner. It follows the height, so low widgets keep their shape. */
     private float round() {
         return Math.min(30, h * 0.36f);
     }
@@ -64,6 +67,7 @@ final class WidgetArt {
         return Math.min(180, width * 0.34f);
     }
 
+    /** The surface behind the clock, with the weather and the battery beside it. */
     private void clock() {
         float side = side(w), x = w - side, half = (h - GAP) / 2, r = Math.min(24, half * 0.4f);
         c.block(0, 0, w - side - GAP, h, SURFACE, round(), 6, 6, round());
@@ -92,6 +96,7 @@ final class WidgetArt {
         description = context.getString(R.string.say_battery, level);
     }
 
+    /** As many appointments as fit. Those of today show their time, later ones their day. */
     private void agenda() {
         if (!Agenda.allowed(context)) {
             needsApp = true;
@@ -129,6 +134,7 @@ final class WidgetArt {
         description = say.toString();
     }
 
+    /** The weather now, and next to it the coming days when there is room. */
     private void weather() {
         if (Weather.place(context) == null) {
             needsApp = true;
@@ -184,6 +190,7 @@ final class WidgetArt {
         description = say.toString();
     }
 
+    /** Four buttons. The layout lays four zones over them that can be tapped. */
     private void shortcuts() {
         String[] glyphs = {Glyphs.CALL, Glyphs.CAMERA, Glyphs.TORCH, Glyphs.HOME};
         int[] colors = {BLOCK, FRAME, ACTIVE, AUX};
@@ -195,6 +202,7 @@ final class WidgetArt {
         }
     }
 
+    /** Decoration only. */
     private void bar() {
         float column = Math.min(90, w * 0.2f), thick = Math.min(30, h * 0.4f), thin = thick * 0.45f;
         float end = column + (w - column) * 0.32f, y = thick + 8;
@@ -204,6 +212,7 @@ final class WidgetArt {
         if (y + thin <= h) c.bar(from, y, w - from, thin, new float[] {180, 40, 280, 172}, new int[] {DEEP, ACTIVE, AUX, DEEP}, true);
     }
 
+    /** Shown when there is nothing to show yet, so that a widget is never empty without a reason. */
     private void message(String glyph, int color, int title, String text) {
         float left = Math.min(64, w * 0.25f), r = round();
         c.block(0, 0, left, h, color, r, 4, 4, r);

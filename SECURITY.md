@@ -1,0 +1,49 @@
+# Security
+
+## Report a problem
+
+Use [private vulnerability reporting](https://github.com/NoKiBaNL/lcars-samsung-1701-e/security/advisories/new) if it is available, or open an issue without details and ask for contact.
+
+## Review of version 1.0.1
+
+Date: 29 December 2026. The whole source was read, and scanned with mobsfscan, Semgrep, Bandit, Ruff, detect-secrets and all warnings of the Java compiler. No open vulnerabilities are known.
+
+### OWASP Mobile Top 10 (2024)
+
+| Risk | Result |
+| --- | --- |
+| M1 Improper credential usage | The app has no accounts, passwords or keys. Signing keys are kept out of the repository by `.gitignore` |
+| M2 Inadequate supply chain security | No libraries. Fixed version of the Android Gradle plugin, and a checksum for Gradle. See the open points |
+| M3 Insecure authentication or authorization | There is nothing to log in to. Widgets, torch and refresh are closed to other apps. The wallpaper and screen saver accept only Android itself |
+| M4 Insufficient input or output validation | Answers from the internet are limited in size and checked before use. Tested with 60,000 damaged answers without a crash. No WebView, SQL or shell in the app |
+| M5 Insecure communication | HTTPS only. Unencrypted traffic and redirects are refused |
+| M6 Inadequate privacy controls | The app does not ask for the location. Appointments stay on the phone and never show on the lock screen. See [PRIVACY.md](PRIVACY.md) |
+| M7 Insufficient binary protections | Accepted: the code is public, so hiding it has no use |
+| M8 Security misconfiguration | No backup, no debug mode in a release, PendingIntents cannot be changed, protection against task hijacking |
+| M9 Insecure data storage | Only the place and the last weather are kept, in the private storage of the app |
+| M10 Insufficient cryptography | The app does no encryption of its own. HTTPS comes from Android |
+
+### OWASP Top 10 for web applications (2025)
+
+This list is meant for websites and servers, which this project does not have. The parts that do apply are covered above: access control (M3), configuration (M8), supply chain (M2), cryptography (M10), injection (M4) and errors (every failure gives a message and keeps the old data). There is no log on purpose, so nothing private can end up in one.
+
+### Found and solved in 1.0.1
+
+- The agenda widget could be placed on the lock screen, where anyone could read the appointments.
+- A lost connection while choosing a place removed the old place and its weather.
+- A slow weather answer could be stored under the name of a new place.
+- Redirects of the weather service were followed.
+- On a phone held on its side, the wallpaper was made in the wrong direction.
+- Refusing access to the calendar opened the settings without being asked.
+
+### Notes from the scanners that are left on purpose
+
+- **No certificate pinning, root detection, attestation or screenshot block.** These protect banking apps and the like. This app has only public weather and a list you put on your own home screen.
+- **Simple random numbers.** They only choose which block of the wallpaper dims.
+- **Subprocess and HTML in the tools.** The tools run on your own computer, use fixed commands without a shell and write SVG, not web pages.
+
+### Open points
+
+- The app has not been tested on a real phone, and Android Lint has not run yet. Run `./gradlew lint` before a release.
+- Android Studio downloads the Android Gradle plugin. To fix the checksums of everything it downloads, run `./gradlew --write-verification-metadata sha256 lint assembleRelease` once and commit the result.
+- `gradle/wrapper/gradle-wrapper.jar` was made by Gradle 8.14.9. Compare it with the [official checksums](https://gradle.org/release-checksums/), or make it again with `./gradlew wrapper`.

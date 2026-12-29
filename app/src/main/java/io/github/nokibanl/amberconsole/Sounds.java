@@ -15,11 +15,13 @@ import java.util.Set;
 
 /** Puts the sounds in the normal lists of the phone, and takes them out again. */
 final class Sounds {
+    /** The files, their names on the screen and their names in the phone, all in the same order. */
     static final int[] FILES = {R.raw.ringtone, R.raw.notification, R.raw.message, R.raw.alarm, R.raw.confirm, R.raw.error, R.raw.timer};
     static final int[] NAMES = {R.string.sound_ringtone, R.string.sound_notification, R.string.sound_message, R.string.sound_alarm,
             R.string.sound_confirm, R.string.sound_error, R.string.sound_timer};
     private static final String[] TITLES = {"Ringtone", "Notification", "Message", "Alarm", "Confirm", "Error", "Timer"};
-    private static final String KEY = "sounds";
+    /** Where the addresses of the added files are kept, so that exactly those can be removed. */
+    private static final String ADDED = "added";
 
     private Sounds() {}
 
@@ -28,9 +30,10 @@ final class Sounds {
     }
 
     static boolean installed(Context context) {
-        return !store(context).getStringSet(KEY, new HashSet<String>()).isEmpty();
+        return !store(context).getStringSet(ADDED, new HashSet<String>()).isEmpty();
     }
 
+    /** Adds all sounds. This needs no permission, because an app may always add files of its own. */
     static void install(Context context) throws IOException {
         remove(context);
         ContentResolver resolver = context.getContentResolver();
@@ -63,12 +66,13 @@ final class Sounds {
             }
         } finally {
             // Also after a failure, so that "remove" can clean up
-            store(context).edit().putStringSet(KEY, added).apply();
+            store(context).edit().putStringSet(ADDED, added).apply();
         }
     }
 
+    /** Removes only the files that this app has added. */
     static void remove(Context context) {
-        for (String uri : store(context).getStringSet(KEY, new HashSet<String>())) {
+        for (String uri : store(context).getStringSet(ADDED, new HashSet<String>())) {
             try {
                 context.getContentResolver().delete(Uri.parse(uri), null, null);
             } catch (SecurityException | IllegalArgumentException e) {

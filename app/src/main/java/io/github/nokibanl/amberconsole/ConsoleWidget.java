@@ -49,15 +49,18 @@ public abstract class ConsoleWidget extends AppWidgetProvider {
         RefreshJob.plan(context);
     }
 
+    /** Which drawing belongs to this widget. */
     private static int kind(Class<?> type) {
         for (int i = 0; i < ALL.length; i++) if (ALL[i] == type) return i;
         throw new IllegalStateException(type.getName());
     }
 
+    /** The widgets of one kind that are in use now. */
     static int[] ids(Context context, int kind) {
         return AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, ALL[kind]));
     }
 
+    /** Draws every widget again, for example after new weather. */
     static void showAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         for (int kind = 0; kind < ALL.length; kind++) for (int id : ids(context, kind)) show(context, manager, id, kind);
@@ -74,6 +77,7 @@ public abstract class ConsoleWidget extends AppWidgetProvider {
         manager.updateAppWidget(id, views(context, kind, width, height));
     }
 
+    /** Combines the image with the running clock and with what a tap does. */
     static RemoteViews views(Context context, int kind, float width, float height) {
         WidgetArt art = new WidgetArt(context, kind, width, height);
         boolean clock = kind == WidgetArt.CLOCK || kind == WidgetArt.SMALL_CLOCK;
@@ -114,6 +118,7 @@ public abstract class ConsoleWidget extends AppWidgetProvider {
         return views;
     }
 
+    /** Home Assistant, else SmartThings, else the settings, so the button always does something. */
     private static Intent smartHome(Context context) {
         PackageManager packages = context.getPackageManager();
         for (String name : new String[] {"io.homeassistant.companion.android", "com.samsung.android.oneconnect"}) {
@@ -123,6 +128,7 @@ public abstract class ConsoleWidget extends AppWidgetProvider {
         return new Intent(Settings.ACTION_SETTINGS);
     }
 
+    /** Immutable, so the launcher that holds this cannot change what it opens. */
     private static PendingIntent open(Context context, int code, Intent intent) {
         return PendingIntent.getActivity(context, code, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

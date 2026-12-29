@@ -42,11 +42,14 @@ import java.io.InputStream;
 
 /** The only screen: everything you can set, from top to bottom. */
 public class MainActivity extends Activity {
+    /** Sent by the agenda widget. Other apps could send it too, but then only Android's own question appears. */
     static final String ASK_CALENDAR = "calendar";
     private static final String THEME_PARK = "com.samsung.android.themedesigner";
     private static final int CALENDAR = 1;
 
+    /** The column that all parts are added to. */
     private LinearLayout page;
+    /** The sound that plays now, or null. */
     private MediaPlayer player;
 
     @Override
@@ -62,6 +65,7 @@ public class MainActivity extends Activity {
         silence();
     }
 
+    /** Builds the whole screen. It is short enough to simply build again after a change. */
     private void build() {
         final ScrollView scroll = new ScrollView(this);
         page = new LinearLayout(this);
@@ -96,6 +100,7 @@ public class MainActivity extends Activity {
         setContentView(scroll);
     }
 
+    /** Two small examples, made by the same code as the real wallpapers. */
     private void wallpapers() {
         section(R.string.wallpapers);
         LinearLayout row = new LinearLayout(this);
@@ -149,13 +154,17 @@ public class MainActivity extends Activity {
         Point screen = new Point();
         // The real size, including the parts behind the system bars
         getWindowManager().getDefaultDisplay().getRealSize(screen);
+        // The home screen of a phone stays upright, also when this app is used on its side
+        if (getResources().getConfiguration().smallestScreenWidthDp < 600 && screen.x > screen.y) screen.set(screen.y, screen.x);
         return screen;
     }
 
+    /** One UI has no setting for icon packs, so this part explains the way through Theme Park. */
     private void icons() {
         section(R.string.icons);
         text(R.string.icons_text, 16, Palette.TEXT, false);
         GridLayout grid = new GridLayout(this);
+        // Only decoration, so TalkBack can skip it
         grid.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         int[] samples = {R.drawable.ic_phone, R.drawable.ic_whatsapp, R.drawable.ic_camera, R.drawable.ic_spotify, R.drawable.ic_calendar,
                 R.drawable.ic_digid, R.drawable.ic_ns, R.drawable.ic_buienradar, R.drawable.ic_settings, R.drawable.ic_home_assistant};
@@ -179,6 +188,7 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** One button per widget, and the two things that widgets can need: a place and the calendar. */
     private void widgets() {
         section(R.string.widgets);
         text(R.string.widgets_text, 16, Palette.TEXT, false);
@@ -224,14 +234,13 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request != CALENDAR) return;
-        if (!Agenda.allowed(this) && !shouldShowRequestPermissionRationale(Manifest.permission.READ_CALENDAR) && results.length > 0) {
-            // Android no longer shows the question, so only Settings can change it
-            start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
-        }
+        // After two refusals Android stops asking, so say where it can still be changed
+        if (!Agenda.allowed(this)) say(R.string.calendar_denied);
         ConsoleWidget.showAll(this);
         build();
     }
 
+    /** Says where the name goes before anything is sent. */
     private void askPlace() {
         final EditText field = new EditText(this);
         field.setSingleLine(true);
@@ -256,6 +265,7 @@ public class MainActivity extends Activity {
                 }).show();
     }
 
+    /** Every sound can be heard before it is added to the phone. */
     private void sounds() {
         section(R.string.sounds);
         text(R.string.sounds_text, 16, Palette.TEXT, false);
@@ -287,11 +297,13 @@ public class MainActivity extends Activity {
         if (installed) button(R.string.choose_sounds, Palette.BLOCK, open(new Intent(Settings.ACTION_SOUND_SETTINGS)));
     }
 
+    /** Stops the sound and gives the player back to Android. */
     private void silence() {
         if (player != null) player.release();
         player = null;
     }
 
+    /** The colour codes to fill in by hand, because no app may change One UI itself. */
     private void colours() {
         section(R.string.colours);
         text(R.string.colours_text, 16, Palette.TEXT, false);
@@ -358,13 +370,16 @@ public class MainActivity extends Activity {
 
     // Helpers
 
+    /** Something that takes time or can fail. */
     private interface Work {
         void run() throws IOException, JSONException;
     }
 
+    /** The place does not exist. Kept apart from a lost connection, because the user can solve this one. */
     @SuppressWarnings("serial")
     private static final class Unknown extends IOException {}
 
+    /** Runs work off the main thread, so the screen never freezes, and tells how it ended. */
     private void work(final int done, final Work work) {
         new Thread("work") {
             @Override
@@ -389,6 +404,7 @@ public class MainActivity extends Activity {
         }.start();
     }
 
+    /** Shows the new state and stays at the same place on the page. */
     private void rebuild() {
         View old = (View) page.getParent();
         final int position = old.getScrollY();
@@ -415,6 +431,7 @@ public class MainActivity extends Activity {
         };
     }
 
+    /** Not every phone has every screen, so a missing one gives a message and not a crash. */
     private void start(Intent intent) {
         try {
             startActivity(intent);
@@ -433,6 +450,7 @@ public class MainActivity extends Activity {
         page.addView(line, size(ViewGroup.LayoutParams.MATCH_PARENT, dp(6)));
     }
 
+    /** Lets people with TalkBack jump from part to part. */
     private void heading(TextView view) {
         view.setAccessibilityHeading(true);
     }
@@ -444,6 +462,7 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Adds a line of text. Use 0 as string to fill in the text afterwards. */
     private TextView text(int string, float size, int color, boolean display) {
         TextView view = new TextView(this);
         if (string != 0) view.setText(string);
@@ -473,6 +492,7 @@ public class MainActivity extends Activity {
         return view;
     }
 
+    /** The block of this style: round on the left, nearly straight on the right. */
     private GradientDrawable shape(int color) {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(color);
@@ -491,10 +511,12 @@ public class MainActivity extends Activity {
         return params;
     }
 
+    /** From dp to pixels. */
     private int dp(float value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
+    /** The decoration under the title. */
     private static final class Bar extends View {
         Bar(Context context) {
             super(context);

@@ -33,6 +33,15 @@ final class WallpaperArt {
         return console.segments();
     }
 
+    /**
+     * Two elbows that face each other, with a column and two bars.
+     *
+     * @param column width of the column
+     * @param y      top of the upper bar
+     * @param thick  height of the upper bar
+     * @param thin   height of the lower bar
+     * @param codes  whether the column is wide enough for number codes
+     */
     private static void frame(Console c, float w, float h, float column, float y, float thick, float thin, boolean codes) {
         float gap = Console.GAP;
         float outer = Math.min(64, thick + column * 0.55f), inner = Math.max(14, column * 0.36f);
@@ -66,6 +75,7 @@ final class WallpaperArt {
         }
     }
 
+    /** A number without a meaning, as decoration. */
     private static void code(Console c, String number, float column, float middle) {
         c.text(number, column - 8, middle, 12, ON_BLOCK, Paint.Align.RIGHT, column);
     }

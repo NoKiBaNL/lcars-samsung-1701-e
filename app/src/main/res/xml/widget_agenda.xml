@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Not on the lock screen: anyone who picks up the phone could read the appointments there -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:initialLayout="@layout/widget_plain"
     android:minWidth="250dp"
@@ -7,4 +8,4 @@
     android:minResizeHeight="40dp"
     android:previewImage="@drawable/widget_agenda"
     android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen|keyguard" />
+    android:widgetCategory="home_screen" />

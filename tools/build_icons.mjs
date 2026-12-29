@@ -43,7 +43,9 @@ const save = (id, svg) => {
 const known = new Map();
 const lines = [...fs.readFileSync(process.argv[2], 'utf8').matchAll(/<(?:item|calendar) component="ComponentInfo\{([^}]+)\}"/g)].map((m) => m[1]);
 lines.push(...fs.readFileSync('tools/extra-components.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#'));
-for (const c of lines) { const p = c.split('/')[0]; known.set(p, (known.get(p) ?? new Set()).add(c)); }
+// The list comes from another project, so nothing that could break out of our XML gets in
+const valid = /^[^\s"'<>&\/]+\/[^\s"'<>&\/]+$/;
+for (const c of lines.filter((l) => valid.test(l))) { const p = c.split('/')[0]; known.set(p, (known.get(p) ?? new Set()).add(c)); }
 
 const titles = { com: 'Contact and web', media: 'Media', plan: 'Daily life', travel: 'Travel', sys: 'System and smart home' };
 const filter = [], picker = [], unmatched = []; let last = '', count = 0;

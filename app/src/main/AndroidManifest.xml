@@ -20,11 +20,14 @@
         <package android:name="io.homeassistant.companion.android" />
     </queries>
 
+    <!-- No backup: a chosen place is quick to enter again and does not have to leave the phone.
+         The empty task affinity keeps other apps from placing a screen in front of this one. -->
     <application
         android:allowBackup="false"
         android:icon="@mipmap/app_icon"
         android:label="@string/app_name"
         android:supportsRtl="true"
+        android:taskAffinity=""
         android:theme="@style/Theme.Console"
         android:usesCleartextTraffic="false">
 
@@ -55,6 +58,7 @@
             </intent-filter>
         </activity>
 
+        <!-- Open to other apps, but the permission lets only Android itself connect -->
         <service
             android:name=".ConsoleWallpaper"
             android:exported="true"
@@ -66,6 +70,7 @@
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/wallpaper" />
         </service>
 
+        <!-- The same goes for the screen saver -->
         <service
             android:name=".ConsoleDream"
             android:exported="true"
@@ -82,6 +87,7 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- Closed to other apps: only the widgets of this app use it -->
         <receiver android:name=".TorchReceiver" android:exported="false" />
 
         <receiver android:name=".ConsoleWidget$Clock" android:exported="false" android:label="@string/widget_clock">

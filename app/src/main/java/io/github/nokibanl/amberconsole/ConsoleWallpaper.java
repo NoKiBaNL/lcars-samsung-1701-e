@@ -13,8 +13,10 @@ import java.util.Random;
 
 /** The moving wallpaper: now and then one segment dims and lights up again. */
 public class ConsoleWallpaper extends WallpaperService {
+    /** All times are in milliseconds. A change every 10 seconds is calm and uses little power. */
     private static final long PAUSE = 9000;
     private static final long FRAME = 60;
+    /** Number of images in which one block dims and lights up again. */
     private static final int STEPS = 24;
 
     @Override
@@ -24,6 +26,7 @@ public class ConsoleWallpaper extends WallpaperService {
 
     private class ConsoleEngine extends Engine implements Runnable {
         private final Handler handler = new Handler(Looper.getMainLooper());
+        // Only chooses a block, so it does not have to be unpredictable
         private final Random random = new Random();
         private int width, height, segments, dimmed = -1, step;
 
@@ -78,6 +81,7 @@ public class ConsoleWallpaper extends WallpaperService {
             return !ValueAnimator.areAnimatorsEnabled();
         }
 
+        /** Draws the whole wallpaper. The surface can already be gone, and then nothing happens. */
         private void paint(float dimming) {
             if (width == 0) return;
             SurfaceHolder holder = getSurfaceHolder();

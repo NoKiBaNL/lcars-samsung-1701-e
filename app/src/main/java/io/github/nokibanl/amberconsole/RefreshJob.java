@@ -13,9 +13,11 @@ import java.io.IOException;
 
 /** Keeps the widgets up to date. Without widgets there are no jobs, so the app then uses no power. */
 public class RefreshJob extends JobService {
+    /** LOCAL is the battery and the agenda, which need no internet. */
     private static final int LOCAL = 1, WEATHER = 2;
     private static final long MINUTE = 60_000;
 
+    /** Starts and stops the jobs, depending on which widgets are in use. Safe to call at any time. */
     static void plan(Context context) {
         JobScheduler jobs = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         ComponentName service = new ComponentName(context, RefreshJob.class);
@@ -55,6 +57,7 @@ public class RefreshJob extends JobService {
                     failed = true;
                 }
                 ConsoleWidget.showAll(RefreshJob.this);
+                // After a failure Android tries again by itself, with a longer pause each time
                 jobFinished(job, failed);
             }
         }.start();

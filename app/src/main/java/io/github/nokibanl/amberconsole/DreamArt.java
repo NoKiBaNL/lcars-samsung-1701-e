@@ -14,6 +14,7 @@ import java.util.Locale;
 final class DreamArt {
     private DreamArt() {}
 
+    /** Draws one image. The minute decides the place on the screen. */
     static void draw(Context context, Canvas canvas, int width, int height, float density, Date now) {
         canvas.drawColor(BACKGROUND);
         canvas.save();
